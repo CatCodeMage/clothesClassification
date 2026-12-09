@@ -37,6 +37,12 @@ The models predict three columns of styles.csv:
 ## Code info
 
 - Scripts are run as modules from the project root.
+- `train_features.py` trains a model on the ResNet18 features, one estimator per target, and saves it to `models/<model>.pkl` with its validation accuracy:
+
+```powershell
+python -m train_features knn
+```
+
 - `common.py` holds what every model shares: loading the feature archives, loading `models/<model>.pkl` and predicting one target.
 - `evaluation.py` evaluates any trained model on the test features and writes `metrics.json`, the confusion matrices and the ROC curves to `<model>/results`:
 
@@ -50,4 +56,4 @@ python -m evaluation knn
 python -m infer knn dataset/test/images/16988.jpg
 ```
 
-The model can be `dummy`, `knn`, `svm` or `kmeans`.
+The model can be `dummy`, `knn`, `svm` or `kmeans`. Each model folder only keeps its `results`.
