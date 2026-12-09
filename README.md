@@ -33,3 +33,15 @@ The models predict three columns of styles.csv:
 
 ## Data split
 `splitData.py` copies the images into `dataset/train` (70%), `dataset/validate` (20%) and `dataset/test` (10%). Each folder gets its own `styles.csv`. The split is stratified by `articleType`, which almost always determines `subCategory`, so both keep the same class proportions in every folder. It uses a fixed seed, so running it again gives the same split.
+
+## Code info
+
+- Scripts are run as modules from the project root.
+- `common.py` holds what every model shares: loading the feature archives, loading `models/<model>.pkl` and predicting one target.
+- `evaluation.py` evaluates any trained model on the test features and writes `metrics.json`, the confusion matrices and the ROC curves to `<model>/results`:
+
+```powershell
+python -m evaluation knn
+```
+
+The model can be `dummy`, `knn`, `svm` or `kmeans`.
