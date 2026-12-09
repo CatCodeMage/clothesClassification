@@ -5,7 +5,8 @@
       "name": "Run dummy inference (no terminal)",
       "type": "debugpy",
       "request": "launch",
-      "module": "dummy.infer",
+      "module": "infer",
+      "args": ["dummy"],
       "cwd": "${workspaceFolder}",
       "console": "internalConsole"
     }

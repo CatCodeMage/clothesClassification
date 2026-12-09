@@ -44,4 +44,10 @@ The models predict three columns of styles.csv:
 python -m evaluation knn
 ```
 
+- `infer.py` predicts the three targets of one image with any trained model. Without an image path it uses `dataset/test/images/16988.jpg`:
+
+```powershell
+python -m infer knn dataset/test/images/16988.jpg
+```
+
 The model can be `dummy`, `knn`, `svm` or `kmeans`.
