@@ -96,7 +96,9 @@ def prepare_dataframe(csv_path: Path, images_dir: Path, only_apparel: bool = Fal
     df["masterCategory"] = df["masterCategory"].fillna("Unknown").astype(str)
     df["subCategory"] = df["subCategory"].fillna("Unknown").astype(str)
     df["articleType"] = df["articleType"].fillna("Unknown").astype(str)
-    df["baseColour"] = df["baseColour"].fillna("Unknown").astype(str)
+    # A product without baseColour has no true colour to learn from or to be evaluated against.
+    df = df.dropna(subset=["baseColour"])
+    df["baseColour"] = df["baseColour"].astype(str)
     df["season"] = df["season"].fillna("Unknown").astype(str)
     df["year"] = df["year"].fillna(-1).astype(int)
     df["usage"] = df["usage"].fillna("Unknown").astype(str)

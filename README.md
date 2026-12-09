@@ -29,7 +29,9 @@ The models predict three columns of styles.csv:
 |---|---|---|
 | `subCategory` | Product group, such as Topwear, Shoes or Watches | 45 |
 | `articleType` | Specific product, such as Tshirts, Casual Shoes or Handbags | 143 |
-| `baseColour` | Main colour of the product | 47 |
+| `baseColour` | Main colour of the product | 46 |
+
+The 15 products without `baseColour` are dropped. The reasons behind this and the other design choices are in [design_decisions.md](design_decisions.md).
 
 ## Data split
 `splitData.py` copies the images into `dataset/train` (70%), `dataset/validate` (20%) and `dataset/test` (10%). Each folder gets its own `styles.csv`. The split is stratified by `articleType`, which almost always determines `subCategory`, so both keep the same class proportions in every folder. It uses a fixed seed, so running it again gives the same split.
