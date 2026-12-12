@@ -27,6 +27,10 @@ PARAMETER_GRIDS = {
         "dropout": [0.0, 0.1, 0.3],
         "learning_rate": [1e-3, 3e-4, 1e-4],
     },
+    "cnn": {
+        "upscale": [1, 2, 3],
+        "learning_rate": [3e-4, 1e-4, 3e-5],
+    },
 }
 
 def train_image_model(model_name: str) -> None:

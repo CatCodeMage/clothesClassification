@@ -1,4 +1,4 @@
-"""Evaluate a trained model on test: metrics.json, confusion matrices and ROC curves.
+"""Evaluate a trained model on test: metrics.json, confusion matrices, ROC and precision-recall curves.
 Feature models (knn, svm...) read the test feature archives; networks (mlp...) read the test images.
 
 Usage: python -m evaluation knn
@@ -19,9 +19,11 @@ import numpy as np
 import torch
 from sklearn.metrics import (
     accuracy_score,
+    average_precision_score,
     classification_report,
     confusion_matrix,
     f1_score,
+    precision_recall_curve,
     precision_score,
     recall_score,
     roc_auc_score,
@@ -32,8 +34,20 @@ from common import MODEL_NAMES, TARGET_COLUMNS, features_for, features_path, jso
 from image_data import NO_LABEL, encode_labels, load_image_split
 from networks import NETWORK_BUILDERS, available_device, load_network, predict_probabilities
 
-ROC_CLASSES_DRAWN = 10
-ROC_FIGURE_SIZE = (11, 6)
+CURVE_CLASSES_DRAWN = 10
+CURVE_FIGURE_SIZE = (11, 6)
+
+@dataclass(frozen=True)
+class CurveKind:
+    """A one-vs-rest curve: its file prefix, its axes and the number that sums it up."""
+    file_prefix: str
+    title: str
+    x_label: str
+    y_label: str
+    summary_name: str
+
+ROC = CurveKind("roc", "ROC curve", "False positive rate", "True positive rate", "AUC")
+PRECISION_RECALL = CurveKind("pr", "Precision-recall curve", "Recall", "Precision", "AP")
 
 @dataclass
 class TargetPredictions:
@@ -101,17 +115,20 @@ def classes_and_probabilities(bundle: dict, target: str, features, y_true) -> tu
     return [str(label) for label in estimator.classes_], estimator.predict_proba(features)
 
 def evaluate_target(y_true, y_pred, classes: list[str], probabilities, target: str, output_dir: Path) -> dict:
-    """Compute the metrics of one target and save its confusion matrix and ROC plot."""
+    """Compute the metrics of one target and save its confusion matrix, ROC and precision-recall plots.
+    Macro F1, the metric models are chosen by, counts the classes that appear in the test truth or in
+    the predictions, as in training: a class the model can predict but test never shows is not a 0."""
     save_confusion_matrix(y_true, y_pred, classes, target, output_dir)
-    auc_values = save_roc(y_true, probabilities, classes, target, output_dir)
     return {
         "accuracy": accuracy_score(y_true, y_pred),
-        "precision": precision_score(y_true, y_pred, average="weighted", zero_division=0),
-        "recall": recall_score(y_true, y_pred, average="weighted", zero_division=0),
-        "f1": f1_score(y_true, y_pred, average="weighted", zero_division=0),
-        "classification_report": classification_report(y_true, y_pred, labels=classes, output_dict=True, zero_division=0),
+        "macro_f1": f1_score(y_true, y_pred, average="macro", zero_division=0),
+        "weighted_precision": precision_score(y_true, y_pred, average="weighted", zero_division=0),
+        "weighted_recall": recall_score(y_true, y_pred, average="weighted", zero_division=0),
+        "weighted_f1": f1_score(y_true, y_pred, average="weighted", zero_division=0),
+        "classification_report": classification_report(y_true, y_pred, output_dict=True, zero_division=0),
         "classes": classes,
-        "roc_auc": auc_values,
+        "roc_auc": save_curves(ROC, y_true, probabilities, classes, target, output_dir),
+        "average_precision": save_curves(PRECISION_RECALL, y_true, probabilities, classes, target, output_dir),
     }
 
 def save_confusion_matrix(y_true, y_pred, classes: list[str], target: str, output_dir: Path) -> None:
@@ -128,49 +145,56 @@ def save_confusion_matrix(y_true, y_pred, classes: list[str], target: str, outpu
     axis.set_yticks(positions, classes, fontsize=label_size)
     save_figure(figure, output_dir / f"confusion_matrix_{target}.png")
 
-def save_roc(y_true, probabilities, classes: list[str], target: str, output_dir: Path) -> dict | None:
-    """Save a one-vs-rest ROC plot and return the AUC of every class, or None if there is no ROC."""
+def save_curves(kind: CurveKind, y_true, probabilities, classes: list[str], target: str, output_dir: Path) -> dict | None:
+    """Save a one-vs-rest plot of the CURVE_CLASSES_DRAWN most frequent test classes and return the
+    summary number (AUC or AP) of every class, or None if there are no curves."""
     if probabilities is None:
-        save_roc_message("ROC unavailable: the model has no class probabilities", target, output_dir)
+        save_curve_message(kind, "the model has no class probabilities", target, output_dir)
         return None
-    curves, auc_values = one_vs_rest_curves(y_true, probabilities, classes)
+    curves, summaries = one_vs_rest_curves(kind, y_true, probabilities, classes)
     if not curves:
-        save_roc_message("ROC unavailable: test set has one class", target, output_dir)
+        save_curve_message(kind, "test set has one class", target, output_dir)
         return None
-
-    most_frequent = sorted(curves, key=lambda label: np.sum(y_true == label), reverse=True)[:ROC_CLASSES_DRAWN]
-    figure, axis = plt.subplots(figsize=ROC_FIGURE_SIZE)
+    most_frequent = sorted(curves, key=lambda label: np.sum(y_true == label), reverse=True)[:CURVE_CLASSES_DRAWN]
+    figure, axis = plt.subplots(figsize=CURVE_FIGURE_SIZE)
     for label in most_frequent:
-        false_positive, true_positive = curves[label]
-        axis.plot(false_positive, true_positive, label=f"{label} (AUC={auc_values[label]:.3f})")
-    axis.plot([0, 1], [0, 1], "k--", linewidth=1)
+        x_values, y_values = curves[label]
+        axis.plot(x_values, y_values, label=f"{label} ({kind.summary_name}={summaries[label]:.3f})")
+    if kind is ROC:
+        axis.plot([0, 1], [0, 1], "k--", linewidth=1)
     axis.set(
-        title=f"ROC curve: {target} ({len(most_frequent)} most frequent of {len(curves)} classes)",
-        xlabel="False positive rate",
-        ylabel="True positive rate",
+        title=f"{kind.title}: {target} ({len(most_frequent)} most frequent of {len(curves)} classes)",
+        xlabel=kind.x_label,
+        ylabel=kind.y_label,
     )
     axis.legend(fontsize="small", loc="upper left", bbox_to_anchor=(1.02, 1))
-    save_figure(figure, output_dir / f"roc_{target}.png")
-    return auc_values
+    save_figure(figure, output_dir / f"{kind.file_prefix}_{target}.png")
+    return summaries
 
-def one_vs_rest_curves(y_true, probabilities, classes: list[str]) -> tuple[dict, dict]:
-    """Return the ROC curve and the AUC of every class that appears in the test set."""
+def one_vs_rest_curves(kind: CurveKind, y_true, probabilities, classes: list[str]) -> tuple[dict, dict]:
+    """Return the curve and its summary number for every class that appears in the test set."""
     curves = {}
-    auc_values = {}
+    summaries = {}
     for index, label in enumerate(classes):
         truth = (y_true == label).astype(int)
         if truth.min() == truth.max():
             continue
-        false_positive, true_positive, _ = roc_curve(truth, probabilities[:, index])
-        curves[label] = (false_positive, true_positive)
-        auc_values[label] = roc_auc_score(truth, probabilities[:, index])
-    return curves, auc_values
+        curves[label], summaries[label] = one_class_curve(kind, truth, probabilities[:, index])
+    return curves, summaries
 
-def save_roc_message(message: str, target: str, output_dir: Path) -> None:
-    figure, axis = plt.subplots(figsize=ROC_FIGURE_SIZE)
-    axis.text(0.5, 0.5, message, ha="center", va="center")
+def one_class_curve(kind: CurveKind, truth: np.ndarray, scores: np.ndarray) -> tuple[tuple[np.ndarray, np.ndarray], float]:
+    """The (x, y) points of one class's curve and its summary: AUC for ROC, average precision for PR."""
+    if kind is ROC:
+        false_positive, true_positive, _ = roc_curve(truth, scores)
+        return (false_positive, true_positive), roc_auc_score(truth, scores)
+    precision, recall, _ = precision_recall_curve(truth, scores)
+    return (recall, precision), average_precision_score(truth, scores)
+
+def save_curve_message(kind: CurveKind, reason: str, target: str, output_dir: Path) -> None:
+    figure, axis = plt.subplots(figsize=CURVE_FIGURE_SIZE)
+    axis.text(0.5, 0.5, f"{kind.title} unavailable: {reason}", ha="center", va="center")
     axis.set_axis_off()
-    save_figure(figure, output_dir / f"roc_{target}.png")
+    save_figure(figure, output_dir / f"{kind.file_prefix}_{target}.png")
 
 def save_figure(figure, path: Path) -> None:
     figure.tight_layout()

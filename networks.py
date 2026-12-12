@@ -12,6 +12,8 @@ from torch import nn
 from common import MODELS_DIR, TARGET_COLUMNS
 from image_data import IMAGE_SIZE, NO_LABEL, TrainingData, to_network_input
 
+from torchvision import models
+
 PIXELS_PER_IMAGE = IMAGE_SIZE[0] * IMAGE_SIZE[1] * 3
 BATCH_SIZE = 256
 MAX_EPOCHS = 100
@@ -39,7 +41,17 @@ def build_mlp(class_counts: dict[str, int], hidden_units: tuple[int, ...], dropo
         input_size = units
     return MultiHeadNetwork(nn.Sequential(*layers), input_size, class_counts)
 
-NETWORK_BUILDERS = {"mlp": build_mlp}
+def build_cnn(class_counts: dict[str, int], upscale: int) -> MultiHeadNetwork:
+    """ResNet18 pretrained on ImageNet, fine-tuned whole: its convolutional layers are the body and its
+    last layer is replaced by our heads. The 60x80 images can be enlarged first by upscale, because
+    ResNet18 shrinks them 32 times and at the original size only a 2x3 grid is left at its end."""
+    resnet = models.resnet18(weights=models.ResNet18_Weights.DEFAULT)
+    body_output_size = resnet.fc.in_features
+    resnet.fc = nn.Identity()
+    body = nn.Sequential(nn.Upsample(scale_factor=upscale, mode="bilinear"), resnet)
+    return MultiHeadNetwork(body, body_output_size, class_counts)
+
+NETWORK_BUILDERS = {"mlp": build_mlp, "cnn": build_cnn}
 
 def available_device() -> torch.device:
     return torch.device("cuda" if torch.cuda.is_available() else "cpu")
