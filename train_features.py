@@ -1,4 +1,4 @@
-"""Train a model on the ResNet18 features: one estimator per target, saved to models/<model>.pkl.
+"""Train a model on the feature archives: one estimator per target, saved to models/<model>.pkl.
 
 Usage: python -m train_features knn
 """
@@ -12,7 +12,7 @@ import numpy as np
 import pandas as pd
 from sklearn.cluster import KMeans
 from sklearn.dummy import DummyClassifier
-from sklearn.metrics import accuracy_score
+from sklearn.metrics import f1_score
 from sklearn.model_selection import GridSearchCV, StratifiedKFold
 from sklearn.neighbors import KNeighborsClassifier
 from sklearn.pipeline import make_pipeline
@@ -76,9 +76,9 @@ def train_model(model_name: str) -> None:
         if model_name == "kmeans":
             bundle["cluster_to_label"][target] = majority_label_per_cluster(estimator.labels_, y_train)
 
-    bundle["validation_accuracy"] = validation_accuracy(bundle)
+    bundle["validation_macro_f1"] = validation_macro_f1(bundle)
     path = save_pickle(bundle, MODELS_DIR / f"{model_name}.pkl")
-    print(f"Validation accuracy: {bundle['validation_accuracy']}")
+    print(f"Validation macro F1: {bundle['validation_macro_f1']}")    
     print(f"Saved {model_name} to {path}")
 
 def build_estimator(model_name: str, class_count: int):
@@ -99,12 +99,12 @@ def majority_label_per_cluster(cluster_ids: np.ndarray, labels: np.ndarray) -> d
         cluster_to_label[int(cluster_id)] = str(values[np.argmax(counts)])
     return cluster_to_label
 
-def validation_accuracy(bundle: dict) -> dict[str, float]:
+def validation_macro_f1(bundle: dict) -> dict[str, float]:
     scores = {}
     for target in TARGET_COLUMNS:
         validation_data = load_archive(features_path("validation", target))
         y_predicted = predict_target(bundle, target, features_for(validation_data))
-        scores[target] = float(accuracy_score(labels_for(validation_data, target), y_predicted))
+        scores[target] = float(f1_score(labels_for(validation_data, target), y_predicted, average="macro", zero_division=0))
     return scores
 
 if __name__ == "__main__":

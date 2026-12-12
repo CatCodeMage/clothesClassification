@@ -8,9 +8,6 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
-from common import MODEL_NAMES, TARGET_COLUMNS, load_model, predict_target
-from feature_extractor import extract_single_feature
-
 import numpy as np
 from PIL import Image
 
@@ -19,12 +16,6 @@ from common import MODEL_NAMES, TARGET_COLUMNS, load_model, predict_target
 from feature_extractor import extract_single_feature
 
 DEFAULT_IMAGE = Path("dataset/test/images/16988.jpg")
-
-
-def predict_image(model_name: str, image_path: str | Path) -> dict[str, str]:
-    features = extract_single_feature(image_path).reshape(1, -1)
-    bundle = load_model(model_name, features.shape[1])
-    return {target: str(predict_target(bundle, target, features)[0]) for target in TARGET_COLUMNS}
 
 def predict_image(model_name: str, image_path: str | Path) -> dict[str, str]:
     bundle = load_model(model_name)

@@ -88,3 +88,8 @@ def predict_target(bundle: dict, target: str, features: np.ndarray) -> np.ndarra
     if features.shape[1] != expected:
         raise ValueError(f"The {target} model expects {expected} features, got {features.shape[1]}")
     estimator = bundle["estimators"][target]
+
+    if "cluster_to_label" in bundle:
+        cluster_to_label = bundle["cluster_to_label"][target]
+        return np.array([str(cluster_to_label[int(cluster)]) for cluster in estimator.predict(features)])
+    return estimator.predict(features).astype(str)
