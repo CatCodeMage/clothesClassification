@@ -8,17 +8,19 @@ import numpy as np
 import torch
 from sklearn.metrics import f1_score
 from torch import nn
+from torchvision import models
 
+from augmentation import augment_batch
 from common import MODELS_DIR, TARGET_COLUMNS
 from image_data import IMAGE_SIZE, NO_LABEL, TrainingData, to_network_input
-
-from torchvision import models
 
 PIXELS_PER_IMAGE = IMAGE_SIZE[0] * IMAGE_SIZE[1] * 3
 BATCH_SIZE = 256
 MAX_EPOCHS = 100
 EPOCHS_WITHOUT_IMPROVEMENT_LIMIT = 5
 WEIGHT_DECAY = 0.01
+# Parameters that change how a network is trained, not how it is built.
+TRAINING_ONLY_PARAMETERS = {"learning_rate", "augmentation"}
 
 class MultiHeadNetwork(nn.Module):
     """A body shared by every target, which turns an image into a vector, and one head per target
@@ -65,16 +67,16 @@ def load_network(model_name: str, device: torch.device) -> tuple[MultiHeadNetwor
     return network, saved["class_names"]
 
 def build_network(model_name: str, class_counts: dict[str, int], parameters: dict) -> MultiHeadNetwork:
-    architecture = {name: value for name, value in parameters.items() if name != "learning_rate"}
+    architecture = {name: value for name, value in parameters.items() if name not in TRAINING_ONLY_PARAMETERS}
     return NETWORK_BUILDERS[model_name](class_counts, **architecture)
 
-def train_with_early_stopping(network: MultiHeadNetwork, learning_rate: float, train_data: TrainingData, held_out: TrainingData) -> list[dict]:
+def train_with_early_stopping(network: MultiHeadNetwork, learning_rate: float, train_data: TrainingData, held_out: TrainingData, augmentation: str = "none") -> list[dict]:
     """Train until the held-out macro F1 (the mean of the three targets) has not improved for
     EPOCHS_WITHOUT_IMPROVEMENT_LIMIT epochs, and keep the weights of the best epoch. Returns one row per epoch."""
     optimizer = build_optimizer(network, learning_rate)
     history, best_score, best_weights, epochs_without_improvement = [], -1.0, None, 0
     for epoch in range(1, MAX_EPOCHS + 1):
-        train_loss = train_one_epoch(network, optimizer, train_data)
+        train_loss = train_one_epoch(network, optimizer, train_data, augmentation)
         held_out_f1 = macro_f1_per_target(network, held_out)
         mean_f1 = float(np.mean(list(held_out_f1.values())))
         history.append({"epoch": epoch, "train_loss": train_loss, **held_out_f1, "mean": mean_f1})
@@ -87,22 +89,25 @@ def train_with_early_stopping(network: MultiHeadNetwork, learning_rate: float, t
     network.load_state_dict(best_weights)
     return history
 
-def train_for_epochs(network: MultiHeadNetwork, learning_rate: float, train_data: TrainingData, epoch_count: int) -> None:
+def train_for_epochs(network: MultiHeadNetwork, learning_rate: float, train_data: TrainingData, epoch_count: int, augmentation: str = "none") -> None:
     optimizer = build_optimizer(network, learning_rate)
     for epoch in range(1, epoch_count + 1):
-        print(f"epoch {epoch:2}: train loss {train_one_epoch(network, optimizer, train_data):.3f}")
+        print(f"epoch {epoch:2}: train loss {train_one_epoch(network, optimizer, train_data, augmentation):.3f}")
 
 def build_optimizer(network: MultiHeadNetwork, learning_rate: float) -> torch.optim.Optimizer:
     return torch.optim.AdamW(network.parameters(), lr=learning_rate, weight_decay=WEIGHT_DECAY)
 
-def train_one_epoch(network: MultiHeadNetwork, optimizer: torch.optim.Optimizer, train_data: TrainingData) -> float:
-    """One pass over train in random batches; the loss is the sum of the three heads' losses."""
+def train_one_epoch(network: MultiHeadNetwork, optimizer: torch.optim.Optimizer, train_data: TrainingData, augmentation: str = "none") -> float:
+    """One pass over train in random batches, each one augmented (see augmentation.AUGMENTATIONS); the loss
+    is the sum of the three heads' losses."""
     network.train()
     loss_function = nn.CrossEntropyLoss(ignore_index=NO_LABEL)
     total_loss = 0.0
     for batch in torch.randperm(len(train_data.pixels), device=train_data.pixels.device).split(BATCH_SIZE):
-        scores = network(to_network_input(train_data.pixels[batch]))
-        loss = sum(loss_function(scores[target], train_data.labels[target][batch]) for target in TARGET_COLUMNS)
+        batch_labels = {target: codes[batch] for target, codes in train_data.labels.items()}
+        pixels, batch_labels = augment_batch(train_data.pixels[batch], batch_labels, augmentation)
+        scores = network(to_network_input(pixels))
+        loss = sum(loss_function(scores[target], batch_labels[target]) for target in TARGET_COLUMNS)
         optimizer.zero_grad()
         loss.backward()
         optimizer.step()

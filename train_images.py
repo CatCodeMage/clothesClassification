@@ -17,7 +17,7 @@ from sklearn.model_selection import ParameterGrid
 
 from common import MODELS_DIR
 from image_data import TrainingData, class_names_per_target, load_image_split, to_training_data
-from networks import NETWORK_BUILDERS, MultiHeadNetwork, build_network, macro_f1_per_target, train_for_epochs, train_with_early_stopping, available_device
+from networks import NETWORK_BUILDERS, MultiHeadNetwork, available_device, build_network, macro_f1_per_target, train_for_epochs, train_with_early_stopping
 
 SEARCH_HELD_OUT_SHARE = 0.2
 RANDOM_STATE = 42
@@ -45,7 +45,8 @@ def train_image_model(model_name: str) -> None:
     print(f"Training the final {model_name} on the whole of train for {best_epoch_count} epochs with {best_parameters}")
     torch.manual_seed(RANDOM_STATE)
     network = build_network(model_name, class_counts, best_parameters).to(device)
-    train_for_epochs(network, best_parameters["learning_rate"], train_data, best_epoch_count)
+
+    train_for_epochs(network, best_parameters["learning_rate"], train_data, best_epoch_count, augmentation_of(best_parameters))
 
     validation = load_image_split("validation")
     validation_f1 = macro_f1_per_target(network, to_training_data(validation, class_names, device))
@@ -60,7 +61,7 @@ def search_hyperparameters(model_name: str, class_counts: dict[str, int], train_
     for parameters in ParameterGrid(PARAMETER_GRIDS[model_name]):
         torch.manual_seed(RANDOM_STATE)
         network = build_network(model_name, class_counts, parameters).to(train_data.pixels.device)
-        history = train_with_early_stopping(network, parameters["learning_rate"], search_train, held_out)
+        history = train_with_early_stopping(network, parameters["learning_rate"], search_train, held_out, augmentation_of(parameters))
         best_epoch = max(history, key=lambda epoch: epoch["mean"])
         rows.append({**parameters, **best_epoch, "epochs_run": len(history)})
         histories.append(history)
@@ -69,6 +70,10 @@ def search_hyperparameters(model_name: str, class_counts: dict[str, int], train_
     best_row = max(range(len(rows)), key=lambda row: rows[row]["mean"])
     best_parameters = {name: rows[best_row][name] for name in PARAMETER_GRIDS[model_name]}
     return best_parameters, histories[best_row]
+
+def augmentation_of(parameters: dict) -> str:
+    """The augmentation a combination trains with; grids without that entry (the MLP's) train without it."""
+    return parameters.get("augmentation", "none")
 
 def split_off_held_out(train_data: TrainingData) -> tuple[TrainingData, TrainingData]:
     """A random SEARCH_HELD_OUT_SHARE of train to score the combinations on. It is not stratified:
