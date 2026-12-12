@@ -46,6 +46,7 @@ python -m train_features knn
 ```
 
 - `common.py` holds what every model shares: loading the feature archives, loading `models/<model>.pkl` and predicting one target.
+- `python -m colour_features` builds `features/colour_<split>.npz` (ResNet18 + colour histogram, no grayscale images) from the ResNet18 archives; baseColour is trained and evaluated on it.
 - `evaluation.py` evaluates any trained model on the test features and writes `metrics.json`, the confusion matrices and the ROC curves to `<model>/results`:
 
 ```powershell

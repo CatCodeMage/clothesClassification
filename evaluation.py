@@ -25,23 +25,22 @@ from sklearn.metrics import (
     roc_curve,
 )
 
-from common import MODEL_NAMES, TARGET_COLUMNS, features_for, jsonable, labels_for, load_archive, load_model, predict_target
+from common import MODEL_NAMES, TARGET_COLUMNS, features_for, jsonable, labels_for, load_archive, load_model, predict_target, features_path
 
-TEST_FEATURES = Path("features/test.npz")
 ROC_CLASSES_DRAWN = 10
 ROC_FIGURE_SIZE = (11, 6)
 
 
 def evaluate_model(model_name: str) -> dict:
     """Evaluate models/<model_name>.pkl and save everything in <model_name>/results."""
-    data = load_archive(TEST_FEATURES)
-    x_test = features_for(data)
-    bundle = load_model(model_name, x_test.shape[1])
+    bundle = load_model(model_name)
     results_dir = Path(model_name) / "results"
     results_dir.mkdir(parents=True, exist_ok=True)
     metrics = {"model": bundle.get("model_type", model_name), "targets": {}}
 
     for target in TARGET_COLUMNS:
+        data = load_archive(features_path("test", target))
+        x_test = features_for(data)
         y_true = labels_for(data, target)
         y_pred = predict_target(bundle, target, x_test)
         classes, probabilities = classes_and_probabilities(bundle, target, x_test, y_true)

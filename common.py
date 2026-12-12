@@ -12,6 +12,14 @@ TARGET_COLUMNS = ("subCategory", "articleType", "baseColour")
 TARGET_ALIASES = {"color": "baseColour", "type": "subCategory", "subtype": "articleType"}
 MODEL_NAMES = ("dummy", "knn", "svm", "kmeans")
 MODELS_DIR = Path("models")
+FEATURES_DIR = Path("features")
+
+
+def features_path(split: str, target: str) -> Path:
+    """The feature archive a target is trained and evaluated on. baseColour has its own (ResNet18 features
+    plus a colour histogram, without the grayscale images); the other targets share the ResNet18 one."""
+    prefix = "colour_" if target == "baseColour" else ""
+    return FEATURES_DIR / f"{prefix}{split}.npz"
 
 def load_archive(path: str | Path) -> dict[str, np.ndarray]:
     path = Path(path)
@@ -67,22 +75,16 @@ def jsonable(value: object) -> object:
         return [jsonable(item) for item in value]
     return value
 
-def load_model(model_name: str, feature_dimension: int) -> dict:
-    """Load models/<model_name>.pkl and check it expects feature_dimension features."""
+def load_model(model_name: str) -> dict:
     path = MODELS_DIR / f"{model_name}.pkl"
     bundle = load_pickle(path)
     if not isinstance(bundle, dict) or "estimators" not in bundle:
         raise ValueError(f"Unsupported model artifact: {path}")
-    expected = bundle.get("feature_dimension")
-    if expected is not None and feature_dimension != expected:
-        raise ValueError(f"{path} expects {expected} features, got {feature_dimension}")
     return bundle
-
 
 def predict_target(bundle: dict, target: str, features: np.ndarray) -> np.ndarray:
     """Predict one target; KMeans predicts clusters, which are translated to their majority label."""
+    expected = bundle["feature_dimension"][target]
+    if features.shape[1] != expected:
+        raise ValueError(f"The {target} model expects {expected} features, got {features.shape[1]}")
     estimator = bundle["estimators"][target]
-    if "cluster_to_label" in bundle:
-        cluster_to_label = bundle["cluster_to_label"][target]
-        return np.array([str(cluster_to_label[int(cluster)]) for cluster in estimator.predict(features)])
-    return estimator.predict(features).astype(str)
