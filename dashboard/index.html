@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clothes classification · results dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="page-header">
+  <div class="page-header-inner">
+    <div>
+      <p class="eyebrow">CRI · Fashion Product Images (Small)</p>
+      <h1>Clothes classification results</h1>
+      <p class="lede">Six kinds of model predict three attributes of each product photo: <strong>subCategory</strong>, <strong>articleType</strong> and <strong>baseColour</strong>. Models are compared by macro F1 on validation; test is reported once at the end.</p>
+    </div>
+    <div class="header-side"><p class="ai-notice">Dashboard made entirely by AI (Claude). The project's work is the models; see the footer.</p><p class="generated" id="generated"></p></div>
+  </div>
+</header>
+<nav class="section-nav" aria-label="Sections">
+  <a href="#overview">Overview</a>
+  <a href="#compare">Models compared</a>
+  <a href="#model">One model</a>
+  <a href="#experiments">Experiments</a>
+  <a href="#data">Data</a>
+  <a href="#todo">To do</a>
+</nav>
+
+<main>
+  <section id="overview">
+    <h2>Overview</h2>
+    <div class="tiles" id="overview-tiles"></div>
+  </section>
+
+  <section id="compare">
+    <h2>Models compared</h2>
+    <p class="section-note">Validation chooses the model; test is only used to report the chosen ones. Missing bars are models without that result yet (listed in red).</p>
+    <div class="controls">
+      <label>Split <select id="compare-split"></select></label>
+      <label>Metric <select id="compare-metric"></select></label>
+    </div>
+    <div class="card"><div id="compare-chart" class="chart"></div><div id="compare-missing"></div></div>
+    <div class="card"><div id="compare-table" class="table-wrap"></div></div>
+  </section>
+
+  <section id="model">
+    <h2>One model</h2>
+    <div class="controls">
+      <label>Model <select id="model-select"></select></label>
+      <label>Target <select id="target-select"></select></label>
+    </div>
+    <div id="model-detail"></div>
+  </section>
+
+  <section id="experiments">
+    <h2>Experiments</h2>
+    <p class="section-note">Each experiment answers one design question on train alone; validation and test stay untouched.</p>
+    <div id="experiment-cards" class="stack"></div>
+  </section>
+
+  <section id="data">
+    <h2>Data</h2>
+    <div class="tiles" id="data-tiles"></div>
+    <div class="controls">
+      <label>Target <select id="data-target-select"></select></label>
+    </div>
+    <div class="card"><p class="muted">Train images per class, most frequent first; scroll for the rest.</p><div id="class-count-chart" class="chart scroll-chart"></div></div>
+    <div class="gallery" id="eda-gallery"></div>
+  </section>
+
+  <section id="todo">
+    <h2>To do</h2>
+    <p class="section-note">Built from the results found when the data was generated: run <code>python -m dashboard.build_data</code> again after new results.</p>
+    <ul id="todo-list" class="todo-list"></ul>
+  </section>
+</main>
+
+<footer class="page-footer">
+  <p><strong>Made entirely by AI.</strong> This dashboard (<code>index.html</code>, <code>style.css</code>, <code>app.js</code> and <code>build_data.py</code>) was designed and written by Claude (Anthropic), including the choice of what to show and how. The student only looked over it briefly and made no decisions about it: the work of the project is the models and their analysis, not this page. It needs no server: open <code>index.html</code> in a browser.</p>
+</footer>
+
+<div id="tooltip" class="tooltip" role="status" hidden></div>
+<div id="lightbox" class="lightbox" hidden><img alt=""><p></p></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

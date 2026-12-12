@@ -82,3 +82,14 @@ python -m evaluation knn
 ```powershell
 python -m infer knn dataset/test/images/16988.jpg
 ```
+
+## Results dashboard (made entirely by AI)
+`dashboard/index.html` shows every result of the project in one page: the models compared on validation and test, each model's plots and per-class scores, the experiments, the data, and in red what is still missing. It needs no server: open the file in a browser. After new results, refresh its data from the project root:
+
+```powershell
+python -m dashboard.build_data
+```
+
+This writes `dashboard/data.js` and copies the plots to `dashboard/assets/`; a browser does not let a local page read JSON or CSV files, but it does load a local script.
+
+**The dashboard is not part of the project's own work.** Its four files (`index.html`, `style.css`, `app.js`, `build_data.py`) were designed and written entirely by Claude (Anthropic), including what it shows and how. The student only looked over it briefly and made no decisions about it. The work of the project is the models, the experiments and their analysis.

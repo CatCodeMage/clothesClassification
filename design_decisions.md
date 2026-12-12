@@ -60,3 +60,7 @@ Each decision says what was chosen and why, so it does not have to be discussed 
 
 - **Scripts are run as modules from the project root** (`python -m evaluation knn`), so they can import the shared modules.
 - **One script per task, shared by every model, instead of one copy per model folder.** The per-model copies of `common.py`, `evaluate.py`, `infer.py` and `train.py` were identical except for the paths. Now `common.py` loads data and models, `evaluation.py` evaluates, `infer.py` predicts one image and `train_features.py` trains. A model's name gives its paths: `models/<model>.pkl` and `<model>/results`. Each target reads the archive `common.features_path` gives it: `features/<split>.npz` for subCategory and articleType, `features/colour_<split>.npz` for baseColour, and `infer.py` builds the same inputs for a new image.
+
+## Results dashboard
+
+- **The dashboard in `dashboard/` was made entirely by AI (Claude) and none of its choices are the student's.** It only presents the results that the decisions above produced; the student looked over it briefly and decided nothing in it. It is plain HTML, CSS and JavaScript so that it opens with a double click, with no server or install.
