@@ -13,7 +13,8 @@ TARGET_ALIASES = {"color": "baseColour", "type": "subCategory", "subtype": "arti
 MODEL_NAMES = ("dummy", "knn", "svm", "kmeans")
 MODELS_DIR = Path("models")
 FEATURES_DIR = Path("features")
-
+DATASET_DIR = Path("dataset")
+IMAGE_FOLDER_OF_SPLIT = {"train": "train", "validation": "validate", "test": "test"}
 
 def features_path(split: str, target: str) -> Path:
     """The feature archive a target is trained and evaluated on. baseColour has its own (ResNet18 features

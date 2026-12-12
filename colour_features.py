@@ -13,11 +13,9 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
-from common import features_for, labels_for, load_archive
+from common import DATASET_DIR, IMAGE_FOLDER_OF_SPLIT, features_for, labels_for, load_archive
 
 FEATURES_DIR = Path("features")
-DATASET_DIR = Path("dataset")
-IMAGE_FOLDER_OF_SPLIT = {"train": "train", "validation": "validate", "test": "test"}
 COLOUR_SPACE = "RGB"
 COLOUR_BINS = (8, 8, 8)
 BACKGROUND = "keep"
