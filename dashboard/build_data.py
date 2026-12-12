@@ -29,6 +29,8 @@ ASSETS_DIR = DASHBOARD_DIR / "assets"
 DATA_FILE = DASHBOARD_DIR / "data.js"
 EXPERIMENTS_DIR = Path("experiments")
 NETWORK_EXPERIMENTS_DIR = EXPERIMENTS_DIR / "neural_networks"
+DATA_AMOUNT_DIR = EXPERIMENTS_DIR / "data_amount"
+LEARNING_CURVE_MODELS = ("knn", "mlp")
 EDA_PLOTS_DIR = Path("eda_plots")
 # Every model the project plans, in a fixed order: each keeps its place and its colour in every chart.
 MODEL_ORDER = ("dummy", "knn", "kmeans", "svm", "knn_augmented", "kmeans_augmented", "mlp", "cnn")
@@ -205,7 +207,28 @@ def experiments_summary() -> dict:
         "mlp_capacity": capacity_summary(NETWORK_EXPERIMENTS_DIR / "mlp_capacity.csv"),
         "augmentation": {model_name: seed_summary(NETWORK_EXPERIMENTS_DIR / f"{model_name}_augmentation.csv", "augmentation") for model_name in NETWORK_BUILDERS},
         "target_sets": {model_name: seed_summary(NETWORK_EXPERIMENTS_DIR / f"{model_name}_target_sets.csv", "target_set") for model_name in NETWORK_BUILDERS},
+        "class_size": class_size_summary(),
+        "learning_curve": {model_name: learning_curve_summary(DATA_AMOUNT_DIR / f"{model_name}_learning_curve.csv") for model_name in LEARNING_CURVE_MODELS},
     }
+
+def class_size_summary() -> dict | None:
+    """The macro F1 of the classes with at least N train images, and the plot of every class's F1."""
+    thresholds_file = DATA_AMOUNT_DIR / "class_size_thresholds.csv"
+    if not thresholds_file.is_file():
+        return None
+    plots = copy_plots([path for path in [DATA_AMOUNT_DIR / "class_size.png"] if path.is_file()], "experiments")
+    return {"thresholds": pd.read_csv(thresholds_file).to_dict("records"), "plot": plots[0] if plots else None}
+
+def learning_curve_summary(path: Path) -> dict | None:
+    """Mean and spread over the seeds of each class group's macro F1, per target and number of train images."""
+    if not path.is_file():
+        return None
+    runs = pd.read_csv(path)
+    groups = [column for column in runs.columns if column not in ("target", "seed", "train_share", "train_images")]
+    grouped = runs.groupby(["target", "train_images"])[groups].agg(["mean", "std"])
+    grouped.columns = ["_".join(column) for column in grouped.columns]
+    rows = grouped.reset_index().to_dict("records")
+    return {"seeds": int(runs["seed"].nunique()), "groups": groups, "rows": [{key: (None if pd.isna(value) else value) for key, value in row.items()} for row in rows]}
 
 def read_rows(path: Path) -> list[dict] | None:
     return pd.read_csv(path).to_dict("records") if path.is_file() else None

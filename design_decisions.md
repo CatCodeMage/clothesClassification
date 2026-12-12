@@ -56,6 +56,15 @@ Each decision says what was chosen and why, so it does not have to be discussed 
 - **ROC curves are one-vs-rest, and only the 10 most frequent test classes are drawn, with the legend outside the axes.** With more than 100 classes the legend covered the curves. The AUC of every class is still saved in `metrics.json`.
 - **KMeans has no class probabilities, so it gets no ROC curve.**
 
+## Is the problem a lack of data?
+
+- **The classes with few train images are the ones that fail, with KNN and with the MLP alike** (`experiments/data_amount/class_size.py`, validation, nothing chosen with it). Two models that learn in very different ways show the same pattern, so it comes from the data and not from one model. The Spearman correlation between a class's train images and its validation F1 is 0.72 / 0.46 / 0.82 for KNN and 0.70 / 0.58 / 0.88 for the MLP (subCategory / articleType / baseColour). Keeping only the classes with at least 100 train images raises the macro F1:
+  - KNN: from 0.677 / 0.604 / 0.273 to 0.901 / 0.774 / 0.385.
+  - MLP: from 0.655 / 0.509 / 0.267 to 0.862 / 0.737 / 0.406.
+- **With more train images KNN keeps improving, most of all on the rare classes** (`experiments/data_amount/learning_curve.py`, 10%, 25%, 50% and 100% of train, 3 seeds). The macro F1 is still rising at the whole of train: subCategory 0.53 → 0.68, articleType 0.36 → 0.60. The classes with fewer than 50 train images gain the most: subCategory 0.10 → 0.36, articleType 0.15 → 0.46. More images would help, so the dataset, not the model, is the main limit for subCategory and articleType. Together with the capacity sweep, where a bigger MLP stops helping, this answers why the scores are where they are.
+- **baseColour is the exception: even its common classes stay low (0.34 with all of train), and its rare classes barely move.** Data is not its only limit. KNN's most common validation mistakes are dark shades taken for Black: Brown (170 images), Blue (138), Navy Blue (132) and Grey (125). Close shades are hard to tell apart from the features alone.
+- **The MLP learning curve is pending; the CNN is left out for time.** If the MLP shows the same rise, it confirms the result with a model that learns its own features.
+
 ## Code structure
 
 - **Scripts are run as modules from the project root** (`python -m evaluation knn`), so they can import the shared modules.

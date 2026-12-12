@@ -69,6 +69,8 @@ Each script in `experiments/` answers one design question on train alone and wri
 - `neural_networks/mlp_capacity.py`: how big the MLP should be (train against held-out macro F1 for growing widths).
 - `neural_networks/augmentation_variants.py`: whether data augmentation helps a network.
 - `neural_networks/target_sets.py`: whether one network for the three targets beats networks for some of them.
+- `data_amount/class_size.py`: whether the classes with few train images are the ones that fail (validation F1 of every class against its train images, for any trained models).
+- `data_amount/learning_curve.py`: whether more data would help (KNN or a network trained on 10%, 25%, 50% and 100% of train).
 
 ### Evaluation and inference
 - `evaluation.py` evaluates any trained model on test and writes `metrics.json` (accuracy, macro F1, weighted precision, recall and F1, the per-class report), the confusion matrices, and the ROC and precision-recall curves to `<model>/results`:

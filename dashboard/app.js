@@ -539,6 +539,8 @@ function renderExperiments() {
   const experiments = DATA.experiments;
   container.append(colourFeaturesCard(experiments.colour_features));
   container.append(capacityCard(experiments.mlp_capacity));
+  container.append(classSizeCard(experiments.class_size));
+  container.append(learningCurveCard(experiments.learning_curve));
   container.append(seedExperimentCard({
     title: "Does data augmentation help the networks?",
     note: "Each network is trained with no augmentation, with mirror and turn, and with mirror, turn and gray. Augmentation should narrow the gap between train and held-out without lowering held-out.",
@@ -606,6 +608,64 @@ function capacityCard(capacity) {
   return card;
 }
 
+// A select of the three targets that redraws the card's charts when it changes.
+function targetPicker(onChange) {
+  const select = element("select");
+  fillSelect(select, DATA.targets.map(target => [target, target]), DATA.targets[0]);
+  select.addEventListener("change", () => onChange(select.value));
+  return element("div", { className: "controls" }, element("label", {}, ["Target", select]));
+}
+
+function classSizeCard(classSize) {
+  const card = element("div", { className: "card" }, [
+    element("h3", { text: "Do the classes with few images fail for lack of data?" }),
+    element("p", { className: "muted", text: "Each trained model scored on validation class by class. The chart keeps only the classes with at least N train images: if the macro F1 climbs as the small classes leave, those are the ones pulling it down." }),
+  ]);
+  if (!classSize) { card.append(pendingBox("not run yet", ["python -m experiments.data_amount.class_size knn mlp"])); return card; }
+  const models = [...new Set(classSize.thresholds.map(row => row.model))];
+  const legendHolder = legend(models.map(model => ({ label: model, colour: modelColour(model) })));
+  const area = element("div", { className: "chart" });
+  const draw = target => lineChart(area, {
+    series: models.map(model => ({
+      label: model, colour: modelColour(model),
+      points: classSize.thresholds.filter(row => row.model === model && row.target === target)
+        .map(row => ({ x: Math.max(1, row.minimum_train_images), y: row.macro_f1, classes: row.classes })),
+    })),
+    xLabel: "Minimum train images of the classes kept (log scale)", yLabel: "Validation macro F1", xLogarithmic: true,
+    xFormat: value => value === 1 ? "all" : formatCount(value),
+    pointLabels: point => `${point.x === 1 ? "all classes" : `at least ${formatCount(point.x)} images`} · ${point.classes} classes`,
+  });
+  card.append(targetPicker(draw), legendHolder, area);
+  draw(DATA.targets[0]);
+  if (classSize.plot) card.append(element("div", { className: "plots" }, plotFigure(classSize.plot, "F1 of every class against its train images (top) and the same curves for the three targets (bottom)")));
+  return card;
+}
+
+function learningCurveCard(curves) {
+  const card = element("div", { className: "card" }, [
+    element("h3", { text: "Would more data help?" }),
+    element("p", { className: "muted", text: "The same model trained on 10%, 25%, 50% and 100% of train and scored on validation. A line still rising at the whole of train means more images would help; the rare classes (fewer than 50 train images) show it most." }),
+  ]);
+  const panels = Object.entries(curves).map(([modelName, curve]) => {
+    const panel = element("div", {}, element("h4", { text: `${modelName.toUpperCase()}${curve ? ` · ${curve.seeds} seed${curve.seeds > 1 ? "s" : ""}` : ""}` }));
+    if (!curve) { panel.append(pendingBox("not run yet", [`python -m experiments.data_amount.learning_curve ${modelName}`])); return { panel, draw: () => {} }; }
+    const area = element("div", { className: "chart" });
+    panel.append(legend(curve.groups.map((group, index) => ({ label: group, colour: seriesColour(index) }))), area);
+    const draw = target => lineChart(area, {
+      series: curve.groups.map((group, index) => ({
+        label: group.split(" (")[0], colour: seriesColour(index),
+        points: curve.rows.filter(row => row.target === target).map(row => ({ x: row.train_images, y: row[`${group}_mean`] ?? 0, spread: row[`${group}_std`] })),
+      })),
+      xLabel: "Train images used (log scale)", yLabel: "Validation macro F1", xLogarithmic: true,
+    });
+    return { panel, draw };
+  });
+  const drawAll = target => panels.forEach(({ draw }) => draw(target));
+  card.append(targetPicker(drawAll), element("div", { className: "stack" }, panels.map(({ panel }) => panel)));
+  drawAll(DATA.targets[0]);
+  return card;
+}
+
 function seedExperimentCard({ title, note, results, command, draw, legendItems }) {
   const card = element("div", { className: "card" }, [element("h3", { text: title }), element("p", { className: "muted", text: note })]);
   const grid = element("div", { className: "grid-2" });
@@ -661,6 +721,10 @@ function renderTodo() {
     for (const [modelName, summary] of Object.entries(results)) {
       if (!summary) items.push([`${name} experiment · ${modelName}`, "Not run yet."]);
     }
+  }
+  if (!experiments.class_size) items.push(["class size analysis", "python -m experiments.data_amount.class_size knn mlp"]);
+  for (const [modelName, curve] of Object.entries(experiments.learning_curve)) {
+    if (!curve) items.push([`learning curve · ${modelName}`, `python -m experiments.data_amount.learning_curve ${modelName}`]);
   }
   items.push(["final choice", "Choose the final model on validation macro F1 and report its test scores once."]);
   const list = document.getElementById("todo-list");

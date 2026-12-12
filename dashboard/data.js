@@ -1,5 +1,5 @@
 window.DASHBOARD_DATA = {
- "generated": "2026-12-12 22:12",
+ "generated": "2026-12-12 22:33",
  "targets": [
   "subCategory",
   "articleType",
@@ -6727,6 +6727,480 @@ window.DASHBOARD_DATA = {
   "target_sets": {
    "mlp": null,
    "cnn": null
+  },
+  "class_size": {
+   "thresholds": [
+    {
+     "minimum_train_images": 0,
+     "classes": 44,
+     "macro_f1": 0.6771667806706864,
+     "model": "knn",
+     "target": "subCategory"
+    },
+    {
+     "minimum_train_images": 10,
+     "classes": 36,
+     "macro_f1": 0.7813519911900982,
+     "model": "knn",
+     "target": "subCategory"
+    },
+    {
+     "minimum_train_images": 25,
+     "classes": 32,
+     "macro_f1": 0.7988374583428286,
+     "model": "knn",
+     "target": "subCategory"
+    },
+    {
+     "minimum_train_images": 50,
+     "classes": 29,
+     "macro_f1": 0.8416348343376749,
+     "model": "knn",
+     "target": "subCategory"
+    },
+    {
+     "minimum_train_images": 100,
+     "classes": 22,
+     "macro_f1": 0.9009113074732863,
+     "model": "knn",
+     "target": "subCategory"
+    },
+    {
+     "minimum_train_images": 200,
+     "classes": 21,
+     "macro_f1": 0.8985044025586995,
+     "model": "knn",
+     "target": "subCategory"
+    },
+    {
+     "minimum_train_images": 500,
+     "classes": 13,
+     "macro_f1": 0.9200007246976551,
+     "model": "knn",
+     "target": "subCategory"
+    },
+    {
+     "minimum_train_images": 1000,
+     "classes": 6,
+     "macro_f1": 0.9582503637896155,
+     "model": "knn",
+     "target": "subCategory"
+    },
+    {
+     "minimum_train_images": 0,
+     "classes": 134,
+     "macro_f1": 0.6041951852752946,
+     "model": "knn",
+     "target": "articleType"
+    },
+    {
+     "minimum_train_images": 10,
+     "classes": 99,
+     "macro_f1": 0.7033214292278397,
+     "model": "knn",
+     "target": "articleType"
+    },
+    {
+     "minimum_train_images": 25,
+     "classes": 79,
+     "macro_f1": 0.749550172521497,
+     "model": "knn",
+     "target": "articleType"
+    },
+    {
+     "minimum_train_images": 50,
+     "classes": 62,
+     "macro_f1": 0.7704426786849281,
+     "model": "knn",
+     "target": "articleType"
+    },
+    {
+     "minimum_train_images": 100,
+     "classes": 46,
+     "macro_f1": 0.773882209837808,
+     "model": "knn",
+     "target": "articleType"
+    },
+    {
+     "minimum_train_images": 200,
+     "classes": 33,
+     "macro_f1": 0.8214565177123969,
+     "model": "knn",
+     "target": "articleType"
+    },
+    {
+     "minimum_train_images": 500,
+     "classes": 16,
+     "macro_f1": 0.8452967926294701,
+     "model": "knn",
+     "target": "articleType"
+    },
+    {
+     "minimum_train_images": 1000,
+     "classes": 8,
+     "macro_f1": 0.81613130727401,
+     "model": "knn",
+     "target": "articleType"
+    },
+    {
+     "minimum_train_images": 0,
+     "classes": 45,
+     "macro_f1": 0.27300679261667954,
+     "model": "knn",
+     "target": "baseColour"
+    },
+    {
+     "minimum_train_images": 10,
+     "classes": 43,
+     "macro_f1": 0.2798908294825716,
+     "model": "knn",
+     "target": "baseColour"
+    },
+    {
+     "minimum_train_images": 25,
+     "classes": 36,
+     "macro_f1": 0.32968441669677534,
+     "model": "knn",
+     "target": "baseColour"
+    },
+    {
+     "minimum_train_images": 50,
+     "classes": 34,
+     "macro_f1": 0.34455273080111054,
+     "model": "knn",
+     "target": "baseColour"
+    },
+    {
+     "minimum_train_images": 100,
+     "classes": 27,
+     "macro_f1": 0.3854135235312305,
+     "model": "knn",
+     "target": "baseColour"
+    },
+    {
+     "minimum_train_images": 200,
+     "classes": 19,
+     "macro_f1": 0.4354530118842707,
+     "model": "knn",
+     "target": "baseColour"
+    },
+    {
+     "minimum_train_images": 500,
+     "classes": 13,
+     "macro_f1": 0.49721887005980736,
+     "model": "knn",
+     "target": "baseColour"
+    },
+    {
+     "minimum_train_images": 1000,
+     "classes": 10,
+     "macro_f1": 0.5039793961330986,
+     "model": "knn",
+     "target": "baseColour"
+    },
+    {
+     "minimum_train_images": 0,
+     "classes": 42,
+     "macro_f1": 0.6546976476349745,
+     "model": "mlp",
+     "target": "subCategory"
+    },
+    {
+     "minimum_train_images": 10,
+     "classes": 36,
+     "macro_f1": 0.7360361444630258,
+     "model": "mlp",
+     "target": "subCategory"
+    },
+    {
+     "minimum_train_images": 25,
+     "classes": 32,
+     "macro_f1": 0.765540662520904,
+     "model": "mlp",
+     "target": "subCategory"
+    },
+    {
+     "minimum_train_images": 50,
+     "classes": 29,
+     "macro_f1": 0.8009991520280595,
+     "model": "mlp",
+     "target": "subCategory"
+    },
+    {
+     "minimum_train_images": 100,
+     "classes": 22,
+     "macro_f1": 0.8621755688534851,
+     "model": "mlp",
+     "target": "subCategory"
+    },
+    {
+     "minimum_train_images": 200,
+     "classes": 21,
+     "macro_f1": 0.8569476141882972,
+     "model": "mlp",
+     "target": "subCategory"
+    },
+    {
+     "minimum_train_images": 500,
+     "classes": 13,
+     "macro_f1": 0.9028038780290436,
+     "model": "mlp",
+     "target": "subCategory"
+    },
+    {
+     "minimum_train_images": 1000,
+     "classes": 6,
+     "macro_f1": 0.9379966239363933,
+     "model": "mlp",
+     "target": "subCategory"
+    },
+    {
+     "minimum_train_images": 0,
+     "classes": 133,
+     "macro_f1": 0.5089322481862928,
+     "model": "mlp",
+     "target": "articleType"
+    },
+    {
+     "minimum_train_images": 10,
+     "classes": 99,
+     "macro_f1": 0.6082961852738412,
+     "model": "mlp",
+     "target": "articleType"
+    },
+    {
+     "minimum_train_images": 25,
+     "classes": 79,
+     "macro_f1": 0.6492853742320568,
+     "model": "mlp",
+     "target": "articleType"
+    },
+    {
+     "minimum_train_images": 50,
+     "classes": 62,
+     "macro_f1": 0.7067301949924291,
+     "model": "mlp",
+     "target": "articleType"
+    },
+    {
+     "minimum_train_images": 100,
+     "classes": 46,
+     "macro_f1": 0.7365549519450599,
+     "model": "mlp",
+     "target": "articleType"
+    },
+    {
+     "minimum_train_images": 200,
+     "classes": 33,
+     "macro_f1": 0.7929100430795859,
+     "model": "mlp",
+     "target": "articleType"
+    },
+    {
+     "minimum_train_images": 500,
+     "classes": 16,
+     "macro_f1": 0.841029844081773,
+     "model": "mlp",
+     "target": "articleType"
+    },
+    {
+     "minimum_train_images": 1000,
+     "classes": 8,
+     "macro_f1": 0.8024540501196815,
+     "model": "mlp",
+     "target": "articleType"
+    },
+    {
+     "minimum_train_images": 0,
+     "classes": 46,
+     "macro_f1": 0.26729573000949264,
+     "model": "mlp",
+     "target": "baseColour"
+    },
+    {
+     "minimum_train_images": 10,
+     "classes": 43,
+     "macro_f1": 0.28594426931248057,
+     "model": "mlp",
+     "target": "baseColour"
+    },
+    {
+     "minimum_train_images": 25,
+     "classes": 36,
+     "macro_f1": 0.33598898834546287,
+     "model": "mlp",
+     "target": "baseColour"
+    },
+    {
+     "minimum_train_images": 50,
+     "classes": 34,
+     "macro_f1": 0.3557530464834313,
+     "model": "mlp",
+     "target": "baseColour"
+    },
+    {
+     "minimum_train_images": 100,
+     "classes": 27,
+     "macro_f1": 0.40595643727622616,
+     "model": "mlp",
+     "target": "baseColour"
+    },
+    {
+     "minimum_train_images": 200,
+     "classes": 19,
+     "macro_f1": 0.4662698196278844,
+     "model": "mlp",
+     "target": "baseColour"
+    },
+    {
+     "minimum_train_images": 500,
+     "classes": 13,
+     "macro_f1": 0.561941522061226,
+     "model": "mlp",
+     "target": "baseColour"
+    },
+    {
+     "minimum_train_images": 1000,
+     "classes": 10,
+     "macro_f1": 0.5876081539945807,
+     "model": "mlp",
+     "target": "baseColour"
+    }
+   ],
+   "plot": "assets/experiments/class_size.png"
+  },
+  "learning_curve": {
+   "knn": {
+    "seeds": 3,
+    "groups": [
+     "all classes",
+     "rare (< 50 train images)",
+     "common (>= 50)"
+    ],
+    "rows": [
+     {
+      "target": "articleType",
+      "train_images": 3109,
+      "all classes_mean": 0.35760042441493195,
+      "all classes_std": 0.01713466251134249,
+      "rare (< 50 train images)_mean": 0.14885866665319514,
+      "rare (< 50 train images)_std": 0.023793602262264898,
+      "common (>= 50)_mean": 0.5955600007410605,
+      "common (>= 50)_std": 0.008553494912682733
+     },
+     {
+      "target": "articleType",
+      "train_images": 7773,
+      "all classes_mean": 0.451354229845883,
+      "all classes_std": 0.02488449345850585,
+      "rare (< 50 train images)_mean": 0.26850261167940875,
+      "rare (< 50 train images)_std": 0.03903314852399511,
+      "common (>= 50)_mean": 0.660875175945092,
+      "common (>= 50)_std": 0.009590502313020473
+     },
+     {
+      "target": "articleType",
+      "train_images": 15547,
+      "all classes_mean": 0.5200283484267944,
+      "all classes_std": 0.02059337174685367,
+      "rare (< 50 train images)_mean": 0.35433285853834756,
+      "rare (< 50 train images)_std": 0.0364565867866097,
+      "common (>= 50)_mean": 0.7132615491033224,
+      "common (>= 50)_std": 0.003986106916421646
+     },
+     {
+      "target": "articleType",
+      "train_images": 31095,
+      "all classes_mean": 0.6041951852752946,
+      "all classes_std": 0.0,
+      "rare (< 50 train images)_mean": 0.4610376215058878,
+      "rare (< 50 train images)_std": 0.0,
+      "common (>= 50)_mean": 0.7704426786849282,
+      "common (>= 50)_std": 0.0
+     },
+     {
+      "target": "baseColour",
+      "train_images": 3079,
+      "all classes_mean": 0.18098854876171555,
+      "all classes_std": 0.00816700794451987,
+      "rare (< 50 train images)_mean": 0.018578137262347787,
+      "rare (< 50 train images)_std": 0.01615350871172177,
+      "common (>= 50)_mean": 0.236715058330267,
+      "common (>= 50)_std": 0.01395125518873432
+     },
+     {
+      "target": "baseColour",
+      "train_images": 7699,
+      "all classes_mean": 0.2173195523862561,
+      "all classes_std": 0.006087187149358421,
+      "rare (< 50 train images)_mean": 0.036410478366219995,
+      "rare (< 50 train images)_std": 0.004106848000178451,
+      "common (>= 50)_mean": 0.27934670044090576,
+      "common (>= 50)_std": 0.006026386308147108
+     },
+     {
+      "target": "baseColour",
+      "train_images": 15398,
+      "all classes_mean": 0.255770487786915,
+      "all classes_std": 0.005256801964203452,
+      "rare (< 50 train images)_mean": 0.05671463352236602,
+      "rare (< 50 train images)_std": 0.015293522187711201,
+      "common (>= 50)_mean": 0.3201709112254456,
+      "common (>= 50)_std": 0.006310535003838509
+     },
+     {
+      "target": "baseColour",
+      "train_images": 30797,
+      "all classes_mean": 0.2728359282470658,
+      "all classes_std": 1.5633507671686676e-05,
+      "rare (< 50 train images)_mean": 0.051864801864801864,
+      "rare (< 50 train images)_std": 0.0,
+      "common (>= 50)_mean": 0.3443265867825041,
+      "common (>= 50)_std": 2.0691407212516337e-05
+     },
+     {
+      "target": "subCategory",
+      "train_images": 3109,
+      "all classes_mean": 0.5278922686314601,
+      "all classes_std": 0.030355313689033648,
+      "rare (< 50 train images)_mean": 0.10214310576301527,
+      "rare (< 50 train images)_std": 0.08524599429565566,
+      "common (>= 50)_mean": 0.7187453416414525,
+      "common (>= 50)_std": 0.009497679356120965
+     },
+     {
+      "target": "subCategory",
+      "train_images": 7773,
+      "all classes_mean": 0.5936073911886334,
+      "all classes_std": 0.026046996626874208,
+      "rare (< 50 train images)_mean": 0.22169895631434092,
+      "rare (< 50 train images)_std": 0.0741481157715473,
+      "common (>= 50)_mean": 0.7603249654426266,
+      "common (>= 50)_std": 0.009484259011682792
+     },
+     {
+      "target": "subCategory",
+      "train_images": 15547,
+      "all classes_mean": 0.6399885946769388,
+      "all classes_std": 0.0025553397925968824,
+      "rare (< 50 train images)_mean": 0.30152424640002273,
+      "rare (< 50 train images)_std": 0.015820888733462005,
+      "common (>= 50)_mean": 0.8033851766037259,
+      "common (>= 50)_std": 0.0038906839852687514
+     },
+     {
+      "target": "subCategory",
+      "train_images": 31095,
+      "all classes_mean": 0.6771667806706864,
+      "all classes_std": 0.0,
+      "rare (< 50 train images)_mean": 0.3591952102478419,
+      "rare (< 50 train images)_std": 0.0,
+      "common (>= 50)_mean": 0.8416348343376749,
+      "common (>= 50)_std": 0.0
+     }
+    ]
+   },
+   "mlp": null
   }
  }
 };
