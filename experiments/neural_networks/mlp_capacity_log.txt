@@ -1,15 +1,29 @@
-(64,): 936,809 weights, train 0.354, held-out 0.305
-(256,): 3,746,537 weights, train 0.497, held-out 0.372
-(512, 256): 7,564,521 weights, train 0.613, held-out 0.423
-(1024, 512): 15,390,953 weights, train 0.807, held-out 0.476
-(2048, 1024): 31,830,249 weights, train 0.660, held-out 0.428
-(2048, 1024, 512): 32,235,753 weights, train 0.787, held-out 0.463
-(4096, 2048, 1024): 69,714,153 weights, train 0.840, held-out 0.465
-      hidden_units  weights  best_epoch  train_macro_f1  held_out_macro_f1
-             (64,)   936809          53           0.354              0.305
-            (256,)  3746537          23           0.497              0.372
-        (512, 256)  7564521          26           0.613              0.423
-       (1024, 512) 15390953          38           0.807              0.476
-      (2048, 1024) 31830249          17           0.660              0.428
- (2048, 1024, 512) 32235753          30           0.787              0.463
-(4096, 2048, 1024) 69714153          31           0.840              0.465
+(64, 32) seed 42: train 0.335, held-out 0.299 (best epoch 64)
+(64, 32) seed 43: train 0.306, held-out 0.294 (best epoch 52)
+(64, 32) seed 44: train 0.272, held-out 0.264 (best epoch 33)
+(128, 64) seed 42: train 0.372, held-out 0.327 (best epoch 30)
+(128, 64) seed 43: train 0.444, held-out 0.338 (best epoch 49)
+(128, 64) seed 44: train 0.471, held-out 0.359 (best epoch 51)
+(256, 128) seed 42: train 0.574, held-out 0.404 (best epoch 36)
+(256, 128) seed 43: train 0.545, held-out 0.403 (best epoch 36)
+(256, 128) seed 44: train 0.522, held-out 0.388 (best epoch 32)
+(512, 256) seed 42: train 0.613, held-out 0.423 (best epoch 26)
+(512, 256) seed 43: train 0.520, held-out 0.403 (best epoch 18)
+(512, 256) seed 44: train 0.648, held-out 0.437 (best epoch 31)
+(1024, 512) seed 42: train 0.807, held-out 0.476 (best epoch 38)
+(1024, 512) seed 43: train 0.827, held-out 0.465 (best epoch 40)
+(1024, 512) seed 44: train 0.729, held-out 0.459 (best epoch 28)
+(2048, 1024) seed 42: train 0.660, held-out 0.428 (best epoch 17)
+(2048, 1024) seed 43: train 0.865, held-out 0.476 (best epoch 40)
+(2048, 1024) seed 44: train 0.870, held-out 0.483 (best epoch 39)
+(4096, 2048) seed 42: train 0.853, held-out 0.477 (best epoch 31)
+(4096, 2048) seed 43: train 0.786, held-out 0.462 (best epoch 24)
+(4096, 2048) seed 44: train 0.872, held-out 0.473 (best epoch 32)
+ weights hidden_units  train_macro_f1_mean  train_macro_f1_std  held_out_macro_f1_mean  held_out_macro_f1_std
+  931433     (64, 32)                0.304               0.032                   0.285                  0.019
+ 1866729    (128, 64)                0.429               0.051                   0.341                  0.016
+ 3749609   (256, 128)                0.547               0.026                   0.398                  0.009
+ 7564521   (512, 256)                0.594               0.066                   0.421                  0.017
+15390953  (1024, 512)                0.788               0.052                   0.467                  0.009
+31830249 (2048, 1024)                0.798               0.120                   0.462                  0.030
+67854569 (4096, 2048)                0.837               0.045                   0.471                  0.008
