@@ -11,7 +11,7 @@ from torch import nn
 from torchvision import models
 
 from augmentation import augment_batch
-from common import MODELS_DIR, TARGET_COLUMNS
+from common import MODELS_DIR
 from image_data import IMAGE_SIZE, NO_LABEL, TrainingData, to_network_input
 
 PIXELS_PER_IMAGE = IMAGE_SIZE[0] * IMAGE_SIZE[1] * 3
@@ -19,8 +19,8 @@ BATCH_SIZE = 256
 MAX_EPOCHS = 100
 EPOCHS_WITHOUT_IMPROVEMENT_LIMIT = 5
 WEIGHT_DECAY = 0.01
-# Parameters that change how a network is trained, not how it is built.
-TRAINING_ONLY_PARAMETERS = {"learning_rate", "augmentation"}
+# Parameters the network builders do not take: how a network is trained, and which heads it has.
+NOT_BUILDER_PARAMETERS = {"learning_rate", "augmentation", "targets"}
 
 class MultiHeadNetwork(nn.Module):
     """A body shared by every target, which turns an image into a vector, and one head per target
@@ -30,6 +30,10 @@ class MultiHeadNetwork(nn.Module):
         super().__init__()
         self.body = body
         self.heads = nn.ModuleDict({target: nn.Linear(body_output_size, count) for target, count in class_counts.items()})
+
+    @property
+    def targets(self) -> list[str]:
+        return list(self.heads)
 
     def forward(self, images: torch.Tensor) -> dict[str, torch.Tensor]:
         shared = self.body(images)
@@ -67,11 +71,13 @@ def load_network(model_name: str, device: torch.device) -> tuple[MultiHeadNetwor
     return network, saved["class_names"]
 
 def build_network(model_name: str, class_counts: dict[str, int], parameters: dict) -> MultiHeadNetwork:
-    architecture = {name: value for name, value in parameters.items() if name not in TRAINING_ONLY_PARAMETERS}
-    return NETWORK_BUILDERS[model_name](class_counts, **architecture)
+    """The network with one head per target in parameters["targets"], or per target of class_counts if absent."""
+    targets = parameters.get("targets", tuple(class_counts))
+    architecture = {name: value for name, value in parameters.items() if name not in NOT_BUILDER_PARAMETERS}
+    return NETWORK_BUILDERS[model_name]({target: class_counts[target] for target in targets}, **architecture)
 
 def train_with_early_stopping(network: MultiHeadNetwork, learning_rate: float, train_data: TrainingData, held_out: TrainingData, augmentation: str = "none") -> list[dict]:
-    """Train until the held-out macro F1 (the mean of the three targets) has not improved for
+    """Train until the held-out macro F1 (the mean of the network's targets) has not improved for
     EPOCHS_WITHOUT_IMPROVEMENT_LIMIT epochs, and keep the weights of the best epoch. Returns one row per epoch."""
     optimizer = build_optimizer(network, learning_rate)
     history, best_score, best_weights, epochs_without_improvement = [], -1.0, None, 0
@@ -99,7 +105,7 @@ def build_optimizer(network: MultiHeadNetwork, learning_rate: float) -> torch.op
 
 def train_one_epoch(network: MultiHeadNetwork, optimizer: torch.optim.Optimizer, train_data: TrainingData, augmentation: str = "none") -> float:
     """One pass over train in random batches, each one augmented (see augmentation.AUGMENTATIONS); the loss
-    is the sum of the three heads' losses."""
+    is the sum of the losses of the network's heads."""
     network.train()
     loss_function = nn.CrossEntropyLoss(ignore_index=NO_LABEL)
     total_loss = 0.0
@@ -107,7 +113,7 @@ def train_one_epoch(network: MultiHeadNetwork, optimizer: torch.optim.Optimizer,
         batch_labels = {target: codes[batch] for target, codes in train_data.labels.items()}
         pixels, batch_labels = augment_batch(train_data.pixels[batch], batch_labels, augmentation)
         scores = network(to_network_input(pixels))
-        loss = sum(loss_function(scores[target], batch_labels[target]) for target in TARGET_COLUMNS)
+        loss = sum(loss_function(scores[target], batch_labels[target]) for target in network.targets)
         optimizer.zero_grad()
         loss.backward()
         optimizer.step()
@@ -116,12 +122,12 @@ def train_one_epoch(network: MultiHeadNetwork, optimizer: torch.optim.Optimizer,
 
 @torch.no_grad()
 def predict_probabilities(network: MultiHeadNetwork, pixels: torch.Tensor) -> dict[str, np.ndarray]:
-    """The probability of every class for every image, per target (softmax of the head's scores)."""
+    """The probability of every class for every image, per head (softmax of the head's scores)."""
     network.eval()
-    probabilities = {target: [] for target in TARGET_COLUMNS}
+    probabilities = {target: [] for target in network.targets}
     for batch in torch.arange(len(pixels), device=pixels.device).split(BATCH_SIZE):
         scores = network(to_network_input(pixels[batch]))
-        for target in TARGET_COLUMNS:
+        for target in network.targets:
             probabilities[target].append(torch.softmax(scores[target], dim=1).cpu())
     return {target: torch.cat(batches).numpy() for target, batches in probabilities.items()}
 
@@ -132,7 +138,7 @@ def predict_classes(network: MultiHeadNetwork, pixels: torch.Tensor) -> dict[str
 def macro_f1_per_target(network: MultiHeadNetwork, data: TrainingData) -> dict[str, float]:
     predictions = predict_classes(network, data.pixels)
     scores = {}
-    for target in TARGET_COLUMNS:
+    for target in network.targets:
         labels = data.labels[target].cpu().numpy()
         has_label = labels != NO_LABEL
         scores[target] = float(f1_score(labels[has_label], predictions[target][has_label], average="macro", zero_division=0))
