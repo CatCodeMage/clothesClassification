@@ -14,6 +14,7 @@ from PIL import Image
 from common import DATASET_DIR, IMAGE_FOLDER_OF_SPLIT, TARGET_COLUMNS
 
 IMAGE_SIZE = (60, 80)
+NO_LABEL = -100
 
 @dataclass
 class ImageSplit:
@@ -33,7 +34,21 @@ def load_image_split(split: str) -> ImageSplit:
             pixels.append(np.asarray(image.convert("RGB").resize(IMAGE_SIZE)))
     return ImageSplit(styles["id"].to_numpy(), np.stack(pixels), np.array(is_grayscale), styles[list(TARGET_COLUMNS)].reset_index(drop=True))
 
+def class_names_per_target(train: ImageSplit) -> dict[str, list[str]]:
+    return {target: sorted(train.labels[target].unique()) for target in TARGET_COLUMNS}
+
+def encode_labels(split: ImageSplit, class_names: dict[str, list[str]]) -> dict[str, np.ndarray]: 
+    encoded = {
+        target: pd.Categorical(split.labels[target], categories=class_names[target]).codes.astype(np.int64)
+        for target in TARGET_COLUMNS
+    }
+    encoded["baseColour"][split.is_grayscale] = NO_LABEL
+    return encoded
+
 if __name__ == "__main__":
     train = load_image_split("train")
-    print(f"{len(train.ids)} images, pixels {train.pixels.shape} {train.pixels.dtype}, {train.is_grayscale.sum()} grayscale")
-    print(train.labels.nunique().to_dict())
+    class_names = class_names_per_target(train)
+    train_labels = encode_labels(train, class_names)
+    for target in TARGET_COLUMNS:
+        print(f"{target}: {len(class_names[target])} classes, first image is {train_labels[target][0]} = {train.labels[target][0]}, "
+              f"{(train_labels[target] == NO_LABEL).sum()} images without label")
