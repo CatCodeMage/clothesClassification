@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import copy
+
 import numpy as np
 import torch
 from sklearn.metrics import f1_score
@@ -9,6 +11,7 @@ from torch import nn
 
 from common import TARGET_COLUMNS
 from image_data import IMAGE_SIZE, NO_LABEL, TrainingData, to_network_input
+
 
 PIXELS_PER_IMAGE = IMAGE_SIZE[0] * IMAGE_SIZE[1] * 3
 BATCH_SIZE = 256
@@ -45,20 +48,21 @@ def build_network(model_name: str, class_counts: dict[str, int], parameters: dic
 
 def train_with_early_stopping(network: MultiHeadNetwork, learning_rate: float, train_data: TrainingData, held_out: TrainingData) -> list[dict]:
     """Train until the held-out macro F1 (the mean of the three targets) has not improved for
-    EPOCHS_WITHOUT_IMPROVEMENT_LIMIT epochs. Returns one row per epoch."""
+    EPOCHS_WITHOUT_IMPROVEMENT_LIMIT epochs, and keep the weights of the best epoch. Returns one row per epoch."""
     optimizer = build_optimizer(network, learning_rate)
-    history, best_score, epochs_without_improvement = [], -1.0, 0
+    history, best_score, best_weights, epochs_without_improvement = [], -1.0, None, 0
     for epoch in range(1, MAX_EPOCHS + 1):
         train_loss = train_one_epoch(network, optimizer, train_data)
         held_out_f1 = macro_f1_per_target(network, held_out)
         mean_f1 = float(np.mean(list(held_out_f1.values())))
         history.append({"epoch": epoch, "train_loss": train_loss, **held_out_f1, "mean": mean_f1})
         if mean_f1 > best_score:
-            best_score, epochs_without_improvement = mean_f1, 0
+            best_score, best_weights, epochs_without_improvement = mean_f1, copy.deepcopy(network.state_dict()), 0
         else:
             epochs_without_improvement += 1
             if epochs_without_improvement == EPOCHS_WITHOUT_IMPROVEMENT_LIMIT:
                 break
+    network.load_state_dict(best_weights)
     return history
 
 def train_for_epochs(network: MultiHeadNetwork, learning_rate: float, train_data: TrainingData, epoch_count: int) -> None:
