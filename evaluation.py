@@ -1,4 +1,5 @@
-"""Evaluate a trained model on the test features: metrics.json, confusion matrices and ROC curves.
+"""Evaluate a trained model on test: metrics.json, confusion matrices and ROC curves.
+Feature models (knn, svm...) read the test feature archives; networks (mlp...) read the test images.
 
 Usage: python -m evaluation knn
 """
@@ -7,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import json
+from dataclasses import dataclass
 from pathlib import Path
 
 import matplotlib
@@ -14,6 +16,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
+import torch
 from sklearn.metrics import (
     accuracy_score,
     classification_report,
@@ -25,31 +28,68 @@ from sklearn.metrics import (
     roc_curve,
 )
 
-from common import MODEL_NAMES, TARGET_COLUMNS, features_for, jsonable, labels_for, load_archive, load_model, predict_target, features_path
+from common import MODEL_NAMES, TARGET_COLUMNS, features_for, features_path, jsonable, labels_for, load_archive, load_model, predict_target
+from image_data import NO_LABEL, encode_labels, load_image_split
+from networks import NETWORK_BUILDERS, available_device, load_network, predict_probabilities
 
 ROC_CLASSES_DRAWN = 10
 ROC_FIGURE_SIZE = (11, 6)
 
+@dataclass
+class TargetPredictions:
+    """What a model says about one target on test, next to the truth."""
+    y_true: np.ndarray
+    y_pred: np.ndarray
+    classes: list[str]
+    probabilities: np.ndarray | None
 
 def evaluate_model(model_name: str) -> dict:
-    """Evaluate models/<model_name>.pkl and save everything in <model_name>/results."""
-    bundle = load_model(model_name)
+    """Evaluate models/<model_name> on test and save everything in <model_name>/results."""
     results_dir = Path(model_name) / "results"
     results_dir.mkdir(parents=True, exist_ok=True)
-    metrics = {"model": bundle.get("model_type", model_name), "targets": {}}
-
-    for target in TARGET_COLUMNS:
-        data = load_archive(features_path("test", target))
-        x_test = features_for(data)
-        y_true = labels_for(data, target)
-        y_pred = predict_target(bundle, target, x_test)
-        classes, probabilities = classes_and_probabilities(bundle, target, x_test, y_true)
-        metrics["targets"][target] = evaluate_target(y_true, y_pred, classes, probabilities, target, results_dir)
-
+    metrics = {"model": model_name, "targets": {}}
+    for target, predictions in test_predictions(model_name).items():
+        metrics["targets"][target] = evaluate_target(
+            predictions.y_true, predictions.y_pred, predictions.classes, predictions.probabilities, target, results_dir
+        )
     (results_dir / "metrics.json").write_text(json.dumps(jsonable(metrics), indent=2), encoding="utf-8")
     print(f"Saved metrics and plots to {results_dir}")
     return metrics
 
+def test_predictions(model_name: str) -> dict[str, TargetPredictions]:
+    if model_name in NETWORK_BUILDERS:
+        return network_test_predictions(model_name)
+    return feature_model_test_predictions(model_name)
+
+def feature_model_test_predictions(model_name: str) -> dict[str, TargetPredictions]:
+    """Each target is predicted from its own test feature archive."""
+    bundle = load_model(model_name)
+    predictions = {}
+    for target in TARGET_COLUMNS:
+        data = load_archive(features_path("test", target))
+        x_test = features_for(data)
+        y_true = labels_for(data, target)
+        classes, probabilities = classes_and_probabilities(bundle, target, x_test, y_true)
+        predictions[target] = TargetPredictions(y_true, predict_target(bundle, target, x_test), classes, probabilities)
+    return predictions
+
+def network_test_predictions(model_name: str) -> dict[str, TargetPredictions]:
+    """One pass of the network over the test images gives the three targets. Images without a label
+    for a target (grayscale ones for baseColour) are left out of that target, as in training."""
+    device = available_device()
+    network, class_names = load_network(model_name, device)
+    test = load_image_split("test")
+    probabilities = predict_probabilities(network, torch.from_numpy(test.pixels).to(device))
+    encoded_labels = encode_labels(test, class_names)
+    predictions = {}
+    for target in TARGET_COLUMNS:
+        has_label = encoded_labels[target] != NO_LABEL
+        classes = class_names[target]
+        target_probabilities = probabilities[target][has_label]
+        y_true = test.labels[target].to_numpy()[has_label].astype(str)
+        y_pred = np.array(classes)[target_probabilities.argmax(axis=1)]
+        predictions[target] = TargetPredictions(y_true, y_pred, classes, target_probabilities)
+    return predictions
 
 def classes_and_probabilities(bundle: dict, target: str, features, y_true) -> tuple[list[str], np.ndarray | None]:
     """Return the class order and its probabilities. KMeans has no probabilities, so its classes are
@@ -137,9 +177,7 @@ def save_figure(figure, path: Path) -> None:
     figure.savefig(path, dpi=150)
     plt.close(figure)
 
-    
-
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Evaluate a trained model on the test features.")
-    parser.add_argument("model", choices=MODEL_NAMES)
+    parser = argparse.ArgumentParser(description="Evaluate a trained model on test.")
+    parser.add_argument("model", choices=MODEL_NAMES + tuple(NETWORK_BUILDERS))
     evaluate_model(parser.parse_args().model)

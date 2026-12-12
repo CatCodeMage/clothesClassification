@@ -17,7 +17,7 @@ from sklearn.model_selection import ParameterGrid
 
 from common import MODELS_DIR
 from image_data import TrainingData, class_names_per_target, load_image_split, to_training_data
-from networks import NETWORK_BUILDERS, MultiHeadNetwork, build_network, macro_f1_per_target, train_for_epochs, train_with_early_stopping
+from networks import NETWORK_BUILDERS, MultiHeadNetwork, build_network, macro_f1_per_target, train_for_epochs, train_with_early_stopping, available_device
 
 SEARCH_HELD_OUT_SHARE = 0.2
 RANDOM_STATE = 42
@@ -30,7 +30,7 @@ PARAMETER_GRIDS = {
 }
 
 def train_image_model(model_name: str) -> None:
-    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    device = available_device()
     train = load_image_split("train")
     class_names = class_names_per_target(train)
     train_data = to_training_data(train, class_names, device)

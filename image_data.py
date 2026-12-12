@@ -39,8 +39,11 @@ def load_image_split(split: str) -> ImageSplit:
     for product_id in styles["id"]:
         with Image.open(folder / "images" / f"{product_id}.jpg") as image:
             is_grayscale.append(image.mode != "RGB")
-            pixels.append(np.asarray(image.convert("RGB").resize(IMAGE_SIZE)))
+            pixels.append(image_pixels(image))
     return ImageSplit(styles["id"].to_numpy(), np.stack(pixels), np.array(is_grayscale), styles[list(TARGET_COLUMNS)].reset_index(drop=True))
+
+def image_pixels(image: Image.Image) -> np.ndarray:
+    return np.array(image.convert("RGB").resize(IMAGE_SIZE))
 
 def class_names_per_target(train: ImageSplit) -> dict[str, list[str]]:
     """The classes each head predicts, in the order of its outputs: those seen in train."""

@@ -9,9 +9,8 @@ import torch
 from sklearn.metrics import f1_score
 from torch import nn
 
-from common import TARGET_COLUMNS
+from common import MODELS_DIR, TARGET_COLUMNS
 from image_data import IMAGE_SIZE, NO_LABEL, TrainingData, to_network_input
-
 
 PIXELS_PER_IMAGE = IMAGE_SIZE[0] * IMAGE_SIZE[1] * 3
 BATCH_SIZE = 256
@@ -41,6 +40,17 @@ def build_mlp(class_counts: dict[str, int], hidden_units: tuple[int, ...], dropo
     return MultiHeadNetwork(nn.Sequential(*layers), input_size, class_counts)
 
 NETWORK_BUILDERS = {"mlp": build_mlp}
+
+def available_device() -> torch.device:
+    return torch.device("cuda" if torch.cuda.is_available() else "cpu")
+
+def load_network(model_name: str, device: torch.device) -> tuple[MultiHeadNetwork, dict[str, list[str]]]:
+    """Rebuild models/<model_name>.pt with its saved parameters and weights; also return the class names of each head."""
+    saved = torch.load(MODELS_DIR / f"{model_name}.pt", map_location=device, weights_only=True)
+    class_counts = {target: len(names) for target, names in saved["class_names"].items()}
+    network = build_network(model_name, class_counts, saved["parameters"]).to(device)
+    network.load_state_dict(saved["weights"])
+    return network, saved["class_names"]
 
 def build_network(model_name: str, class_counts: dict[str, int], parameters: dict) -> MultiHeadNetwork:
     architecture = {name: value for name, value in parameters.items() if name != "learning_rate"}
@@ -88,15 +98,19 @@ def train_one_epoch(network: MultiHeadNetwork, optimizer: torch.optim.Optimizer,
     return total_loss / len(train_data.pixels)
 
 @torch.no_grad()
-def predict_classes(network: MultiHeadNetwork, pixels: torch.Tensor) -> dict[str, np.ndarray]:
-    """The position of the highest-scoring class of every image, per target."""
+def predict_probabilities(network: MultiHeadNetwork, pixels: torch.Tensor) -> dict[str, np.ndarray]:
+    """The probability of every class for every image, per target (softmax of the head's scores)."""
     network.eval()
-    predictions = {target: [] for target in TARGET_COLUMNS}
+    probabilities = {target: [] for target in TARGET_COLUMNS}
     for batch in torch.arange(len(pixels), device=pixels.device).split(BATCH_SIZE):
         scores = network(to_network_input(pixels[batch]))
         for target in TARGET_COLUMNS:
-            predictions[target].append(scores[target].argmax(dim=1).cpu())
-    return {target: torch.cat(batches).numpy() for target, batches in predictions.items()}
+            probabilities[target].append(torch.softmax(scores[target], dim=1).cpu())
+    return {target: torch.cat(batches).numpy() for target, batches in probabilities.items()}
+
+def predict_classes(network: MultiHeadNetwork, pixels: torch.Tensor) -> dict[str, np.ndarray]:
+    """The position of the most probable class of every image, per target."""
+    return {target: target_probabilities.argmax(axis=1) for target, target_probabilities in predict_probabilities(network, pixels).items()}
 
 def macro_f1_per_target(network: MultiHeadNetwork, data: TrainingData) -> dict[str, float]:
     predictions = predict_classes(network, data.pixels)
