@@ -10,21 +10,19 @@ Usage: python -m experiments.neural_networks.target_sets mlp [--seeds 42 43 44]
 from __future__ import annotations
 
 import argparse
-import ast
 from pathlib import Path
 
 import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-import numpy as np
 import pandas as pd
 import torch
 
 from common import TARGET_COLUMNS
 from image_data import TrainingData, class_names_per_target, load_image_split, to_training_data
 from networks import NETWORK_BUILDERS, available_device, build_network, macro_f1_per_target, train_with_early_stopping
-from train_images import PARAMETER_GRIDS, augmentation_of, split_off_held_out
+from train_images import augmentation_of, best_search_parameters, split_off_held_out
 
 TARGET_SETS = {
     "all three": ("subCategory", "articleType", "baseColour"),
@@ -37,17 +35,6 @@ DEFAULT_SEEDS = (42, 43, 44)
 RESULTS_DIR = Path("experiments/neural_networks")
 # One fixed colour per target set, in the order of TARGET_SETS, so a set keeps its colour in every group.
 TARGET_SET_COLORS = ("#2a6f97", "#e07a1f", "#4d9a5b", "#8a5cb8", "#c2484d")
-
-def best_search_parameters(model_name: str) -> dict:
-    """The best combination of <model_name>/results/search.csv, written by train_images."""
-    best_row = pd.read_csv(Path(model_name) / "results" / "search.csv").iloc[0]
-    return {name: parse_csv_value(best_row[name]) for name in PARAMETER_GRIDS[model_name]}
-
-def parse_csv_value(value):
-    """A value as the search used it: tuples such as hidden_units come back from the CSV as text."""
-    if isinstance(value, str):
-        return ast.literal_eval(value) if value.startswith("(") else value
-    return value.item() if isinstance(value, np.generic) else value
 
 def measure_run(model_name: str, parameters: dict, set_name: str, seed: int, class_counts: dict[str, int], search_train: TrainingData, held_out: TrainingData) -> dict:
     """Train the network with the heads of one target set from one seed and score its best epoch on held-out."""

@@ -9,8 +9,10 @@ Usage: python -m train_images mlp
 from __future__ import annotations
 
 import argparse
+import ast
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 import torch
 from sklearn.model_selection import ParameterGrid
@@ -18,6 +20,8 @@ from sklearn.model_selection import ParameterGrid
 from common import MODELS_DIR
 from image_data import TrainingData, class_names_per_target, load_image_split, to_training_data
 from networks import NETWORK_BUILDERS, MultiHeadNetwork, available_device, build_network, macro_f1_per_target, train_for_epochs, train_with_early_stopping
+
+
 
 SEARCH_HELD_OUT_SHARE = 0.2
 RANDOM_STATE = 42
@@ -88,6 +92,18 @@ def save_search_table(model_name: str, rows: list[dict]) -> None:
     results_dir = Path(model_name) / "results"
     results_dir.mkdir(parents=True, exist_ok=True)
     pd.DataFrame(rows).sort_values("mean", ascending=False).to_csv(results_dir / "search.csv", index=False)
+
+def best_search_parameters(model_name: str) -> dict:
+    """The best combination of <model_name>/results/search.csv, as the search used it, so experiments
+    can start from it without copying numbers by hand."""
+    best_row = pd.read_csv(Path(model_name) / "results" / "search.csv").iloc[0]
+    return {name: parse_csv_value(best_row[name]) for name in PARAMETER_GRIDS[model_name]}
+
+def parse_csv_value(value):
+    """Tuples such as hidden_units come back from the CSV as text, and numbers as numpy numbers."""
+    if isinstance(value, str):
+        return ast.literal_eval(value) if value.startswith("(") else value
+    return value.item() if isinstance(value, np.generic) else value
 
 def save_network(model_name: str, network: MultiHeadNetwork, class_names: dict[str, list[str]], parameters: dict, history: list[dict]) -> None:
     """The weights go to models/<model>.pt with the class names each head's outputs stand for and the
