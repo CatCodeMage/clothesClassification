@@ -11,6 +11,10 @@ import numpy as np
 TARGET_COLUMNS = ("subCategory", "articleType", "baseColour")
 TARGET_ALIASES = {"color": "baseColour", "type": "subCategory", "subtype": "articleType"}
 MODEL_NAMES = ("dummy", "knn", "svm", "kmeans")
+# The feature models that can also train on augmented copies of train (see augmented_features.py); the
+# SVM is left out because its training time grows with the square of the number of rows.
+AUGMENTED_MODELS = ("knn", "kmeans")
+AUGMENTED_MODEL_NAMES = tuple(f"{model_name}_augmented" for model_name in AUGMENTED_MODELS)
 MODELS_DIR = Path("models")
 FEATURES_DIR = Path("features")
 DATASET_DIR = Path("dataset")

@@ -29,8 +29,7 @@ from sklearn.metrics import (
     roc_auc_score,
     roc_curve,
 )
-
-from common import MODEL_NAMES, TARGET_COLUMNS, features_for, features_path, jsonable, labels_for, load_archive, load_model, predict_target
+from common import AUGMENTED_MODEL_NAMES, MODEL_NAMES, TARGET_COLUMNS, features_for, features_path, jsonable, labels_for, load_archive, load_model, predict_target
 from image_data import NO_LABEL, encode_labels, load_image_split
 from networks import NETWORK_BUILDERS, available_device, load_network, predict_probabilities
 
@@ -203,5 +202,5 @@ def save_figure(figure, path: Path) -> None:
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Evaluate a trained model on test.")
-    parser.add_argument("model", choices=MODEL_NAMES + tuple(NETWORK_BUILDERS))
+    parser.add_argument("model", choices=MODEL_NAMES + AUGMENTED_MODEL_NAMES + tuple(NETWORK_BUILDERS))
     evaluate_model(parser.parse_args().model)

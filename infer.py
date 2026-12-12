@@ -13,7 +13,7 @@ import torch
 from PIL import Image
 
 from colour_features import colour_model_input
-from common import MODEL_NAMES, TARGET_COLUMNS, load_model, predict_target
+from common import AUGMENTED_MODEL_NAMES, MODEL_NAMES, TARGET_COLUMNS, load_model, predict_target
 from feature_extractor import extract_single_feature
 from image_data import image_pixels
 from networks import NETWORK_BUILDERS, available_device, load_network, predict_probabilities
@@ -47,7 +47,7 @@ def model_inputs_for_image(image_path: str | Path) -> dict[str, np.ndarray]:
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Predict the three targets of one image with a trained model.")
-    parser.add_argument("model", choices=MODEL_NAMES + tuple(NETWORK_BUILDERS))
+    parser.add_argument("model", choices=MODEL_NAMES + AUGMENTED_MODEL_NAMES + tuple(NETWORK_BUILDERS))
     parser.add_argument("image", nargs="?", default=DEFAULT_IMAGE, type=Path)
     arguments = parser.parse_args()
     print(predict_image(arguments.model, arguments.image))
