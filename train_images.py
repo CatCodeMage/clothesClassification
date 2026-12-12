@@ -12,8 +12,10 @@ import torch
 from PIL import Image
 from sklearn.metrics import f1_score
 from torch import nn
+import argparse
+from pathlib import Path
 
-from common import DATASET_DIR, IMAGE_FOLDER_OF_SPLIT, TARGET_COLUMNS
+from common import DATASET_DIR, IMAGE_FOLDER_OF_SPLIT, MODELS_DIR, TARGET_COLUMNS
 from feature_extractor import IMAGENET_MEAN, IMAGENET_STD
 
 IMAGE_SIZE = (60, 80)
@@ -142,16 +144,33 @@ def to_network_input(pixels: torch.Tensor) -> torch.Tensor:
     spread = torch.tensor(IMAGENET_STD, device=pixels.device).view(1, 3, 1, 1)
     return (images - mean) / spread
 
-if __name__ == "__main__":
+def train_image_model(model_name: str) -> None:
     torch.manual_seed(RANDOM_STATE)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     train = load_image_split("train")
     validation = load_image_split("validation")
     class_names = class_names_per_target(train)
     train_labels = {target: torch.from_numpy(codes).to(device) for target, codes in encode_labels(train, class_names).items()}
-    network = build_mlp({target: len(names) for target, names in class_names.items()}).to(device)
-    train_network(
+    network = NETWORK_BUILDERS[model_name]({target: len(names) for target, names in class_names.items()}).to(device)
+    history = train_network(
         network,
         torch.from_numpy(train.pixels).to(device), train_labels,
         torch.from_numpy(validation.pixels).to(device), encode_labels(validation, class_names),
     )
+    save_network(model_name, network, class_names, history)
+
+def save_network(model_name: str, network: MultiHeadNetwork, class_names: dict[str, list[str]], history: list[dict]) -> None:
+    path = MODELS_DIR / f"{model_name}.pt"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    torch.save({"model_type": model_name, "class_names": class_names, "weights": network.state_dict()}, path)
+    results_dir = Path(model_name) / "results"
+    results_dir.mkdir(parents=True, exist_ok=True)
+    pd.DataFrame(history).to_csv(results_dir / "training_history.csv", index=False)
+    print(f"Saved {model_name} to {path}")
+
+NETWORK_BUILDERS = {"mlp": build_mlp}
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description="Train a network with a head per target on the images and save it to models/<model>.pt.")
+    parser.add_argument("model", choices=tuple(NETWORK_BUILDERS))
+    train_image_model(parser.parse_args().model)
