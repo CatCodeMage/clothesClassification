@@ -1,0 +1,30 @@
+[22:49] batch_extractor
+[22:51] colour_features
+[22:51] train kmeans
+[22:51] prerequisites done
+[22:51] augmented_features: augmented_features
+[22:53] augmented_features done
+[22:53] train_knn_augmented: train_features knn --augmented
+[23:09] train_knn_augmented done
+[23:09] train_kmeans_augmented: train_features kmeans --augmented
+[23:10] train_kmeans_augmented done
+[23:10] evaluate_kmeans: evaluation kmeans
+[23:11] evaluate_kmeans done
+[23:11] evaluate_knn_augmented: evaluation knn_augmented
+[23:11] evaluate_knn_augmented done
+[23:11] evaluate_kmeans_augmented: evaluation kmeans_augmented
+[23:11] evaluate_kmeans_augmented done
+[23:11] augmentation_mlp: experiments.neural_networks.augmentation_variants mlp
+[23:16] augmentation_mlp done
+[23:16] augmentation_cnn: experiments.neural_networks.augmentation_variants cnn --seeds 42
+[00:05] augmentation_cnn done
+[00:05] target_sets_mlp: experiments.neural_networks.target_sets mlp
+[00:11] target_sets_mlp done
+[00:11] target_sets_cnn: experiments.neural_networks.target_sets cnn --seeds 42
+[00:56] target_sets_cnn done
+[00:56] learning_curve_mlp: experiments.data_amount.learning_curve mlp
+[00:57] learning_curve_mlp done
+[00:57] train_svm: train_features svm
+[02:06] train_svm done
+[02:06] evaluate_svm: evaluation svm
+[02:10] evaluate_svm done

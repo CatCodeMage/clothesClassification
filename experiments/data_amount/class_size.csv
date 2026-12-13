@@ -662,3 +662,222 @@ Teal,84,23,0.24242424242424243,cnn,baseColour
 Turquoise Blue,51,14,0.09523809523809523,cnn,baseColour
 White,3755,1162,0.7490247074122237,cnn,baseColour
 Yellow,552,157,0.7322033898305085,cnn,baseColour
+Accessories,98,30,0.8363636363636363,svm,subCategory
+Apparel Set,75,22,0.8108108108108109,svm,subCategory
+Bags,2143,610,0.9642857142857143,svm,subCategory
+Bath and Body,8,2,0.0,svm,subCategory
+Beauty Accessories,3,1,0.0,svm,subCategory
+Belts,567,164,0.9908814589665653,svm,subCategory
+Bottomwear,1879,537,0.9761029411764706,svm,subCategory
+Cufflinks,75,21,0.9523809523809523,svm,subCategory
+Dress,335,95,0.6914893617021277,svm,subCategory
+Eyes,29,12,0.5882352941176471,svm,subCategory
+Eyewear,751,215,1.0,svm,subCategory
+Flip Flops,640,183,0.8746518105849582,svm,subCategory
+Fragrance,704,200,0.9609756097560975,svm,subCategory
+Free Gifts,70,22,0.2857142857142857,svm,subCategory
+Gloves,14,4,1.0,svm,subCategory
+Hair,13,4,0.6666666666666666,svm,subCategory
+Headwear,205,59,0.9655172413793104,svm,subCategory
+Innerwear,1264,361,0.9654218533886584,svm,subCategory
+Jewellery,756,216,0.9722222222222222,svm,subCategory
+Lips,369,106,0.9541284403669725,svm,subCategory
+Loungewear and Nightwear,329,95,0.7486033519553073,svm,subCategory
+Makeup,215,58,0.8524590163934426,svm,subCategory
+Mufflers,27,8,0.5882352941176471,svm,subCategory
+Nails,230,66,0.9924812030075187,svm,subCategory
+Perfumes,3,1,0.0,svm,subCategory
+Sandal,675,191,0.7925531914893617,svm,subCategory
+Saree,299,85,0.9411764705882353,svm,subCategory
+Scarves,83,23,0.6341463414634146,svm,subCategory
+Shoe Accessories,17,5,0.5714285714285714,svm,subCategory
+Shoes,5140,1469,0.9711766700576466,svm,subCategory
+Skin,46,14,0.23529411764705882,svm,subCategory
+Skin Care,57,14,0.7058823529411765,svm,subCategory
+Socks,488,139,0.9890909090909091,svm,subCategory
+Sports Equipment,15,5,0.8888888888888888,svm,subCategory
+Stoles,63,18,0.7142857142857143,svm,subCategory
+Ties,180,52,0.9904761904761905,svm,subCategory
+Topwear,10781,3080,0.982694484877891,svm,subCategory
+Umbrellas,4,1,1.0,svm,subCategory
+Wallets,654,185,0.9456521739130435,svm,subCategory
+Watches,1779,508,0.9853658536585366,svm,subCategory
+Water Bottle,5,1,0.6666666666666666,svm,subCategory
+Wristbands,2,1,0.0,svm,subCategory
+Accessory Gift Set,78,22,0.9777777777777777,svm,articleType
+Baby Dolls,11,3,0.0,svm,articleType
+Backpacks,507,145,0.9423728813559322,svm,articleType
+Bangle,59,17,0.7878787878787878,svm,articleType
+Basketballs,9,3,0.8571428571428571,svm,articleType
+Bath Robe,14,4,0.8571428571428571,svm,articleType
+Beauty Accessory,3,1,0.0,svm,articleType
+Belts,569,163,0.9939024390243902,svm,articleType
+Blazers,6,2,1.0,svm,articleType
+Body Lotion,4,1,0.0,svm,articleType
+Booties,8,2,1.0,svm,articleType
+Boxers,36,10,0.9523809523809523,svm,articleType
+Bra,334,95,0.9735449735449735,svm,articleType
+Bracelet,46,13,0.6956521739130435,svm,articleType
+Briefs,594,170,0.9825581395348837,svm,articleType
+Camisoles,27,8,0.6666666666666666,svm,articleType
+Capris,122,35,0.7246376811594203,svm,articleType
+Caps,198,57,0.9734513274336283,svm,articleType
+Casual Shoes,1992,569,0.8214904679376083,svm,articleType
+Churidar,21,6,0.9090909090909091,svm,articleType
+Clothing Set,6,2,0.0,svm,articleType
+Clutches,203,58,0.7868852459016393,svm,articleType
+Compact,34,10,0.8695652173913043,svm,articleType
+Concealer,8,2,0.6666666666666666,svm,articleType
+Cufflinks,74,21,0.926829268292683,svm,articleType
+Deodorant,243,69,0.9230769230769231,svm,articleType
+Dresses,325,93,0.6918918918918919,svm,articleType
+Duffel Bag,62,18,0.75,svm,articleType
+Dupatta,81,23,0.9387755102040817,svm,articleType
+Earrings,292,83,0.9642857142857143,svm,articleType
+Eye Cream,4,1,1.0,svm,articleType
+Eyeshadow,29,8,0.9333333333333333,svm,articleType
+Face Moisturisers,42,12,0.5454545454545454,svm,articleType
+Face Scrub and Exfoliator,4,1,0.0,svm,articleType
+Face Wash and Cleanser,20,6,0.6,svm,articleType
+Flats,350,100,0.3103448275862069,svm,articleType
+Flip Flops,641,183,0.8777777777777778,svm,articleType
+Footballs,6,2,0.0,svm,articleType
+Formal Shoes,446,127,0.8416988416988417,svm,articleType
+Foundation and Primer,53,15,0.967741935483871,svm,articleType
+Fragrance Gift Set,40,11,0.7619047619047619,svm,articleType
+Free Gifts,64,18,0.3333333333333333,svm,articleType
+Gloves,14,4,1.0,svm,articleType
+Hair Colour,13,4,0.6666666666666666,svm,articleType
+Handbags,1231,352,0.9338842975206612,svm,articleType
+Hat,2,1,0.0,svm,articleType
+Headband,5,1,1.0,svm,articleType
+Heels,926,265,0.7745454545454545,svm,articleType
+Highlighter and Blush,37,11,0.9523809523809523,svm,articleType
+Innerwear Vests,169,48,0.8791208791208791,svm,articleType
+Jackets,181,52,0.64,svm,articleType
+Jeans,420,122,0.8695652173913043,svm,articleType
+Jeggings,24,7,0.25,svm,articleType
+Jewellery Set,41,12,0.8571428571428571,svm,articleType
+Jumpsuit,11,3,0.0,svm,articleType
+Kajal and Eyeliner,71,20,0.8571428571428571,svm,articleType
+Kurta Sets,66,19,0.9444444444444444,svm,articleType
+Kurtas,1291,369,0.8733509234828496,svm,articleType
+Kurtis,164,47,0.2972972972972973,svm,articleType
+Laptop Bag,57,16,0.6666666666666666,svm,articleType
+Leggings,124,35,0.7945205479452054,svm,articleType
+Lehenga Choli,3,1,0.0,svm,articleType
+Lip Care,11,3,0.75,svm,articleType
+Lip Gloss,101,29,0.9666666666666667,svm,articleType
+Lip Liner,34,10,0.9523809523809523,svm,articleType
+Lip Plumper,3,1,1.0,svm,articleType
+Lipstick,220,63,0.967741935483871,svm,articleType
+Lounge Pants,43,12,0.64,svm,articleType
+Lounge Shorts,24,7,0.25,svm,articleType
+Lounge Tshirts,2,1,0.0,svm,articleType
+Makeup Remover,3,1,0.0,svm,articleType
+Mascara,9,3,0.0,svm,articleType
+Mask and Peel,8,2,0.0,svm,articleType
+Messenger Bag,31,9,0.46153846153846156,svm,articleType
+Mobile Pouch,33,9,0.6153846153846154,svm,articleType
+Mufflers,27,8,0.5882352941176471,svm,articleType
+Nail Essentials,4,1,0.0,svm,articleType
+Nail Polish,230,66,0.9777777777777777,svm,articleType
+Necklace and Chains,112,32,0.8615384615384616,svm,articleType
+Nehru Jackets,4,1,1.0,svm,articleType
+Night suits,99,28,0.8518518518518519,svm,articleType
+Nightdress,132,38,0.65,svm,articleType
+Patiala,27,8,0.8571428571428571,svm,articleType
+Pendant,123,35,0.8285714285714286,svm,articleType
+Perfume and Body Mist,424,121,0.9068825910931174,svm,articleType
+Rain Jacket,13,4,0.8571428571428571,svm,articleType
+Ring,83,24,0.9333333333333333,svm,articleType
+Robe,3,1,0.0,svm,articleType
+Rompers,8,2,1.0,svm,articleType
+Rucksacks,8,2,0.6666666666666666,svm,articleType
+Salwar,22,6,0.9230769230769231,svm,articleType
+Salwar and Dupatta,5,1,1.0,svm,articleType
+Sandals,628,179,0.7910863509749304,svm,articleType
+Sarees,299,85,0.9651162790697675,svm,articleType
+Scarves,83,24,0.68,svm,articleType
+Shapewear,6,2,0.6666666666666666,svm,articleType
+Shirts,2250,643,0.9278510473235065,svm,articleType
+Shoe Accessories,16,5,0.5714285714285714,svm,articleType
+Shorts,383,109,0.8938053097345132,svm,articleType
+Shrug,4,1,0.0,svm,articleType
+Skirts,90,26,0.875,svm,articleType
+Socks,480,137,0.9890909090909091,svm,articleType
+Sports Sandals,47,13,0.3333333333333333,svm,articleType
+Sports Shoes,1425,407,0.8462484624846248,svm,articleType
+Stockings,22,6,0.9090909090909091,svm,articleType
+Stoles,63,18,0.7741935483870968,svm,articleType
+Sunglasses,751,215,1.0,svm,articleType
+Sunscreen,18,5,0.8,svm,articleType
+Suspenders,28,8,1.0,svm,articleType
+Sweaters,194,55,0.6262626262626263,svm,articleType
+Sweatshirts,200,57,0.6111111111111112,svm,articleType
+Swimwear,12,3,0.8571428571428571,svm,articleType
+Tablet Sleeve,2,1,0.0,svm,articleType
+Ties,184,53,1.0,svm,articleType
+Tights,6,2,0.0,svm,articleType
+Toner,4,1,0.0,svm,articleType
+Tops,1233,352,0.6878453038674033,svm,articleType
+Track Pants,213,61,0.859504132231405,svm,articleType
+Tracksuits,20,6,1.0,svm,articleType
+Travel Accessory,11,3,0.5,svm,articleType
+Trolley Bag,2,1,0.0,svm,articleType
+Trousers,371,106,0.8720379146919431,svm,articleType
+Trunk,98,28,0.9285714285714286,svm,articleType
+Tshirts,4948,1414,0.9349112426035503,svm,articleType
+Tunics,160,46,0.3125,svm,articleType
+Umbrellas,4,1,1.0,svm,articleType
+Waist Pouch,12,3,0.5,svm,articleType
+Waistcoat,10,3,0.0,svm,articleType
+Wallets,655,187,0.9436997319034852,svm,articleType
+Watches,1779,508,0.9873417721518988,svm,articleType
+Water Bottle,8,2,1.0,svm,articleType
+Wristbands,5,1,1.0,svm,articleType
+Beige,516,161,0.4236760124610592,svm,baseColour
+Black,6619,1837,0.7914491672880934,svm,baseColour
+Blue,3421,1022,0.7112641416625677,svm,baseColour
+Bronze,70,19,0.08,svm,baseColour
+Brown,2463,680,0.6412966878083157,svm,baseColour
+Burgundy,36,8,0.0,svm,baseColour
+Charcoal,147,63,0.17721518987341772,svm,baseColour
+Coffee Brown,23,5,0.0,svm,baseColour
+Copper,62,18,0.21428571428571427,svm,baseColour
+Cream,276,73,0.256,svm,baseColour
+Gold,447,106,0.5108225108225108,svm,baseColour
+Green,1484,431,0.6473029045643154,svm,baseColour
+Grey,1933,524,0.546875,svm,baseColour
+Grey Melange,101,30,0.30434782608695654,svm,baseColour
+Khaki,99,26,0.2727272727272727,svm,baseColour
+Lavender,113,33,0.33962264150943394,svm,baseColour
+Lime Green,4,1,0.0,svm,baseColour
+Magenta,101,20,0.3333333333333333,svm,baseColour
+Maroon,398,121,0.3392857142857143,svm,baseColour
+Mauve,18,8,0.0,svm,baseColour
+Metallic,24,10,0.0,svm,baseColour
+Multi,269,88,0.2875816993464052,svm,baseColour
+Mushroom Brown,8,5,0.0,svm,baseColour
+Mustard,69,20,0.3225806451612903,svm,baseColour
+Navy Blue,1251,363,0.49843260188087773,svm,baseColour
+Nude,16,4,0.0,svm,baseColour
+Off White,124,37,0.25925925925925924,svm,baseColour
+Olive,283,96,0.4166666666666667,svm,baseColour
+Orange,370,100,0.5979381443298969,svm,baseColour
+Peach,149,31,0.2916666666666667,svm,baseColour
+Pink,1321,347,0.6406685236768802,svm,baseColour
+Purple,1172,312,0.6273830155979203,svm,baseColour
+Red,1718,484,0.7306122448979592,svm,baseColour
+Rose,20,5,0.2,svm,baseColour
+Rust,47,14,0.38095238095238093,svm,baseColour
+Sea Green,13,8,0.0,svm,baseColour
+Silver,749,208,0.5289672544080605,svm,baseColour
+Skin,121,41,0.7692307692307693,svm,baseColour
+Steel,198,58,0.3488372093023256,svm,baseColour
+Tan,87,21,0.2857142857142857,svm,baseColour
+Taupe,10,1,0.0,svm,baseColour
+Teal,84,23,0.0,svm,baseColour
+Turquoise Blue,51,14,0.0,svm,baseColour
+White,3755,1162,0.7372013651877133,svm,baseColour
+Yellow,552,157,0.7353951890034365,svm,baseColour

@@ -1,5 +1,5 @@
 window.DASHBOARD_DATA = {
- "generated": "2026-12-12 22:41",
+ "generated": "2026-12-13 08:07",
  "targets": [
   "subCategory",
   "articleType",
@@ -4408,13 +4408,11 @@ window.DASHBOARD_DATA = {
    "name": "kmeans",
    "kind": "features",
    "description": "One cluster per class, named after its most common label.",
-   "issues": [
-    "metrics.json was written by an older evaluation.py: run python -m evaluation kmeans again."
-   ],
+   "issues": [],
    "validation_macro_f1": {
-    "subCategory": 0.3252791431920882,
-    "articleType": 0.21730281631202306,
-    "baseColour": 0.04592156408854974
+    "subCategory": 0.329432254025155,
+    "articleType": 0.21980395428503396,
+    "baseColour": 0.04576653307215677
    },
    "best_parameters": {},
    "searches": {
@@ -4422,33 +4420,1526 @@ window.DASHBOARD_DATA = {
     "articleType": null,
     "baseColour": null
    },
-   "test": null,
+   "test": {
+    "subCategory": {
+     "accuracy": 0.8383543165467626,
+     "macro_f1": 0.3356869808952636,
+     "weighted_precision": 0.80616700428405,
+     "weighted_recall": 0.8383543165467626,
+     "weighted_f1": 0.8160912618883078,
+     "mean_auc": null,
+     "mean_average_precision": null,
+     "per_class": [
+      {
+       "class": "Topwear",
+       "precision": 0.9129901960784313,
+       "recall": 0.9675324675324676,
+       "f1": 0.9394703656998739,
+       "support": 1540
+      },
+      {
+       "class": "Shoes",
+       "precision": 0.8896366083445492,
+       "recall": 0.8993197278911564,
+       "f1": 0.8944519621109608,
+       "support": 735
+      },
+      {
+       "class": "Bags",
+       "precision": 0.9631147540983607,
+       "recall": 0.7781456953642384,
+       "f1": 0.8608058608058609,
+       "support": 302
+      },
+      {
+       "class": "Bottomwear",
+       "precision": 0.8526315789473684,
+       "recall": 0.8966789667896679,
+       "f1": 0.8741007194244604,
+       "support": 271
+      },
+      {
+       "class": "Watches",
+       "precision": 0.8625429553264605,
+       "recall": 0.984313725490196,
+       "f1": 0.9194139194139194,
+       "support": 255
+      },
+      {
+       "class": "Innerwear",
+       "precision": 0.8773006134969326,
+       "recall": 0.7814207650273224,
+       "f1": 0.8265895953757225,
+       "support": 183
+      },
+      {
+       "class": "Jewellery",
+       "precision": 0.4581497797356828,
+       "recall": 0.9629629629629629,
+       "f1": 0.6208955223880597,
+       "support": 108
+      },
+      {
+       "class": "Eyewear",
+       "precision": 0.963963963963964,
+       "recall": 1.0,
+       "f1": 0.981651376146789,
+       "support": 107
+      },
+      {
+       "class": "Fragrance",
+       "precision": 0.6304347826086957,
+       "recall": 0.58,
+       "f1": 0.6041666666666666,
+       "support": 100
+      },
+      {
+       "class": "Sandal",
+       "precision": 0.5657894736842105,
+       "recall": 0.44329896907216493,
+       "f1": 0.49710982658959535,
+       "support": 97
+      },
+      {
+       "class": "Wallets",
+       "precision": 0.6717557251908397,
+       "recall": 0.9361702127659575,
+       "f1": 0.7822222222222223,
+       "support": 94
+      },
+      {
+       "class": "Flip Flops",
+       "precision": 0.5257731958762887,
+       "recall": 0.5543478260869565,
+       "f1": 0.5396825396825397,
+       "support": 92
+      },
+      {
+       "class": "Belts",
+       "precision": 0.9113924050632911,
+       "recall": 0.9,
+       "f1": 0.9056603773584906,
+       "support": 80
+      },
+      {
+       "class": "Socks",
+       "precision": 0.927536231884058,
+       "recall": 0.9014084507042254,
+       "f1": 0.9142857142857143,
+       "support": 71
+      },
+      {
+       "class": "Lips",
+       "precision": 0.9285714285714286,
+       "recall": 0.5,
+       "f1": 0.65,
+       "support": 52
+      },
+      {
+       "class": "Dress",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 48
+      },
+      {
+       "class": "Loungewear and Nightwear",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 46
+      },
+      {
+       "class": "Saree",
+       "precision": 0.6666666666666666,
+       "recall": 0.9767441860465116,
+       "f1": 0.7924528301886793,
+       "support": 43
+      },
+      {
+       "class": "Makeup",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 34
+      },
+      {
+       "class": "Nails",
+       "precision": 0.43859649122807015,
+       "recall": 0.7575757575757576,
+       "f1": 0.5555555555555556,
+       "support": 33
+      },
+      {
+       "class": "Headwear",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 29
+      },
+      {
+       "class": "Ties",
+       "precision": 0.43333333333333335,
+       "recall": 1.0,
+       "f1": 0.6046511627906976,
+       "support": 26
+      },
+      {
+       "class": "Accessories",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 15
+      },
+      {
+       "class": "Cufflinks",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 12
+      },
+      {
+       "class": "Free Gifts",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 12
+      },
+      {
+       "class": "Scarves",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 12
+      },
+      {
+       "class": "Apparel Set",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 9
+      },
+      {
+       "class": "Stoles",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 9
+      },
+      {
+       "class": "Skin",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 8
+      },
+      {
+       "class": "Skin Care",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 6
+      },
+      {
+       "class": "Mufflers",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 3
+      },
+      {
+       "class": "Bath and Body",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 2
+      },
+      {
+       "class": "Eyes",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 2
+      },
+      {
+       "class": "Gloves",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 2
+      },
+      {
+       "class": "Hair",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 2
+      },
+      {
+       "class": "Perfumes",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 2
+      },
+      {
+       "class": "Shoe Accessories",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 2
+      },
+      {
+       "class": "Sports Equipment",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 1
+      },
+      {
+       "class": "Umbrellas",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 1
+      },
+      {
+       "class": "Water Bottle",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 1
+      },
+      {
+       "class": "Wristbands",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 1
+      }
+     ]
+    },
+    "articleType": {
+     "accuracy": 0.689523381294964,
+     "macro_f1": 0.23768659542932502,
+     "weighted_precision": 0.625910861158504,
+     "weighted_recall": 0.689523381294964,
+     "weighted_f1": 0.6515896046390014,
+     "mean_auc": null,
+     "mean_average_precision": null,
+     "per_class": [
+      {
+       "class": "Tshirts",
+       "precision": 0.7676240208877284,
+       "recall": 0.8316831683168316,
+       "f1": 0.7983706720977597,
+       "support": 707
+      },
+      {
+       "class": "Shirts",
+       "precision": 0.7008086253369272,
+       "recall": 0.8074534161490683,
+       "f1": 0.7503607503607503,
+       "support": 322
+      },
+      {
+       "class": "Casual Shoes",
+       "precision": 0.6802721088435374,
+       "recall": 0.7017543859649122,
+       "f1": 0.690846286701209,
+       "support": 285
+      },
+      {
+       "class": "Watches",
+       "precision": 0.9688715953307393,
+       "recall": 0.9764705882352941,
+       "f1": 0.97265625,
+       "support": 255
+      },
+      {
+       "class": "Sports Shoes",
+       "precision": 0.7136363636363636,
+       "recall": 0.7696078431372549,
+       "f1": 0.7405660377358491,
+       "support": 204
+      },
+      {
+       "class": "Kurtas",
+       "precision": 0.5302491103202847,
+       "recall": 0.8097826086956522,
+       "f1": 0.6408602150537634,
+       "support": 184
+      },
+      {
+       "class": "Tops",
+       "precision": 0.38388625592417064,
+       "recall": 0.4576271186440678,
+       "f1": 0.4175257731958763,
+       "support": 177
+      },
+      {
+       "class": "Handbags",
+       "precision": 0.8282828282828283,
+       "recall": 0.9318181818181818,
+       "f1": 0.8770053475935828,
+       "support": 176
+      },
+      {
+       "class": "Heels",
+       "precision": 0.5527950310559007,
+       "recall": 0.6742424242424242,
+       "f1": 0.6075085324232082,
+       "support": 132
+      },
+      {
+       "class": "Sunglasses",
+       "precision": 0.9727272727272728,
+       "recall": 1.0,
+       "f1": 0.9861751152073732,
+       "support": 107
+      },
+      {
+       "class": "Wallets",
+       "precision": 0.8229166666666666,
+       "recall": 0.8404255319148937,
+       "f1": 0.8315789473684211,
+       "support": 94
+      },
+      {
+       "class": "Flip Flops",
+       "precision": 0.5365853658536586,
+       "recall": 0.717391304347826,
+       "f1": 0.6139534883720931,
+       "support": 92
+      },
+      {
+       "class": "Sandals",
+       "precision": 0.582089552238806,
+       "recall": 0.43333333333333335,
+       "f1": 0.4968152866242038,
+       "support": 90
+      },
+      {
+       "class": "Briefs",
+       "precision": 0.8421052631578947,
+       "recall": 0.9411764705882353,
+       "f1": 0.8888888888888888,
+       "support": 85
+      },
+      {
+       "class": "Belts",
+       "precision": 0.9305555555555556,
+       "recall": 0.8271604938271605,
+       "f1": 0.8758169934640523,
+       "support": 81
+      },
+      {
+       "class": "Backpacks",
+       "precision": 0.9041095890410958,
+       "recall": 0.9166666666666666,
+       "f1": 0.9103448275862069,
+       "support": 72
+      },
+      {
+       "class": "Socks",
+       "precision": 0.9710144927536232,
+       "recall": 0.9710144927536232,
+       "f1": 0.9710144927536232,
+       "support": 69
+      },
+      {
+       "class": "Formal Shoes",
+       "precision": 0.6229508196721312,
+       "recall": 0.59375,
+       "f1": 0.608,
+       "support": 64
+      },
+      {
+       "class": "Perfume and Body Mist",
+       "precision": 0.421875,
+       "recall": 0.4426229508196721,
+       "f1": 0.432,
+       "support": 61
+      },
+      {
+       "class": "Jeans",
+       "precision": 0.524390243902439,
+       "recall": 0.7166666666666667,
+       "f1": 0.6056338028169014,
+       "support": 60
+      },
+      {
+       "class": "Shorts",
+       "precision": 0.6617647058823529,
+       "recall": 0.8181818181818182,
+       "f1": 0.7317073170731707,
+       "support": 55
+      },
+      {
+       "class": "Trousers",
+       "precision": 0.6027397260273972,
+       "recall": 0.8301886792452831,
+       "f1": 0.6984126984126984,
+       "support": 53
+      },
+      {
+       "class": "Flats",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 50
+      },
+      {
+       "class": "Bra",
+       "precision": 0.9583333333333334,
+       "recall": 0.9583333333333334,
+       "f1": 0.9583333333333334,
+       "support": 48
+      },
+      {
+       "class": "Dresses",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 46
+      },
+      {
+       "class": "Sarees",
+       "precision": 0.875,
+       "recall": 0.9767441860465116,
+       "f1": 0.9230769230769231,
+       "support": 43
+      },
+      {
+       "class": "Earrings",
+       "precision": 0.6666666666666666,
+       "recall": 0.9047619047619048,
+       "f1": 0.7676767676767676,
+       "support": 42
+      },
+      {
+       "class": "Deodorant",
+       "precision": 0.47761194029850745,
+       "recall": 0.9142857142857143,
+       "f1": 0.6274509803921569,
+       "support": 35
+      },
+      {
+       "class": "Nail Polish",
+       "precision": 0.7352941176470589,
+       "recall": 0.7575757575757576,
+       "f1": 0.746268656716418,
+       "support": 33
+      },
+      {
+       "class": "Lipstick",
+       "precision": 1.0,
+       "recall": 0.71875,
+       "f1": 0.8363636363636363,
+       "support": 32
+      },
+      {
+       "class": "Track Pants",
+       "precision": 0.20833333333333334,
+       "recall": 0.16666666666666666,
+       "f1": 0.18518518518518517,
+       "support": 30
+      },
+      {
+       "class": "Clutches",
+       "precision": 0.3548387096774194,
+       "recall": 0.3793103448275862,
+       "f1": 0.36666666666666664,
+       "support": 29
+      },
+      {
+       "class": "Caps",
+       "precision": 0.9130434782608695,
+       "recall": 0.75,
+       "f1": 0.8235294117647058,
+       "support": 28
+      },
+      {
+       "class": "Sweaters",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 28
+      },
+      {
+       "class": "Sweatshirts",
+       "precision": 0.3333333333333333,
+       "recall": 0.10714285714285714,
+       "f1": 0.16216216216216217,
+       "support": 28
+      },
+      {
+       "class": "Ties",
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0,
+       "support": 26
+      },
+      {
+       "class": "Innerwear Vests",
+       "precision": 0.06666666666666667,
+       "recall": 0.04,
+       "f1": 0.05,
+       "support": 25
+      },
+      {
+       "class": "Jackets",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 25
+      },
+      {
+       "class": "Kurtis",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 23
+      },
+      {
+       "class": "Tunics",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 23
+      },
+      {
+       "class": "Nightdress",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 19
+      },
+      {
+       "class": "Capris",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 18
+      },
+      {
+       "class": "Leggings",
+       "precision": 0.36,
+       "recall": 0.5,
+       "f1": 0.4186046511627907,
+       "support": 18
+      },
+      {
+       "class": "Pendant",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 18
+      },
+      {
+       "class": "Necklace and Chains",
+       "precision": 0.4482758620689655,
+       "recall": 0.8125,
+       "f1": 0.5777777777777777,
+       "support": 16
+      },
+      {
+       "class": "Lip Gloss",
+       "precision": 0.3870967741935484,
+       "recall": 0.8571428571428571,
+       "f1": 0.5333333333333333,
+       "support": 14
+      },
+      {
+       "class": "Night suits",
+       "precision": 0.23684210526315788,
+       "recall": 0.6428571428571429,
+       "f1": 0.34615384615384615,
+       "support": 14
+      },
+      {
+       "class": "Trunk",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 14
+      },
+      {
+       "class": "Dupatta",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 12
+      },
+      {
+       "class": "Scarves",
+       "precision": 0.7142857142857143,
+       "recall": 0.8333333333333334,
+       "f1": 0.7692307692307693,
+       "support": 12
+      },
+      {
+       "class": "Skirts",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 12
+      },
+      {
+       "class": "Accessory Gift Set",
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0,
+       "support": 11
+      },
+      {
+       "class": "Cufflinks",
+       "precision": 0.22580645161290322,
+       "recall": 0.6363636363636364,
+       "f1": 0.3333333333333333,
+       "support": 11
+      },
+      {
+       "class": "Kajal and Eyeliner",
+       "precision": 0.3684210526315789,
+       "recall": 0.6363636363636364,
+       "f1": 0.4666666666666667,
+       "support": 11
+      },
+      {
+       "class": "Ring",
+       "precision": 0.3448275862068966,
+       "recall": 0.9090909090909091,
+       "f1": 0.5,
+       "support": 11
+      },
+      {
+       "class": "Bangle",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 9
+      },
+      {
+       "class": "Free Gifts",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 9
+      },
+      {
+       "class": "Kurta Sets",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 9
+      },
+      {
+       "class": "Laptop Bag",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 9
+      },
+      {
+       "class": "Stoles",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 9
+      },
+      {
+       "class": "Duffel Bag",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 8
+      },
+      {
+       "class": "Foundation and Primer",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 8
+      },
+      {
+       "class": "Bracelet",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 7
+      },
+      {
+       "class": "Sports Sandals",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 7
+      },
+      {
+       "class": "Boxers",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 6
+      },
+      {
+       "class": "Face Moisturisers",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 6
+      },
+      {
+       "class": "Fragrance Gift Set",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 6
+      },
+      {
+       "class": "Lounge Pants",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 6
+      },
+      {
+       "class": "Compact",
+       "precision": 0.25,
+       "recall": 0.2,
+       "f1": 0.2222222222222222,
+       "support": 5
+      },
+      {
+       "class": "Eyeshadow",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 5
+      },
+      {
+       "class": "Highlighter and Blush",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 5
+      },
+      {
+       "class": "Jewellery Set",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 5
+      },
+      {
+       "class": "Mobile Pouch",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 5
+      },
+      {
+       "class": "Camisoles",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 4
+      },
+      {
+       "class": "Lip Liner",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 4
+      },
+      {
+       "class": "Messenger Bag",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 4
+      },
+      {
+       "class": "Salwar",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 4
+      },
+      {
+       "class": "Stockings",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 4
+      },
+      {
+       "class": "Suspenders",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 4
+      },
+      {
+       "class": "Churidar",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 3
+      },
+      {
+       "class": "Jeggings",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 3
+      },
+      {
+       "class": "Lounge Shorts",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 3
+      },
+      {
+       "class": "Mufflers",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 3
+      },
+      {
+       "class": "Patiala",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 3
+      },
+      {
+       "class": "Tracksuits",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 3
+      },
+      {
+       "class": "Baby Dolls",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 2
+      },
+      {
+       "class": "Bath Robe",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 2
+      },
+      {
+       "class": "Booties",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 2
+      },
+      {
+       "class": "Face Wash and Cleanser",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 2
+      },
+      {
+       "class": "Gloves",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 2
+      },
+      {
+       "class": "Hair Colour",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 2
+      },
+      {
+       "class": "Jumpsuit",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 2
+      },
+      {
+       "class": "Lip Care",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 2
+      },
+      {
+       "class": "Mask and Peel",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 2
+      },
+      {
+       "class": "Rompers",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 2
+      },
+      {
+       "class": "Shoe Accessories",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 2
+      },
+      {
+       "class": "Sunscreen",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 2
+      },
+      {
+       "class": "Swimwear",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 2
+      },
+      {
+       "class": "Travel Accessory",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 2
+      },
+      {
+       "class": "Waist Pouch",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 2
+      },
+      {
+       "class": "Waistcoat",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 2
+      },
+      {
+       "class": "Basketballs",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 1
+      },
+      {
+       "class": "Body Lotion",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 1
+      },
+      {
+       "class": "Concealer",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 1
+      },
+      {
+       "class": "Eye Cream",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 1
+      },
+      {
+       "class": "Face Serum and Gel",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 1
+      },
+      {
+       "class": "Headband",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 1
+      },
+      {
+       "class": "Key chain",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 1
+      },
+      {
+       "class": "Mascara",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 1
+      },
+      {
+       "class": "Nail Essentials",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 1
+      },
+      {
+       "class": "Rain Jacket",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 1
+      },
+      {
+       "class": "Rain Trousers",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 1
+      },
+      {
+       "class": "Rucksacks",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 1
+      },
+      {
+       "class": "Salwar and Dupatta",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 1
+      },
+      {
+       "class": "Shapewear",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 1
+      },
+      {
+       "class": "Shrug",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 1
+      },
+      {
+       "class": "Ties and Cufflinks",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 1
+      },
+      {
+       "class": "Tights",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 1
+      },
+      {
+       "class": "Umbrellas",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 1
+      },
+      {
+       "class": "Water Bottle",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 1
+      },
+      {
+       "class": "Wristbands",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 1
+      }
+     ]
+    },
+    "baseColour": {
+     "accuracy": 0.2963888258005905,
+     "macro_f1": 0.04847171492687312,
+     "weighted_precision": 0.1862930840076532,
+     "weighted_recall": 0.2963888258005905,
+     "weighted_f1": 0.21820774307553767,
+     "mean_auc": null,
+     "mean_average_precision": null,
+     "per_class": [
+      {
+       "class": "Black",
+       "precision": 0.3442389758179232,
+       "recall": 0.728184553660983,
+       "f1": 0.46748229233741145,
+       "support": 997
+      },
+      {
+       "class": "White",
+       "precision": 0.3133253301320528,
+       "recall": 0.4762773722627737,
+       "f1": 0.3779869659666908,
+       "support": 548
+      },
+      {
+       "class": "Blue",
+       "precision": 0.1939252336448598,
+       "recall": 0.3480083857442348,
+       "f1": 0.2490622655663916,
+       "support": 477
+      },
+      {
+       "class": "Brown",
+       "precision": 0.373134328358209,
+       "recall": 0.21367521367521367,
+       "f1": 0.2717391304347826,
+       "support": 351
+      },
+      {
+       "class": "Grey",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 271
+      },
+      {
+       "class": "Red",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 254
+      },
+      {
+       "class": "Green",
+       "precision": 0.11827956989247312,
+       "recall": 0.05472636815920398,
+       "f1": 0.07482993197278912,
+       "support": 201
+      },
+      {
+       "class": "Pink",
+       "precision": 0.1134020618556701,
+       "recall": 0.057291666666666664,
+       "f1": 0.07612456747404844,
+       "support": 192
+      },
+      {
+       "class": "Navy Blue",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 176
+      },
+      {
+       "class": "Purple",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 158
+      },
+      {
+       "class": "Silver",
+       "precision": 0.2631578947368421,
+       "recall": 0.38461538461538464,
+       "f1": 0.3125,
+       "support": 104
+      },
+      {
+       "class": "Gold",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 76
+      },
+      {
+       "class": "Beige",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 72
+      },
+      {
+       "class": "Yellow",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 70
+      },
+      {
+       "class": "Maroon",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 62
+      },
+      {
+       "class": "Orange",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 60
+      },
+      {
+       "class": "Cream",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 40
+      },
+      {
+       "class": "Multi",
+       "precision": 0.24193548387096775,
+       "recall": 0.40540540540540543,
+       "f1": 0.30303030303030304,
+       "support": 37
+      },
+      {
+       "class": "Steel",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 33
+      },
+      {
+       "class": "Olive",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 31
+      },
+      {
+       "class": "Off White",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 21
+      },
+      {
+       "class": "Skin",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 17
+      },
+      {
+       "class": "Lavender",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 16
+      },
+      {
+       "class": "Charcoal",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 15
+      },
+      {
+       "class": "Peach",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 15
+      },
+      {
+       "class": "Khaki",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 14
+      },
+      {
+       "class": "Grey Melange",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 13
+      },
+      {
+       "class": "Teal",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 13
+      },
+      {
+       "class": "Magenta",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 8
+      },
+      {
+       "class": "Metallic",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 8
+      },
+      {
+       "class": "Mustard",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 8
+      },
+      {
+       "class": "Bronze",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 6
+      },
+      {
+       "class": "Copper",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 6
+      },
+      {
+       "class": "Tan",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 6
+      },
+      {
+       "class": "Rust",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 5
+      },
+      {
+       "class": "Turquoise Blue",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 4
+      },
+      {
+       "class": "Coffee Brown",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 3
+      },
+      {
+       "class": "Mauve",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 3
+      },
+      {
+       "class": "Mushroom Brown",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 3
+      },
+      {
+       "class": "Nude",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 3
+      },
+      {
+       "class": "Rose",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 3
+      },
+      {
+       "class": "Burgundy",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 1
+      },
+      {
+       "class": "Lime Green",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 1
+      },
+      {
+       "class": "Sea Green",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 1
+      }
+     ]
+    }
+   },
    "plots": {
     "subCategory": {
      "confusion_matrix": "assets/models/kmeans/confusion_matrix_subCategory.png",
-     "roc": "assets/models/kmeans/roc_subCategory.png"
+     "roc": "assets/models/kmeans/roc_subCategory.png",
+     "pr": "assets/models/kmeans/pr_subCategory.png"
     },
     "articleType": {
      "confusion_matrix": "assets/models/kmeans/confusion_matrix_articleType.png",
-     "roc": "assets/models/kmeans/roc_articleType.png"
+     "roc": "assets/models/kmeans/roc_articleType.png",
+     "pr": "assets/models/kmeans/pr_articleType.png"
     },
     "baseColour": {
      "confusion_matrix": "assets/models/kmeans/confusion_matrix_baseColour.png",
-     "roc": "assets/models/kmeans/roc_baseColour.png"
+     "roc": "assets/models/kmeans/roc_baseColour.png",
+     "pr": "assets/models/kmeans/pr_baseColour.png"
     }
    },
-   "status": "outdated"
+   "status": "ready"
   },
   {
    "name": "svm",
    "kind": "features",
    "description": "Support vector machine (RBF kernel) on the ResNet18 features.",
-   "issues": [
-    "Trained by older code that did not save validation macro F1: train it again.",
-    "metrics.json was written by an older evaluation.py: run python -m evaluation svm again."
-   ],
-   "validation_macro_f1": null,
-   "best_parameters": {},
+   "issues": [],
+   "validation_macro_f1": {
+    "subCategory": 0.753628708638817,
+    "articleType": 0.6834224085598969,
+    "baseColour": 0.3386459554169051
+   },
+   "best_parameters": {
+    "subCategory": {
+     "C": 10,
+     "gamma": 0.001
+    },
+    "articleType": {
+     "C": 10,
+     "gamma": 0.001
+    },
+    "baseColour": {
+     "C": 10,
+     "gamma": 0.001
+    }
+   },
    "searches": {
     "subCategory": [
      {
@@ -4456,36 +5947,36 @@ window.DASHBOARD_DATA = {
        "C": 10,
        "gamma": 0.001
       },
-      "cross_validated_macro_f1": 0.7236745577029802,
-      "train_macro_f1": 0.9969152042866654,
-      "spread": 0.02936466191549493
+      "cross_validated_macro_f1": 0.7013817007371654,
+      "train_macro_f1": 0.9963119454155308,
+      "spread": 0.018338892483002713
      },
      {
       "parameters": {
        "C": 10,
        "gamma": "scale"
       },
-      "cross_validated_macro_f1": 0.696118769336531,
-      "train_macro_f1": 0.9999760371363362,
-      "spread": 0.022916387239536058
+      "cross_validated_macro_f1": 0.6905427026218864,
+      "train_macro_f1": 1.0,
+      "spread": 0.018951641543250016
      },
      {
       "parameters": {
        "C": 1,
        "gamma": "scale"
       },
-      "cross_validated_macro_f1": 0.6103167406446273,
-      "train_macro_f1": 0.7382139402026743,
-      "spread": 0.03252815129395818
+      "cross_validated_macro_f1": 0.6192541776059286,
+      "train_macro_f1": 0.6963352971607109,
+      "spread": 0.023115591138891427
      },
      {
       "parameters": {
        "C": 1,
        "gamma": 0.001
       },
-      "cross_validated_macro_f1": 0.5804326963611528,
-      "train_macro_f1": 0.6352943263387096,
-      "spread": 0.023499255594636632
+      "cross_validated_macro_f1": 0.5824942969103862,
+      "train_macro_f1": 0.5930523821625353,
+      "spread": 0.019086376470539856
      }
     ],
     "articleType": [
@@ -4494,74 +5985,4992 @@ window.DASHBOARD_DATA = {
        "C": 10,
        "gamma": 0.001
       },
-      "cross_validated_macro_f1": 0.5640358561603833,
-      "train_macro_f1": 0.9974130163210374,
-      "spread": 0.020981905693099982
+      "cross_validated_macro_f1": 0.5359658843658156,
+      "train_macro_f1": 0.9962678531671004,
+      "spread": 0.01938060564913971
      },
      {
       "parameters": {
        "C": 10,
        "gamma": "scale"
       },
-      "cross_validated_macro_f1": 0.5306656727382887,
-      "train_macro_f1": 0.9997716313304303,
-      "spread": 0.02295755595318926
+      "cross_validated_macro_f1": 0.5074453088007543,
+      "train_macro_f1": 0.9999586914487463,
+      "spread": 0.012403541069741859
      },
      {
       "parameters": {
        "C": 1,
        "gamma": "scale"
       },
-      "cross_validated_macro_f1": 0.40603466922782355,
-      "train_macro_f1": 0.5613480264434713,
-      "spread": 0.005083942686725929
+      "cross_validated_macro_f1": 0.418143017420925,
+      "train_macro_f1": 0.538314170562499,
+      "spread": 0.012949148316572684
      },
      {
       "parameters": {
        "C": 1,
        "gamma": 0.001
       },
-      "cross_validated_macro_f1": 0.3818238381814719,
-      "train_macro_f1": 0.43495434912209613,
-      "spread": 0.00888452947128415
+      "cross_validated_macro_f1": 0.3808513052720654,
+      "train_macro_f1": 0.4139709643157407,
+      "spread": 0.017333999643653713
      }
     ],
-    "baseColour": null
+    "baseColour": [
+     {
+      "parameters": {
+       "C": 10,
+       "gamma": 0.001
+      },
+      "cross_validated_macro_f1": 0.26141477379763167,
+      "train_macro_f1": 0.9874440670985221,
+      "spread": 0.018079373434514698
+     },
+     {
+      "parameters": {
+       "C": 10,
+       "gamma": "scale"
+      },
+      "cross_validated_macro_f1": 0.26081395462584,
+      "train_macro_f1": 0.9882568055227783,
+      "spread": 0.01745616747050603
+     },
+     {
+      "parameters": {
+       "C": 1,
+       "gamma": 0.001
+      },
+      "cross_validated_macro_f1": 0.20239186432988615,
+      "train_macro_f1": 0.40247243515300174,
+      "spread": 0.007133980484526476
+     },
+     {
+      "parameters": {
+       "C": 1,
+       "gamma": "scale"
+      },
+      "cross_validated_macro_f1": 0.20211150017927224,
+      "train_macro_f1": 0.40495198681426003,
+      "spread": 0.0074536324823869975
+     }
+    ]
    },
-   "test": null,
+   "test": {
+    "subCategory": {
+     "accuracy": 0.9575089928057554,
+     "macro_f1": 0.7744554704178946,
+     "weighted_precision": 0.9554431753693162,
+     "weighted_recall": 0.9575089928057554,
+     "weighted_f1": 0.9550977159781935,
+     "mean_auc": 0.9937004005392532,
+     "mean_average_precision": 0.8439296868291039,
+     "per_class": [
+      {
+       "class": "Topwear",
+       "precision": 0.9788461538461538,
+       "recall": 0.9915584415584415,
+       "f1": 0.9851612903225806,
+       "support": 1540
+      },
+      {
+       "class": "Shoes",
+       "precision": 0.961436170212766,
+       "recall": 0.9836734693877551,
+       "f1": 0.972427706792199,
+       "support": 735
+      },
+      {
+       "class": "Bags",
+       "precision": 0.9449838187702265,
+       "recall": 0.9668874172185431,
+       "f1": 0.955810147299509,
+       "support": 302
+      },
+      {
+       "class": "Bottomwear",
+       "precision": 0.9523809523809523,
+       "recall": 0.959409594095941,
+       "f1": 0.9558823529411765,
+       "support": 271
+      },
+      {
+       "class": "Watches",
+       "precision": 0.9844357976653697,
+       "recall": 0.9921568627450981,
+       "f1": 0.98828125,
+       "support": 255
+      },
+      {
+       "class": "Innerwear",
+       "precision": 0.9619565217391305,
+       "recall": 0.9672131147540983,
+       "f1": 0.9645776566757494,
+       "support": 183
+      },
+      {
+       "class": "Jewellery",
+       "precision": 0.9557522123893806,
+       "recall": 1.0,
+       "f1": 0.9773755656108597,
+       "support": 108
+      },
+      {
+       "class": "Eyewear",
+       "precision": 0.9727272727272728,
+       "recall": 1.0,
+       "f1": 0.9861751152073732,
+       "support": 107
+      },
+      {
+       "class": "Fragrance",
+       "precision": 0.9056603773584906,
+       "recall": 0.96,
+       "f1": 0.9320388349514563,
+       "support": 100
+      },
+      {
+       "class": "Sandal",
+       "precision": 0.8390804597701149,
+       "recall": 0.7525773195876289,
+       "f1": 0.7934782608695652,
+       "support": 97
+      },
+      {
+       "class": "Wallets",
+       "precision": 0.9456521739130435,
+       "recall": 0.925531914893617,
+       "f1": 0.9354838709677419,
+       "support": 94
+      },
+      {
+       "class": "Flip Flops",
+       "precision": 0.8823529411764706,
+       "recall": 0.8152173913043478,
+       "f1": 0.847457627118644,
+       "support": 92
+      },
+      {
+       "class": "Belts",
+       "precision": 0.987012987012987,
+       "recall": 0.95,
+       "f1": 0.9681528662420382,
+       "support": 80
+      },
+      {
+       "class": "Socks",
+       "precision": 0.9857142857142858,
+       "recall": 0.971830985915493,
+       "f1": 0.9787234042553191,
+       "support": 71
+      },
+      {
+       "class": "Lips",
+       "precision": 0.9622641509433962,
+       "recall": 0.9807692307692307,
+       "f1": 0.9714285714285714,
+       "support": 52
+      },
+      {
+       "class": "Dress",
+       "precision": 0.7111111111111111,
+       "recall": 0.6666666666666666,
+       "f1": 0.6881720430107527,
+       "support": 48
+      },
+      {
+       "class": "Loungewear and Nightwear",
+       "precision": 0.7948717948717948,
+       "recall": 0.6739130434782609,
+       "f1": 0.7294117647058823,
+       "support": 46
+      },
+      {
+       "class": "Saree",
+       "precision": 1.0,
+       "recall": 0.9534883720930233,
+       "f1": 0.9761904761904762,
+       "support": 43
+      },
+      {
+       "class": "Makeup",
+       "precision": 0.9142857142857143,
+       "recall": 0.9411764705882353,
+       "f1": 0.927536231884058,
+       "support": 34
+      },
+      {
+       "class": "Nails",
+       "precision": 0.9705882352941176,
+       "recall": 1.0,
+       "f1": 0.9850746268656716,
+       "support": 33
+      },
+      {
+       "class": "Headwear",
+       "precision": 0.9310344827586207,
+       "recall": 0.9310344827586207,
+       "f1": 0.9310344827586207,
+       "support": 29
+      },
+      {
+       "class": "Ties",
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0,
+       "support": 26
+      },
+      {
+       "class": "Accessories",
+       "precision": 1.0,
+       "recall": 0.7333333333333333,
+       "f1": 0.8461538461538461,
+       "support": 15
+      },
+      {
+       "class": "Cufflinks",
+       "precision": 1.0,
+       "recall": 0.8333333333333334,
+       "f1": 0.9090909090909091,
+       "support": 12
+      },
+      {
+       "class": "Free Gifts",
+       "precision": 1.0,
+       "recall": 0.16666666666666666,
+       "f1": 0.2857142857142857,
+       "support": 12
+      },
+      {
+       "class": "Scarves",
+       "precision": 0.9166666666666666,
+       "recall": 0.9166666666666666,
+       "f1": 0.9166666666666666,
+       "support": 12
+      },
+      {
+       "class": "Apparel Set",
+       "precision": 0.875,
+       "recall": 0.7777777777777778,
+       "f1": 0.8235294117647058,
+       "support": 9
+      },
+      {
+       "class": "Stoles",
+       "precision": 1.0,
+       "recall": 0.5555555555555556,
+       "f1": 0.7142857142857143,
+       "support": 9
+      },
+      {
+       "class": "Skin",
+       "precision": 0.6666666666666666,
+       "recall": 0.5,
+       "f1": 0.5714285714285714,
+       "support": 8
+      },
+      {
+       "class": "Skin Care",
+       "precision": 0.6,
+       "recall": 0.5,
+       "f1": 0.5454545454545454,
+       "support": 6
+      },
+      {
+       "class": "Mufflers",
+       "precision": 0.75,
+       "recall": 1.0,
+       "f1": 0.8571428571428571,
+       "support": 3
+      },
+      {
+       "class": "Bath and Body",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 2
+      },
+      {
+       "class": "Eyes",
+       "precision": 0.5,
+       "recall": 0.5,
+       "f1": 0.5,
+       "support": 2
+      },
+      {
+       "class": "Gloves",
+       "precision": 1.0,
+       "recall": 0.5,
+       "f1": 0.6666666666666666,
+       "support": 2
+      },
+      {
+       "class": "Hair",
+       "precision": 1.0,
+       "recall": 0.5,
+       "f1": 0.6666666666666666,
+       "support": 2
+      },
+      {
+       "class": "Perfumes",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 2
+      },
+      {
+       "class": "Shoe Accessories",
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0,
+       "support": 2
+      },
+      {
+       "class": "Sports Equipment",
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0,
+       "support": 1
+      },
+      {
+       "class": "Umbrellas",
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0,
+       "support": 1
+      },
+      {
+       "class": "Water Bottle",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 1
+      },
+      {
+       "class": "Wristbands",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 1
+      }
+     ]
+    },
+    "articleType": {
+     "accuracy": 0.8637589928057554,
+     "macro_f1": 0.6375693474651443,
+     "weighted_precision": 0.8561214803221233,
+     "weighted_recall": 0.8637589928057554,
+     "weighted_f1": 0.8572337854470822,
+     "mean_auc": 0.9881605957574291,
+     "mean_average_precision": 0.750382732354925,
+     "per_class": [
+      {
+       "class": "Tshirts",
+       "precision": 0.9119669876203577,
+       "recall": 0.9377652050919377,
+       "f1": 0.9246861924686193,
+       "support": 707
+      },
+      {
+       "class": "Shirts",
+       "precision": 0.8828571428571429,
+       "recall": 0.9596273291925466,
+       "f1": 0.9196428571428571,
+       "support": 322
+      },
+      {
+       "class": "Casual Shoes",
+       "precision": 0.8362989323843416,
+       "recall": 0.8245614035087719,
+       "f1": 0.8303886925795053,
+       "support": 285
+      },
+      {
+       "class": "Watches",
+       "precision": 0.9806949806949807,
+       "recall": 0.996078431372549,
+       "f1": 0.9883268482490273,
+       "support": 255
+      },
+      {
+       "class": "Sports Shoes",
+       "precision": 0.8418604651162791,
+       "recall": 0.8872549019607843,
+       "f1": 0.863961813842482,
+       "support": 204
+      },
+      {
+       "class": "Kurtas",
+       "precision": 0.8578947368421053,
+       "recall": 0.8858695652173914,
+       "f1": 0.8716577540106952,
+       "support": 184
+      },
+      {
+       "class": "Tops",
+       "precision": 0.6744186046511628,
+       "recall": 0.655367231638418,
+       "f1": 0.664756446991404,
+       "support": 177
+      },
+      {
+       "class": "Handbags",
+       "precision": 0.9265536723163842,
+       "recall": 0.9318181818181818,
+       "f1": 0.9291784702549575,
+       "support": 176
+      },
+      {
+       "class": "Heels",
+       "precision": 0.7835820895522388,
+       "recall": 0.7954545454545454,
+       "f1": 0.7894736842105263,
+       "support": 132
+      },
+      {
+       "class": "Sunglasses",
+       "precision": 0.9727272727272728,
+       "recall": 1.0,
+       "f1": 0.9861751152073732,
+       "support": 107
+      },
+      {
+       "class": "Wallets",
+       "precision": 0.9666666666666667,
+       "recall": 0.925531914893617,
+       "f1": 0.9456521739130435,
+       "support": 94
+      },
+      {
+       "class": "Flip Flops",
+       "precision": 0.875,
+       "recall": 0.9130434782608695,
+       "f1": 0.8936170212765957,
+       "support": 92
+      },
+      {
+       "class": "Sandals",
+       "precision": 0.7395833333333334,
+       "recall": 0.7888888888888889,
+       "f1": 0.7634408602150538,
+       "support": 90
+      },
+      {
+       "class": "Briefs",
+       "precision": 0.9767441860465116,
+       "recall": 0.9882352941176471,
+       "f1": 0.9824561403508771,
+       "support": 85
+      },
+      {
+       "class": "Belts",
+       "precision": 0.9871794871794872,
+       "recall": 0.9506172839506173,
+       "f1": 0.9685534591194969,
+       "support": 81
+      },
+      {
+       "class": "Backpacks",
+       "precision": 0.9285714285714286,
+       "recall": 0.9027777777777778,
+       "f1": 0.9154929577464789,
+       "support": 72
+      },
+      {
+       "class": "Socks",
+       "precision": 0.9710144927536232,
+       "recall": 0.9710144927536232,
+       "f1": 0.9710144927536232,
+       "support": 69
+      },
+      {
+       "class": "Formal Shoes",
+       "precision": 0.8709677419354839,
+       "recall": 0.84375,
+       "f1": 0.8571428571428571,
+       "support": 64
+      },
+      {
+       "class": "Perfume and Body Mist",
+       "precision": 0.8208955223880597,
+       "recall": 0.9016393442622951,
+       "f1": 0.859375,
+       "support": 61
+      },
+      {
+       "class": "Jeans",
+       "precision": 0.8208955223880597,
+       "recall": 0.9166666666666666,
+       "f1": 0.8661417322834646,
+       "support": 60
+      },
+      {
+       "class": "Shorts",
+       "precision": 0.8596491228070176,
+       "recall": 0.8909090909090909,
+       "f1": 0.875,
+       "support": 55
+      },
+      {
+       "class": "Trousers",
+       "precision": 0.8245614035087719,
+       "recall": 0.8867924528301887,
+       "f1": 0.8545454545454545,
+       "support": 53
+      },
+      {
+       "class": "Flats",
+       "precision": 0.39473684210526316,
+       "recall": 0.3,
+       "f1": 0.3409090909090909,
+       "support": 50
+      },
+      {
+       "class": "Bra",
+       "precision": 0.9795918367346939,
+       "recall": 1.0,
+       "f1": 0.9896907216494846,
+       "support": 48
+      },
+      {
+       "class": "Dresses",
+       "precision": 0.6363636363636364,
+       "recall": 0.7608695652173914,
+       "f1": 0.693069306930693,
+       "support": 46
+      },
+      {
+       "class": "Sarees",
+       "precision": 1.0,
+       "recall": 0.9767441860465116,
+       "f1": 0.9882352941176471,
+       "support": 43
+      },
+      {
+       "class": "Earrings",
+       "precision": 0.9534883720930233,
+       "recall": 0.9761904761904762,
+       "f1": 0.9647058823529412,
+       "support": 42
+      },
+      {
+       "class": "Deodorant",
+       "precision": 0.918918918918919,
+       "recall": 0.9714285714285714,
+       "f1": 0.9444444444444444,
+       "support": 35
+      },
+      {
+       "class": "Nail Polish",
+       "precision": 0.9696969696969697,
+       "recall": 0.9696969696969697,
+       "f1": 0.9696969696969697,
+       "support": 33
+      },
+      {
+       "class": "Lipstick",
+       "precision": 1.0,
+       "recall": 0.96875,
+       "f1": 0.9841269841269841,
+       "support": 32
+      },
+      {
+       "class": "Track Pants",
+       "precision": 0.875,
+       "recall": 0.7,
+       "f1": 0.7777777777777778,
+       "support": 30
+      },
+      {
+       "class": "Clutches",
+       "precision": 0.6842105263157895,
+       "recall": 0.896551724137931,
+       "f1": 0.7761194029850746,
+       "support": 29
+      },
+      {
+       "class": "Caps",
+       "precision": 0.9285714285714286,
+       "recall": 0.9285714285714286,
+       "f1": 0.9285714285714286,
+       "support": 28
+      },
+      {
+       "class": "Sweaters",
+       "precision": 0.5454545454545454,
+       "recall": 0.42857142857142855,
+       "f1": 0.48,
+       "support": 28
+      },
+      {
+       "class": "Sweatshirts",
+       "precision": 0.7142857142857143,
+       "recall": 0.5357142857142857,
+       "f1": 0.6122448979591837,
+       "support": 28
+      },
+      {
+       "class": "Ties",
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0,
+       "support": 26
+      },
+      {
+       "class": "Innerwear Vests",
+       "precision": 1.0,
+       "recall": 0.8,
+       "f1": 0.8888888888888888,
+       "support": 25
+      },
+      {
+       "class": "Jackets",
+       "precision": 0.5555555555555556,
+       "recall": 0.4,
+       "f1": 0.46511627906976744,
+       "support": 25
+      },
+      {
+       "class": "Kurtis",
+       "precision": 0.45454545454545453,
+       "recall": 0.43478260869565216,
+       "f1": 0.4444444444444444,
+       "support": 23
+      },
+      {
+       "class": "Tunics",
+       "precision": 0.3333333333333333,
+       "recall": 0.13043478260869565,
+       "f1": 0.1875,
+       "support": 23
+      },
+      {
+       "class": "Nightdress",
+       "precision": 0.75,
+       "recall": 0.7894736842105263,
+       "f1": 0.7692307692307693,
+       "support": 19
+      },
+      {
+       "class": "Capris",
+       "precision": 0.6666666666666666,
+       "recall": 0.7777777777777778,
+       "f1": 0.717948717948718,
+       "support": 18
+      },
+      {
+       "class": "Leggings",
+       "precision": 0.7,
+       "recall": 0.7777777777777778,
+       "f1": 0.7368421052631579,
+       "support": 18
+      },
+      {
+       "class": "Pendant",
+       "precision": 0.7368421052631579,
+       "recall": 0.7777777777777778,
+       "f1": 0.7567567567567568,
+       "support": 18
+      },
+      {
+       "class": "Necklace and Chains",
+       "precision": 0.8571428571428571,
+       "recall": 0.75,
+       "f1": 0.8,
+       "support": 16
+      },
+      {
+       "class": "Lip Gloss",
+       "precision": 0.8235294117647058,
+       "recall": 1.0,
+       "f1": 0.9032258064516129,
+       "support": 14
+      },
+      {
+       "class": "Night suits",
+       "precision": 0.7333333333333333,
+       "recall": 0.7857142857142857,
+       "f1": 0.7586206896551724,
+       "support": 14
+      },
+      {
+       "class": "Trunk",
+       "precision": 0.9285714285714286,
+       "recall": 0.9285714285714286,
+       "f1": 0.9285714285714286,
+       "support": 14
+      },
+      {
+       "class": "Dupatta",
+       "precision": 0.9090909090909091,
+       "recall": 0.8333333333333334,
+       "f1": 0.8695652173913043,
+       "support": 12
+      },
+      {
+       "class": "Scarves",
+       "precision": 0.8333333333333334,
+       "recall": 0.8333333333333334,
+       "f1": 0.8333333333333334,
+       "support": 12
+      },
+      {
+       "class": "Skirts",
+       "precision": 0.8,
+       "recall": 0.6666666666666666,
+       "f1": 0.7272727272727273,
+       "support": 12
+      },
+      {
+       "class": "Accessory Gift Set",
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0,
+       "support": 11
+      },
+      {
+       "class": "Cufflinks",
+       "precision": 0.8333333333333334,
+       "recall": 0.9090909090909091,
+       "f1": 0.8695652173913043,
+       "support": 11
+      },
+      {
+       "class": "Kajal and Eyeliner",
+       "precision": 0.9090909090909091,
+       "recall": 0.9090909090909091,
+       "f1": 0.9090909090909091,
+       "support": 11
+      },
+      {
+       "class": "Ring",
+       "precision": 1.0,
+       "recall": 0.9090909090909091,
+       "f1": 0.9523809523809523,
+       "support": 11
+      },
+      {
+       "class": "Bangle",
+       "precision": 0.8,
+       "recall": 0.8888888888888888,
+       "f1": 0.8421052631578947,
+       "support": 9
+      },
+      {
+       "class": "Free Gifts",
+       "precision": 1.0,
+       "recall": 0.2222222222222222,
+       "f1": 0.36363636363636365,
+       "support": 9
+      },
+      {
+       "class": "Kurta Sets",
+       "precision": 0.8888888888888888,
+       "recall": 0.8888888888888888,
+       "f1": 0.8888888888888888,
+       "support": 9
+      },
+      {
+       "class": "Laptop Bag",
+       "precision": 0.6,
+       "recall": 0.6666666666666666,
+       "f1": 0.631578947368421,
+       "support": 9
+      },
+      {
+       "class": "Stoles",
+       "precision": 1.0,
+       "recall": 0.5555555555555556,
+       "f1": 0.7142857142857143,
+       "support": 9
+      },
+      {
+       "class": "Duffel Bag",
+       "precision": 0.8333333333333334,
+       "recall": 0.625,
+       "f1": 0.7142857142857143,
+       "support": 8
+      },
+      {
+       "class": "Foundation and Primer",
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0,
+       "support": 8
+      },
+      {
+       "class": "Bracelet",
+       "precision": 0.7142857142857143,
+       "recall": 0.7142857142857143,
+       "f1": 0.7142857142857143,
+       "support": 7
+      },
+      {
+       "class": "Sports Sandals",
+       "precision": 0.25,
+       "recall": 0.14285714285714285,
+       "f1": 0.18181818181818182,
+       "support": 7
+      },
+      {
+       "class": "Boxers",
+       "precision": 0.8571428571428571,
+       "recall": 1.0,
+       "f1": 0.9230769230769231,
+       "support": 6
+      },
+      {
+       "class": "Face Moisturisers",
+       "precision": 0.4,
+       "recall": 0.3333333333333333,
+       "f1": 0.36363636363636365,
+       "support": 6
+      },
+      {
+       "class": "Fragrance Gift Set",
+       "precision": 0.625,
+       "recall": 0.8333333333333334,
+       "f1": 0.7142857142857143,
+       "support": 6
+      },
+      {
+       "class": "Lounge Pants",
+       "precision": 0.25,
+       "recall": 0.16666666666666666,
+       "f1": 0.2,
+       "support": 6
+      },
+      {
+       "class": "Compact",
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0,
+       "support": 5
+      },
+      {
+       "class": "Eyeshadow",
+       "precision": 0.8333333333333334,
+       "recall": 1.0,
+       "f1": 0.9090909090909091,
+       "support": 5
+      },
+      {
+       "class": "Highlighter and Blush",
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0,
+       "support": 5
+      },
+      {
+       "class": "Jewellery Set",
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0,
+       "support": 5
+      },
+      {
+       "class": "Mobile Pouch",
+       "precision": 1.0,
+       "recall": 0.2,
+       "f1": 0.3333333333333333,
+       "support": 5
+      },
+      {
+       "class": "Camisoles",
+       "precision": 1.0,
+       "recall": 0.75,
+       "f1": 0.8571428571428571,
+       "support": 4
+      },
+      {
+       "class": "Lip Liner",
+       "precision": 1.0,
+       "recall": 0.75,
+       "f1": 0.8571428571428571,
+       "support": 4
+      },
+      {
+       "class": "Messenger Bag",
+       "precision": 0.5,
+       "recall": 0.25,
+       "f1": 0.3333333333333333,
+       "support": 4
+      },
+      {
+       "class": "Salwar",
+       "precision": 0.75,
+       "recall": 0.75,
+       "f1": 0.75,
+       "support": 4
+      },
+      {
+       "class": "Stockings",
+       "precision": 1.0,
+       "recall": 0.75,
+       "f1": 0.8571428571428571,
+       "support": 4
+      },
+      {
+       "class": "Suspenders",
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0,
+       "support": 4
+      },
+      {
+       "class": "Churidar",
+       "precision": 1.0,
+       "recall": 0.3333333333333333,
+       "f1": 0.5,
+       "support": 3
+      },
+      {
+       "class": "Jeggings",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 3
+      },
+      {
+       "class": "Lounge Shorts",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 3
+      },
+      {
+       "class": "Mufflers",
+       "precision": 0.6,
+       "recall": 1.0,
+       "f1": 0.75,
+       "support": 3
+      },
+      {
+       "class": "Patiala",
+       "precision": 0.5,
+       "recall": 0.3333333333333333,
+       "f1": 0.4,
+       "support": 3
+      },
+      {
+       "class": "Tracksuits",
+       "precision": 1.0,
+       "recall": 0.6666666666666666,
+       "f1": 0.8,
+       "support": 3
+      },
+      {
+       "class": "Baby Dolls",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 2
+      },
+      {
+       "class": "Bath Robe",
+       "precision": 1.0,
+       "recall": 0.5,
+       "f1": 0.6666666666666666,
+       "support": 2
+      },
+      {
+       "class": "Booties",
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0,
+       "support": 2
+      },
+      {
+       "class": "Face Wash and Cleanser",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 2
+      },
+      {
+       "class": "Gloves",
+       "precision": 1.0,
+       "recall": 0.5,
+       "f1": 0.6666666666666666,
+       "support": 2
+      },
+      {
+       "class": "Hair Colour",
+       "precision": 1.0,
+       "recall": 0.5,
+       "f1": 0.6666666666666666,
+       "support": 2
+      },
+      {
+       "class": "Jumpsuit",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 2
+      },
+      {
+       "class": "Lip Care",
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0,
+       "support": 2
+      },
+      {
+       "class": "Mask and Peel",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 2
+      },
+      {
+       "class": "Rompers",
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0,
+       "support": 2
+      },
+      {
+       "class": "Shoe Accessories",
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0,
+       "support": 2
+      },
+      {
+       "class": "Sunscreen",
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0,
+       "support": 2
+      },
+      {
+       "class": "Swimwear",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 2
+      },
+      {
+       "class": "Travel Accessory",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 2
+      },
+      {
+       "class": "Waist Pouch",
+       "precision": 1.0,
+       "recall": 0.5,
+       "f1": 0.6666666666666666,
+       "support": 2
+      },
+      {
+       "class": "Waistcoat",
+       "precision": 1.0,
+       "recall": 0.5,
+       "f1": 0.6666666666666666,
+       "support": 2
+      },
+      {
+       "class": "Basketballs",
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0,
+       "support": 1
+      },
+      {
+       "class": "Body Lotion",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 1
+      },
+      {
+       "class": "Concealer",
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0,
+       "support": 1
+      },
+      {
+       "class": "Eye Cream",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 1
+      },
+      {
+       "class": "Face Serum and Gel",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 1
+      },
+      {
+       "class": "Headband",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 1
+      },
+      {
+       "class": "Key chain",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 1
+      },
+      {
+       "class": "Mascara",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 1
+      },
+      {
+       "class": "Nail Essentials",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 1
+      },
+      {
+       "class": "Rain Jacket",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 1
+      },
+      {
+       "class": "Rain Trousers",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 1
+      },
+      {
+       "class": "Rucksacks",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 1
+      },
+      {
+       "class": "Salwar and Dupatta",
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0,
+       "support": 1
+      },
+      {
+       "class": "Shapewear",
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0,
+       "support": 1
+      },
+      {
+       "class": "Shrug",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 1
+      },
+      {
+       "class": "Ties and Cufflinks",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 1
+      },
+      {
+       "class": "Tights",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 1
+      },
+      {
+       "class": "Umbrellas",
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0,
+       "support": 1
+      },
+      {
+       "class": "Water Bottle",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 1
+      },
+      {
+       "class": "Wristbands",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 1
+      },
+      {
+       "class": "Face Scrub and Exfoliator",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 0
+      },
+      {
+       "class": "Nehru Jackets",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 0
+      }
+     ]
+    },
+    "baseColour": {
+     "accuracy": 0.6674994322053146,
+     "macro_f1": 0.3523000512468783,
+     "weighted_precision": 0.6533037133389131,
+     "weighted_recall": 0.6674994322053146,
+     "weighted_f1": 0.6556876533224322,
+     "mean_auc": 0.9606187838662266,
+     "mean_average_precision": 0.382832686222763,
+     "per_class": [
+      {
+       "class": "Black",
+       "precision": 0.7585601404741001,
+       "recall": 0.8665997993981945,
+       "f1": 0.8089887640449438,
+       "support": 997
+      },
+      {
+       "class": "White",
+       "precision": 0.7286432160804021,
+       "recall": 0.7937956204379562,
+       "f1": 0.759825327510917,
+       "support": 548
+      },
+      {
+       "class": "Blue",
+       "precision": 0.6983471074380165,
+       "recall": 0.7085953878406709,
+       "f1": 0.7034339229968782,
+       "support": 477
+      },
+      {
+       "class": "Brown",
+       "precision": 0.6666666666666666,
+       "recall": 0.717948717948718,
+       "f1": 0.691358024691358,
+       "support": 351
+      },
+      {
+       "class": "Grey",
+       "precision": 0.5405405405405406,
+       "recall": 0.44280442804428044,
+       "f1": 0.486815415821501,
+       "support": 271
+      },
+      {
+       "class": "Red",
+       "precision": 0.7258064516129032,
+       "recall": 0.7086614173228346,
+       "f1": 0.7171314741035857,
+       "support": 254
+      },
+      {
+       "class": "Green",
+       "precision": 0.5658914728682171,
+       "recall": 0.7263681592039801,
+       "f1": 0.6361655773420479,
+       "support": 201
+      },
+      {
+       "class": "Pink",
+       "precision": 0.6269430051813472,
+       "recall": 0.6302083333333334,
+       "f1": 0.6285714285714286,
+       "support": 192
+      },
+      {
+       "class": "Navy Blue",
+       "precision": 0.5403726708074534,
+       "recall": 0.4943181818181818,
+       "f1": 0.516320474777448,
+       "support": 176
+      },
+      {
+       "class": "Purple",
+       "precision": 0.6929133858267716,
+       "recall": 0.5569620253164557,
+       "f1": 0.6175438596491228,
+       "support": 158
+      },
+      {
+       "class": "Silver",
+       "precision": 0.625,
+       "recall": 0.4807692307692308,
+       "f1": 0.5434782608695652,
+       "support": 104
+      },
+      {
+       "class": "Gold",
+       "precision": 0.6417910447761194,
+       "recall": 0.5657894736842105,
+       "f1": 0.6013986013986014,
+       "support": 76
+      },
+      {
+       "class": "Beige",
+       "precision": 0.4444444444444444,
+       "recall": 0.5,
+       "f1": 0.47058823529411764,
+       "support": 72
+      },
+      {
+       "class": "Yellow",
+       "precision": 0.7101449275362319,
+       "recall": 0.7,
+       "f1": 0.7050359712230215,
+       "support": 70
+      },
+      {
+       "class": "Maroon",
+       "precision": 0.42105263157894735,
+       "recall": 0.25806451612903225,
+       "f1": 0.32,
+       "support": 62
+      },
+      {
+       "class": "Orange",
+       "precision": 0.6521739130434783,
+       "recall": 0.5,
+       "f1": 0.5660377358490566,
+       "support": 60
+      },
+      {
+       "class": "Cream",
+       "precision": 0.3333333333333333,
+       "recall": 0.275,
+       "f1": 0.3013698630136986,
+       "support": 40
+      },
+      {
+       "class": "Multi",
+       "precision": 0.5151515151515151,
+       "recall": 0.4594594594594595,
+       "f1": 0.4857142857142857,
+       "support": 37
+      },
+      {
+       "class": "Steel",
+       "precision": 0.42857142857142855,
+       "recall": 0.2727272727272727,
+       "f1": 0.3333333333333333,
+       "support": 33
+      },
+      {
+       "class": "Olive",
+       "precision": 0.36363636363636365,
+       "recall": 0.25806451612903225,
+       "f1": 0.3018867924528302,
+       "support": 31
+      },
+      {
+       "class": "Off White",
+       "precision": 0.4166666666666667,
+       "recall": 0.23809523809523808,
+       "f1": 0.30303030303030304,
+       "support": 21
+      },
+      {
+       "class": "Skin",
+       "precision": 0.8888888888888888,
+       "recall": 0.9411764705882353,
+       "f1": 0.9142857142857143,
+       "support": 17
+      },
+      {
+       "class": "Lavender",
+       "precision": 0.16666666666666666,
+       "recall": 0.125,
+       "f1": 0.14285714285714285,
+       "support": 16
+      },
+      {
+       "class": "Charcoal",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 15
+      },
+      {
+       "class": "Peach",
+       "precision": 0.1111111111111111,
+       "recall": 0.06666666666666667,
+       "f1": 0.08333333333333333,
+       "support": 15
+      },
+      {
+       "class": "Khaki",
+       "precision": 0.2857142857142857,
+       "recall": 0.2857142857142857,
+       "f1": 0.2857142857142857,
+       "support": 14
+      },
+      {
+       "class": "Grey Melange",
+       "precision": 0.4,
+       "recall": 0.15384615384615385,
+       "f1": 0.2222222222222222,
+       "support": 13
+      },
+      {
+       "class": "Teal",
+       "precision": 0.5,
+       "recall": 0.07692307692307693,
+       "f1": 0.13333333333333333,
+       "support": 13
+      },
+      {
+       "class": "Magenta",
+       "precision": 0.5,
+       "recall": 0.125,
+       "f1": 0.2,
+       "support": 8
+      },
+      {
+       "class": "Metallic",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 8
+      },
+      {
+       "class": "Mustard",
+       "precision": 0.3333333333333333,
+       "recall": 0.25,
+       "f1": 0.2857142857142857,
+       "support": 8
+      },
+      {
+       "class": "Bronze",
+       "precision": 0.25,
+       "recall": 0.16666666666666666,
+       "f1": 0.2,
+       "support": 6
+      },
+      {
+       "class": "Copper",
+       "precision": 1.0,
+       "recall": 0.16666666666666666,
+       "f1": 0.2857142857142857,
+       "support": 6
+      },
+      {
+       "class": "Tan",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 6
+      },
+      {
+       "class": "Rust",
+       "precision": 0.3333333333333333,
+       "recall": 0.2,
+       "f1": 0.25,
+       "support": 5
+      },
+      {
+       "class": "Turquoise Blue",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 4
+      },
+      {
+       "class": "Coffee Brown",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 3
+      },
+      {
+       "class": "Mauve",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 3
+      },
+      {
+       "class": "Mushroom Brown",
+       "precision": 1.0,
+       "recall": 0.3333333333333333,
+       "f1": 0.5,
+       "support": 3
+      },
+      {
+       "class": "Nude",
+       "precision": 1.0,
+       "recall": 0.3333333333333333,
+       "f1": 0.5,
+       "support": 3
+      },
+      {
+       "class": "Rose",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 3
+      },
+      {
+       "class": "Burgundy",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 1
+      },
+      {
+       "class": "Lime Green",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 1
+      },
+      {
+       "class": "Sea Green",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 1
+      }
+     ]
+    }
+   },
    "plots": {
     "subCategory": {
      "confusion_matrix": "assets/models/svm/confusion_matrix_subCategory.png",
-     "roc": "assets/models/svm/roc_subCategory.png"
+     "roc": "assets/models/svm/roc_subCategory.png",
+     "pr": "assets/models/svm/pr_subCategory.png"
     },
     "articleType": {
      "confusion_matrix": "assets/models/svm/confusion_matrix_articleType.png",
-     "roc": "assets/models/svm/roc_articleType.png"
+     "roc": "assets/models/svm/roc_articleType.png",
+     "pr": "assets/models/svm/pr_articleType.png"
     },
     "baseColour": {
      "confusion_matrix": "assets/models/svm/confusion_matrix_baseColour.png",
-     "roc": "assets/models/svm/roc_baseColour.png"
+     "roc": "assets/models/svm/roc_baseColour.png",
+     "pr": "assets/models/svm/pr_baseColour.png"
     }
    },
-   "status": "outdated"
+   "status": "ready"
   },
   {
    "name": "knn_augmented",
    "kind": "features",
    "description": "KNN also trained on augmented copies of train.",
-   "issues": [
-    "Not trained yet: models\\knn_augmented.pkl does not exist."
-   ],
-   "status": "pending"
+   "issues": [],
+   "validation_macro_f1": {
+    "subCategory": 0.7083475188409175,
+    "articleType": 0.6128047158511676,
+    "baseColour": 0.28746935765030507
+   },
+   "best_parameters": {
+    "subCategory": {
+     "n_neighbors": 1,
+     "weights": "uniform"
+    },
+    "articleType": {
+     "n_neighbors": 6,
+     "weights": "distance"
+    },
+    "baseColour": {
+     "n_neighbors": 11,
+     "weights": "distance"
+    }
+   },
+   "searches": {
+    "subCategory": [
+     {
+      "parameters": {
+       "n_neighbors": 1,
+       "weights": "uniform"
+      },
+      "cross_validated_macro_f1": 0.6445968906257834,
+      "train_macro_f1": 1.0,
+      "spread": 0.02974430930901025
+     },
+     {
+      "parameters": {
+       "n_neighbors": 1,
+       "weights": "distance"
+      },
+      "cross_validated_macro_f1": 0.6445968906257834,
+      "train_macro_f1": 1.0,
+      "spread": 0.02974430930901025
+     },
+     {
+      "parameters": {
+       "n_neighbors": 2,
+       "weights": "distance"
+      },
+      "cross_validated_macro_f1": 0.6445968906257834,
+      "train_macro_f1": 1.0,
+      "spread": 0.02974430930901025
+     },
+     {
+      "parameters": {
+       "n_neighbors": 8,
+       "weights": "uniform"
+      },
+      "cross_validated_macro_f1": 0.6416219653338437,
+      "train_macro_f1": 0.7874297283157734,
+      "spread": 0.028818154608741816
+     },
+     {
+      "parameters": {
+       "n_neighbors": 9,
+       "weights": "uniform"
+      },
+      "cross_validated_macro_f1": 0.640949885599596,
+      "train_macro_f1": 0.7430872754026876,
+      "spread": 0.025830358787006177
+     },
+     {
+      "parameters": {
+       "n_neighbors": 8,
+       "weights": "distance"
+      },
+      "cross_validated_macro_f1": 0.6399506661035476,
+      "train_macro_f1": 1.0,
+      "spread": 0.030230114788169178
+     },
+     {
+      "parameters": {
+       "n_neighbors": 12,
+       "weights": "uniform"
+      },
+      "cross_validated_macro_f1": 0.6391571128432398,
+      "train_macro_f1": 0.6627707084304589,
+      "spread": 0.029976582500849593
+     },
+     {
+      "parameters": {
+       "n_neighbors": 12,
+       "weights": "distance"
+      },
+      "cross_validated_macro_f1": 0.6388649740029642,
+      "train_macro_f1": 1.0,
+      "spread": 0.02768758731984099
+     },
+     {
+      "parameters": {
+       "n_neighbors": 5,
+       "weights": "distance"
+      },
+      "cross_validated_macro_f1": 0.6376793180475012,
+      "train_macro_f1": 1.0,
+      "spread": 0.017744039431168934
+     },
+     {
+      "parameters": {
+       "n_neighbors": 9,
+       "weights": "distance"
+      },
+      "cross_validated_macro_f1": 0.6373252442106424,
+      "train_macro_f1": 1.0,
+      "spread": 0.03272649098157074
+     },
+     {
+      "parameters": {
+       "n_neighbors": 13,
+       "weights": "distance"
+      },
+      "cross_validated_macro_f1": 0.6368813959224877,
+      "train_macro_f1": 1.0,
+      "spread": 0.028218320952578743
+     },
+     {
+      "parameters": {
+       "n_neighbors": 6,
+       "weights": "distance"
+      },
+      "cross_validated_macro_f1": 0.6361787959359295,
+      "train_macro_f1": 1.0,
+      "spread": 0.019770572042046054
+     }
+    ],
+    "articleType": [
+     {
+      "parameters": {
+       "n_neighbors": 6,
+       "weights": "distance"
+      },
+      "cross_validated_macro_f1": 0.44331029353381163,
+      "train_macro_f1": 0.9999960763717519,
+      "spread": 0.008483365995269639
+     },
+     {
+      "parameters": {
+       "n_neighbors": 5,
+       "weights": "distance"
+      },
+      "cross_validated_macro_f1": 0.4425223749816918,
+      "train_macro_f1": 0.9999960801622529,
+      "spread": 0.006134609917011648
+     },
+     {
+      "parameters": {
+       "n_neighbors": 4,
+       "weights": "distance"
+      },
+      "cross_validated_macro_f1": 0.44233197993917495,
+      "train_macro_f1": 0.9999960763717519,
+      "spread": 0.008840307173867062
+     },
+     {
+      "parameters": {
+       "n_neighbors": 2,
+       "weights": "distance"
+      },
+      "cross_validated_macro_f1": 0.44144515061420436,
+      "train_macro_f1": 0.9999960801622529,
+      "spread": 0.010626806879312143
+     },
+     {
+      "parameters": {
+       "n_neighbors": 1,
+       "weights": "uniform"
+      },
+      "cross_validated_macro_f1": 0.44144515061420436,
+      "train_macro_f1": 0.9999960801622529,
+      "spread": 0.010626806879312143
+     },
+     {
+      "parameters": {
+       "n_neighbors": 1,
+       "weights": "distance"
+      },
+      "cross_validated_macro_f1": 0.44144515061420436,
+      "train_macro_f1": 0.9999960801622529,
+      "spread": 0.010626806879312143
+     },
+     {
+      "parameters": {
+       "n_neighbors": 3,
+       "weights": "distance"
+      },
+      "cross_validated_macro_f1": 0.44043598800385403,
+      "train_macro_f1": 0.9999960763717519,
+      "spread": 0.010302126438666582
+     },
+     {
+      "parameters": {
+       "n_neighbors": 7,
+       "weights": "distance"
+      },
+      "cross_validated_macro_f1": 0.438804021486099,
+      "train_macro_f1": 0.9999960801622529,
+      "spread": 0.010655224601134843
+     },
+     {
+      "parameters": {
+       "n_neighbors": 3,
+       "weights": "uniform"
+      },
+      "cross_validated_macro_f1": 0.4374446569941748,
+      "train_macro_f1": 0.9781631309079544,
+      "spread": 0.012624163915282783
+     },
+     {
+      "parameters": {
+       "n_neighbors": 8,
+       "weights": "distance"
+      },
+      "cross_validated_macro_f1": 0.4355850618801166,
+      "train_macro_f1": 0.9999960801622529,
+      "spread": 0.014139311525018414
+     },
+     {
+      "parameters": {
+       "n_neighbors": 4,
+       "weights": "uniform"
+      },
+      "cross_validated_macro_f1": 0.4355414238768992,
+      "train_macro_f1": 0.9620922950560965,
+      "spread": 0.008348827175692825
+     },
+     {
+      "parameters": {
+       "n_neighbors": 5,
+       "weights": "uniform"
+      },
+      "cross_validated_macro_f1": 0.4350222409863031,
+      "train_macro_f1": 0.9538450047181511,
+      "spread": 0.008797711491406438
+     }
+    ],
+    "baseColour": [
+     {
+      "parameters": {
+       "n_neighbors": 11,
+       "weights": "distance"
+      },
+      "cross_validated_macro_f1": 0.22307920476104828,
+      "train_macro_f1": 0.9999581940585596,
+      "spread": 0.010834699275700991
+     },
+     {
+      "parameters": {
+       "n_neighbors": 8,
+       "weights": "distance"
+      },
+      "cross_validated_macro_f1": 0.22106667275453815,
+      "train_macro_f1": 0.9999581898001164,
+      "spread": 0.01342995570806312
+     },
+     {
+      "parameters": {
+       "n_neighbors": 10,
+       "weights": "distance"
+      },
+      "cross_validated_macro_f1": 0.22031435715748593,
+      "train_macro_f1": 0.9999581898001164,
+      "spread": 0.010836694095764848
+     },
+     {
+      "parameters": {
+       "n_neighbors": 4,
+       "weights": "distance"
+      },
+      "cross_validated_macro_f1": 0.2201295039098318,
+      "train_macro_f1": 0.9999582076602248,
+      "spread": 0.009637498958260663
+     },
+     {
+      "parameters": {
+       "n_neighbors": 7,
+       "weights": "distance"
+      },
+      "cross_validated_macro_f1": 0.21999364960860213,
+      "train_macro_f1": 0.9999581984130692,
+      "spread": 0.012213790354832672
+     },
+     {
+      "parameters": {
+       "n_neighbors": 6,
+       "weights": "distance"
+      },
+      "cross_validated_macro_f1": 0.21993378611699566,
+      "train_macro_f1": 0.9999582076602248,
+      "spread": 0.011897203068023368
+     },
+     {
+      "parameters": {
+       "n_neighbors": 4,
+       "weights": "uniform"
+      },
+      "cross_validated_macro_f1": 0.21908382407121793,
+      "train_macro_f1": 0.9077564445709534,
+      "spread": 0.01028072510538887
+     },
+     {
+      "parameters": {
+       "n_neighbors": 5,
+       "weights": "distance"
+      },
+      "cross_validated_macro_f1": 0.21854536252657658,
+      "train_macro_f1": 0.9999581984130692,
+      "spread": 0.012960675140909464
+     },
+     {
+      "parameters": {
+       "n_neighbors": 9,
+       "weights": "distance"
+      },
+      "cross_validated_macro_f1": 0.218458003079505,
+      "train_macro_f1": 0.9999581898001164,
+      "spread": 0.012430942165324345
+     },
+     {
+      "parameters": {
+       "n_neighbors": 3,
+       "weights": "uniform"
+      },
+      "cross_validated_macro_f1": 0.21747495590884994,
+      "train_macro_f1": 0.9771436994530334,
+      "spread": 0.013112094603185132
+     },
+     {
+      "parameters": {
+       "n_neighbors": 1,
+       "weights": "uniform"
+      },
+      "cross_validated_macro_f1": 0.21722330730460424,
+      "train_macro_f1": 0.9999582214294742,
+      "spread": 0.01917647483605113
+     },
+     {
+      "parameters": {
+       "n_neighbors": 1,
+       "weights": "distance"
+      },
+      "cross_validated_macro_f1": 0.21722330730460424,
+      "train_macro_f1": 0.9999582214294742,
+      "spread": 0.01917647483605113
+     }
+    ]
+   },
+   "test": {
+    "subCategory": {
+     "accuracy": 0.9381744604316546,
+     "macro_f1": 0.7351994118284909,
+     "weighted_precision": 0.937708424299127,
+     "weighted_recall": 0.9381744604316546,
+     "weighted_f1": 0.9372955691927615,
+     "mean_auc": 0.8623977670965544,
+     "mean_average_precision": 0.6417468873421333,
+     "per_class": [
+      {
+       "class": "Topwear",
+       "precision": 0.9734111543450065,
+       "recall": 0.9746753246753247,
+       "f1": 0.9740428293316029,
+       "support": 1540
+      },
+      {
+       "class": "Shoes",
+       "precision": 0.9537414965986395,
+       "recall": 0.9537414965986395,
+       "f1": 0.9537414965986395,
+       "support": 735
+      },
+      {
+       "class": "Bags",
+       "precision": 0.9518900343642611,
+       "recall": 0.9172185430463576,
+       "f1": 0.9342327150084317,
+       "support": 302
+      },
+      {
+       "class": "Bottomwear",
+       "precision": 0.9626865671641791,
+       "recall": 0.9520295202952029,
+       "f1": 0.9573283858998145,
+       "support": 271
+      },
+      {
+       "class": "Watches",
+       "precision": 0.9841897233201581,
+       "recall": 0.9764705882352941,
+       "f1": 0.9803149606299213,
+       "support": 255
+      },
+      {
+       "class": "Innerwear",
+       "precision": 0.9617486338797814,
+       "recall": 0.9617486338797814,
+       "f1": 0.9617486338797814,
+       "support": 183
+      },
+      {
+       "class": "Jewellery",
+       "precision": 0.9611650485436893,
+       "recall": 0.9166666666666666,
+       "f1": 0.9383886255924171,
+       "support": 108
+      },
+      {
+       "class": "Eyewear",
+       "precision": 0.963963963963964,
+       "recall": 1.0,
+       "f1": 0.981651376146789,
+       "support": 107
+      },
+      {
+       "class": "Fragrance",
+       "precision": 0.8942307692307693,
+       "recall": 0.93,
+       "f1": 0.9117647058823529,
+       "support": 100
+      },
+      {
+       "class": "Sandal",
+       "precision": 0.717391304347826,
+       "recall": 0.6804123711340206,
+       "f1": 0.6984126984126984,
+       "support": 97
+      },
+      {
+       "class": "Wallets",
+       "precision": 0.8627450980392157,
+       "recall": 0.9361702127659575,
+       "f1": 0.8979591836734694,
+       "support": 94
+      },
+      {
+       "class": "Flip Flops",
+       "precision": 0.7475728155339806,
+       "recall": 0.8369565217391305,
+       "f1": 0.7897435897435897,
+       "support": 92
+      },
+      {
+       "class": "Belts",
+       "precision": 0.9746835443037974,
+       "recall": 0.9625,
+       "f1": 0.9685534591194969,
+       "support": 80
+      },
+      {
+       "class": "Socks",
+       "precision": 0.9855072463768116,
+       "recall": 0.9577464788732394,
+       "f1": 0.9714285714285714,
+       "support": 71
+      },
+      {
+       "class": "Lips",
+       "precision": 0.9285714285714286,
+       "recall": 1.0,
+       "f1": 0.9629629629629629,
+       "support": 52
+      },
+      {
+       "class": "Dress",
+       "precision": 0.5454545454545454,
+       "recall": 0.625,
+       "f1": 0.5825242718446602,
+       "support": 48
+      },
+      {
+       "class": "Loungewear and Nightwear",
+       "precision": 0.7307692307692307,
+       "recall": 0.8260869565217391,
+       "f1": 0.7755102040816326,
+       "support": 46
+      },
+      {
+       "class": "Saree",
+       "precision": 0.9534883720930233,
+       "recall": 0.9534883720930233,
+       "f1": 0.9534883720930233,
+       "support": 43
+      },
+      {
+       "class": "Makeup",
+       "precision": 0.9142857142857143,
+       "recall": 0.9411764705882353,
+       "f1": 0.927536231884058,
+       "support": 34
+      },
+      {
+       "class": "Nails",
+       "precision": 0.9705882352941176,
+       "recall": 1.0,
+       "f1": 0.9850746268656716,
+       "support": 33
+      },
+      {
+       "class": "Headwear",
+       "precision": 0.9310344827586207,
+       "recall": 0.9310344827586207,
+       "f1": 0.9310344827586207,
+       "support": 29
+      },
+      {
+       "class": "Ties",
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0,
+       "support": 26
+      },
+      {
+       "class": "Accessories",
+       "precision": 0.9166666666666666,
+       "recall": 0.7333333333333333,
+       "f1": 0.8148148148148148,
+       "support": 15
+      },
+      {
+       "class": "Cufflinks",
+       "precision": 0.8181818181818182,
+       "recall": 0.75,
+       "f1": 0.782608695652174,
+       "support": 12
+      },
+      {
+       "class": "Free Gifts",
+       "precision": 0.4,
+       "recall": 0.16666666666666666,
+       "f1": 0.23529411764705882,
+       "support": 12
+      },
+      {
+       "class": "Scarves",
+       "precision": 0.6,
+       "recall": 0.75,
+       "f1": 0.6666666666666666,
+       "support": 12
+      },
+      {
+       "class": "Apparel Set",
+       "precision": 0.8888888888888888,
+       "recall": 0.8888888888888888,
+       "f1": 0.8888888888888888,
+       "support": 9
+      },
+      {
+       "class": "Stoles",
+       "precision": 0.5555555555555556,
+       "recall": 0.5555555555555556,
+       "f1": 0.5555555555555556,
+       "support": 9
+      },
+      {
+       "class": "Skin",
+       "precision": 0.5,
+       "recall": 0.375,
+       "f1": 0.42857142857142855,
+       "support": 8
+      },
+      {
+       "class": "Skin Care",
+       "precision": 0.5,
+       "recall": 0.3333333333333333,
+       "f1": 0.4,
+       "support": 6
+      },
+      {
+       "class": "Mufflers",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 3
+      },
+      {
+       "class": "Bath and Body",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 2
+      },
+      {
+       "class": "Eyes",
+       "precision": 0.5,
+       "recall": 1.0,
+       "f1": 0.6666666666666666,
+       "support": 2
+      },
+      {
+       "class": "Gloves",
+       "precision": 1.0,
+       "recall": 0.5,
+       "f1": 0.6666666666666666,
+       "support": 2
+      },
+      {
+       "class": "Hair",
+       "precision": 1.0,
+       "recall": 0.5,
+       "f1": 0.6666666666666666,
+       "support": 2
+      },
+      {
+       "class": "Perfumes",
+       "precision": 1.0,
+       "recall": 0.5,
+       "f1": 0.6666666666666666,
+       "support": 2
+      },
+      {
+       "class": "Shoe Accessories",
+       "precision": 1.0,
+       "recall": 0.5,
+       "f1": 0.6666666666666666,
+       "support": 2
+      },
+      {
+       "class": "Sports Equipment",
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0,
+       "support": 1
+      },
+      {
+       "class": "Umbrellas",
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0,
+       "support": 1
+      },
+      {
+       "class": "Water Bottle",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 1
+      },
+      {
+       "class": "Wristbands",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 1
+      }
+     ]
+    },
+    "articleType": {
+     "accuracy": 0.8318345323741008,
+     "macro_f1": 0.599076896542867,
+     "weighted_precision": 0.8233850694665911,
+     "weighted_recall": 0.8318345323741008,
+     "weighted_f1": 0.8239298482694246,
+     "mean_auc": 0.8812853886635118,
+     "mean_average_precision": 0.6798619147347261,
+     "per_class": [
+      {
+       "class": "Tshirts",
+       "precision": 0.8881401617250674,
+       "recall": 0.9321074964639321,
+       "f1": 0.9095928226363009,
+       "support": 707
+      },
+      {
+       "class": "Shirts",
+       "precision": 0.8406593406593407,
+       "recall": 0.9503105590062112,
+       "f1": 0.892128279883382,
+       "support": 322
+      },
+      {
+       "class": "Casual Shoes",
+       "precision": 0.7777777777777778,
+       "recall": 0.7614035087719299,
+       "f1": 0.7695035460992907,
+       "support": 285
+      },
+      {
+       "class": "Watches",
+       "precision": 0.9882352941176471,
+       "recall": 0.9882352941176471,
+       "f1": 0.9882352941176471,
+       "support": 255
+      },
+      {
+       "class": "Sports Shoes",
+       "precision": 0.7892156862745098,
+       "recall": 0.7892156862745098,
+       "f1": 0.7892156862745098,
+       "support": 204
+      },
+      {
+       "class": "Kurtas",
+       "precision": 0.7614213197969543,
+       "recall": 0.8152173913043478,
+       "f1": 0.7874015748031497,
+       "support": 184
+      },
+      {
+       "class": "Tops",
+       "precision": 0.6226415094339622,
+       "recall": 0.559322033898305,
+       "f1": 0.5892857142857143,
+       "support": 177
+      },
+      {
+       "class": "Handbags",
+       "precision": 0.9751552795031055,
+       "recall": 0.8920454545454546,
+       "f1": 0.9317507418397626,
+       "support": 176
+      },
+      {
+       "class": "Heels",
+       "precision": 0.7966101694915254,
+       "recall": 0.7121212121212122,
+       "f1": 0.752,
+       "support": 132
+      },
+      {
+       "class": "Sunglasses",
+       "precision": 0.9553571428571429,
+       "recall": 1.0,
+       "f1": 0.9771689497716894,
+       "support": 107
+      },
+      {
+       "class": "Wallets",
+       "precision": 0.8598130841121495,
+       "recall": 0.9787234042553191,
+       "f1": 0.9154228855721394,
+       "support": 94
+      },
+      {
+       "class": "Flip Flops",
+       "precision": 0.7232142857142857,
+       "recall": 0.8804347826086957,
+       "f1": 0.7941176470588235,
+       "support": 92
+      },
+      {
+       "class": "Sandals",
+       "precision": 0.7032967032967034,
+       "recall": 0.7111111111111111,
+       "f1": 0.7071823204419889,
+       "support": 90
+      },
+      {
+       "class": "Briefs",
+       "precision": 1.0,
+       "recall": 0.9882352941176471,
+       "f1": 0.9940828402366864,
+       "support": 85
+      },
+      {
+       "class": "Belts",
+       "precision": 0.9397590361445783,
+       "recall": 0.9629629629629629,
+       "f1": 0.9512195121951219,
+       "support": 81
+      },
+      {
+       "class": "Backpacks",
+       "precision": 0.9558823529411765,
+       "recall": 0.9027777777777778,
+       "f1": 0.9285714285714286,
+       "support": 72
+      },
+      {
+       "class": "Socks",
+       "precision": 0.9705882352941176,
+       "recall": 0.9565217391304348,
+       "f1": 0.9635036496350365,
+       "support": 69
+      },
+      {
+       "class": "Formal Shoes",
+       "precision": 0.7023809523809523,
+       "recall": 0.921875,
+       "f1": 0.7972972972972973,
+       "support": 64
+      },
+      {
+       "class": "Perfume and Body Mist",
+       "precision": 0.8333333333333334,
+       "recall": 0.819672131147541,
+       "f1": 0.8264462809917356,
+       "support": 61
+      },
+      {
+       "class": "Jeans",
+       "precision": 0.8571428571428571,
+       "recall": 0.9,
+       "f1": 0.8780487804878049,
+       "support": 60
+      },
+      {
+       "class": "Shorts",
+       "precision": 0.7966101694915254,
+       "recall": 0.8545454545454545,
+       "f1": 0.8245614035087719,
+       "support": 55
+      },
+      {
+       "class": "Trousers",
+       "precision": 0.8070175438596491,
+       "recall": 0.8679245283018868,
+       "f1": 0.8363636363636363,
+       "support": 53
+      },
+      {
+       "class": "Flats",
+       "precision": 0.3157894736842105,
+       "recall": 0.24,
+       "f1": 0.2727272727272727,
+       "support": 50
+      },
+      {
+       "class": "Bra",
+       "precision": 0.9795918367346939,
+       "recall": 1.0,
+       "f1": 0.9896907216494846,
+       "support": 48
+      },
+      {
+       "class": "Dresses",
+       "precision": 0.6122448979591837,
+       "recall": 0.6521739130434783,
+       "f1": 0.631578947368421,
+       "support": 46
+      },
+      {
+       "class": "Sarees",
+       "precision": 0.9534883720930233,
+       "recall": 0.9534883720930233,
+       "f1": 0.9534883720930233,
+       "support": 43
+      },
+      {
+       "class": "Earrings",
+       "precision": 0.926829268292683,
+       "recall": 0.9047619047619048,
+       "f1": 0.9156626506024096,
+       "support": 42
+      },
+      {
+       "class": "Deodorant",
+       "precision": 0.813953488372093,
+       "recall": 1.0,
+       "f1": 0.8974358974358975,
+       "support": 35
+      },
+      {
+       "class": "Nail Polish",
+       "precision": 0.9696969696969697,
+       "recall": 0.9696969696969697,
+       "f1": 0.9696969696969697,
+       "support": 33
+      },
+      {
+       "class": "Lipstick",
+       "precision": 0.96875,
+       "recall": 0.96875,
+       "f1": 0.96875,
+       "support": 32
+      },
+      {
+       "class": "Track Pants",
+       "precision": 0.6956521739130435,
+       "recall": 0.5333333333333333,
+       "f1": 0.6037735849056604,
+       "support": 30
+      },
+      {
+       "class": "Clutches",
+       "precision": 0.7931034482758621,
+       "recall": 0.7931034482758621,
+       "f1": 0.7931034482758621,
+       "support": 29
+      },
+      {
+       "class": "Caps",
+       "precision": 0.896551724137931,
+       "recall": 0.9285714285714286,
+       "f1": 0.9122807017543859,
+       "support": 28
+      },
+      {
+       "class": "Sweaters",
+       "precision": 0.7222222222222222,
+       "recall": 0.4642857142857143,
+       "f1": 0.5652173913043478,
+       "support": 28
+      },
+      {
+       "class": "Sweatshirts",
+       "precision": 0.5,
+       "recall": 0.5,
+       "f1": 0.5,
+       "support": 28
+      },
+      {
+       "class": "Ties",
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0,
+       "support": 26
+      },
+      {
+       "class": "Innerwear Vests",
+       "precision": 0.8260869565217391,
+       "recall": 0.76,
+       "f1": 0.7916666666666666,
+       "support": 25
+      },
+      {
+       "class": "Jackets",
+       "precision": 0.5833333333333334,
+       "recall": 0.28,
+       "f1": 0.3783783783783784,
+       "support": 25
+      },
+      {
+       "class": "Kurtis",
+       "precision": 0.23076923076923078,
+       "recall": 0.13043478260869565,
+       "f1": 0.16666666666666666,
+       "support": 23
+      },
+      {
+       "class": "Tunics",
+       "precision": 0.42857142857142855,
+       "recall": 0.13043478260869565,
+       "f1": 0.2,
+       "support": 23
+      },
+      {
+       "class": "Nightdress",
+       "precision": 0.7894736842105263,
+       "recall": 0.7894736842105263,
+       "f1": 0.7894736842105263,
+       "support": 19
+      },
+      {
+       "class": "Capris",
+       "precision": 0.7,
+       "recall": 0.7777777777777778,
+       "f1": 0.7368421052631579,
+       "support": 18
+      },
+      {
+       "class": "Leggings",
+       "precision": 0.875,
+       "recall": 0.7777777777777778,
+       "f1": 0.8235294117647058,
+       "support": 18
+      },
+      {
+       "class": "Pendant",
+       "precision": 0.7368421052631579,
+       "recall": 0.7777777777777778,
+       "f1": 0.7567567567567568,
+       "support": 18
+      },
+      {
+       "class": "Necklace and Chains",
+       "precision": 0.9090909090909091,
+       "recall": 0.625,
+       "f1": 0.7407407407407407,
+       "support": 16
+      },
+      {
+       "class": "Lip Gloss",
+       "precision": 0.875,
+       "recall": 1.0,
+       "f1": 0.9333333333333333,
+       "support": 14
+      },
+      {
+       "class": "Night suits",
+       "precision": 0.8,
+       "recall": 0.8571428571428571,
+       "f1": 0.8275862068965517,
+       "support": 14
+      },
+      {
+       "class": "Trunk",
+       "precision": 0.9333333333333333,
+       "recall": 1.0,
+       "f1": 0.9655172413793104,
+       "support": 14
+      },
+      {
+       "class": "Dupatta",
+       "precision": 0.8888888888888888,
+       "recall": 0.6666666666666666,
+       "f1": 0.7619047619047619,
+       "support": 12
+      },
+      {
+       "class": "Scarves",
+       "precision": 0.75,
+       "recall": 0.75,
+       "f1": 0.75,
+       "support": 12
+      },
+      {
+       "class": "Skirts",
+       "precision": 0.9,
+       "recall": 0.75,
+       "f1": 0.8181818181818182,
+       "support": 12
+      },
+      {
+       "class": "Accessory Gift Set",
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0,
+       "support": 11
+      },
+      {
+       "class": "Cufflinks",
+       "precision": 1.0,
+       "recall": 0.9090909090909091,
+       "f1": 0.9523809523809523,
+       "support": 11
+      },
+      {
+       "class": "Kajal and Eyeliner",
+       "precision": 0.8333333333333334,
+       "recall": 0.9090909090909091,
+       "f1": 0.8695652173913043,
+       "support": 11
+      },
+      {
+       "class": "Ring",
+       "precision": 0.8461538461538461,
+       "recall": 1.0,
+       "f1": 0.9166666666666666,
+       "support": 11
+      },
+      {
+       "class": "Bangle",
+       "precision": 0.875,
+       "recall": 0.7777777777777778,
+       "f1": 0.8235294117647058,
+       "support": 9
+      },
+      {
+       "class": "Free Gifts",
+       "precision": 0.5,
+       "recall": 0.1111111111111111,
+       "f1": 0.18181818181818182,
+       "support": 9
+      },
+      {
+       "class": "Kurta Sets",
+       "precision": 1.0,
+       "recall": 0.8888888888888888,
+       "f1": 0.9411764705882353,
+       "support": 9
+      },
+      {
+       "class": "Laptop Bag",
+       "precision": 0.5555555555555556,
+       "recall": 0.5555555555555556,
+       "f1": 0.5555555555555556,
+       "support": 9
+      },
+      {
+       "class": "Stoles",
+       "precision": 0.625,
+       "recall": 0.5555555555555556,
+       "f1": 0.5882352941176471,
+       "support": 9
+      },
+      {
+       "class": "Duffel Bag",
+       "precision": 0.875,
+       "recall": 0.875,
+       "f1": 0.875,
+       "support": 8
+      },
+      {
+       "class": "Foundation and Primer",
+       "precision": 0.8888888888888888,
+       "recall": 1.0,
+       "f1": 0.9411764705882353,
+       "support": 8
+      },
+      {
+       "class": "Bracelet",
+       "precision": 0.75,
+       "recall": 0.42857142857142855,
+       "f1": 0.5454545454545454,
+       "support": 7
+      },
+      {
+       "class": "Sports Sandals",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 7
+      },
+      {
+       "class": "Boxers",
+       "precision": 0.625,
+       "recall": 0.8333333333333334,
+       "f1": 0.7142857142857143,
+       "support": 6
+      },
+      {
+       "class": "Face Moisturisers",
+       "precision": 0.3333333333333333,
+       "recall": 0.3333333333333333,
+       "f1": 0.3333333333333333,
+       "support": 6
+      },
+      {
+       "class": "Fragrance Gift Set",
+       "precision": 0.4,
+       "recall": 0.3333333333333333,
+       "f1": 0.36363636363636365,
+       "support": 6
+      },
+      {
+       "class": "Lounge Pants",
+       "precision": 1.0,
+       "recall": 0.3333333333333333,
+       "f1": 0.5,
+       "support": 6
+      },
+      {
+       "class": "Compact",
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0,
+       "support": 5
+      },
+      {
+       "class": "Eyeshadow",
+       "precision": 1.0,
+       "recall": 0.8,
+       "f1": 0.8888888888888888,
+       "support": 5
+      },
+      {
+       "class": "Highlighter and Blush",
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0,
+       "support": 5
+      },
+      {
+       "class": "Jewellery Set",
+       "precision": 0.8333333333333334,
+       "recall": 1.0,
+       "f1": 0.9090909090909091,
+       "support": 5
+      },
+      {
+       "class": "Mobile Pouch",
+       "precision": 0.5,
+       "recall": 0.2,
+       "f1": 0.2857142857142857,
+       "support": 5
+      },
+      {
+       "class": "Camisoles",
+       "precision": 1.0,
+       "recall": 0.5,
+       "f1": 0.6666666666666666,
+       "support": 4
+      },
+      {
+       "class": "Lip Liner",
+       "precision": 0.6,
+       "recall": 0.75,
+       "f1": 0.6666666666666666,
+       "support": 4
+      },
+      {
+       "class": "Messenger Bag",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 4
+      },
+      {
+       "class": "Salwar",
+       "precision": 0.8,
+       "recall": 1.0,
+       "f1": 0.8888888888888888,
+       "support": 4
+      },
+      {
+       "class": "Stockings",
+       "precision": 1.0,
+       "recall": 0.75,
+       "f1": 0.8571428571428571,
+       "support": 4
+      },
+      {
+       "class": "Suspenders",
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0,
+       "support": 4
+      },
+      {
+       "class": "Churidar",
+       "precision": 0.5,
+       "recall": 0.6666666666666666,
+       "f1": 0.5714285714285714,
+       "support": 3
+      },
+      {
+       "class": "Jeggings",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 3
+      },
+      {
+       "class": "Lounge Shorts",
+       "precision": 0.25,
+       "recall": 0.6666666666666666,
+       "f1": 0.36363636363636365,
+       "support": 3
+      },
+      {
+       "class": "Mufflers",
+       "precision": 0.5,
+       "recall": 0.3333333333333333,
+       "f1": 0.4,
+       "support": 3
+      },
+      {
+       "class": "Patiala",
+       "precision": 1.0,
+       "recall": 0.3333333333333333,
+       "f1": 0.5,
+       "support": 3
+      },
+      {
+       "class": "Tracksuits",
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0,
+       "support": 3
+      },
+      {
+       "class": "Baby Dolls",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 2
+      },
+      {
+       "class": "Bath Robe",
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0,
+       "support": 2
+      },
+      {
+       "class": "Booties",
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0,
+       "support": 2
+      },
+      {
+       "class": "Face Wash and Cleanser",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 2
+      },
+      {
+       "class": "Gloves",
+       "precision": 1.0,
+       "recall": 0.5,
+       "f1": 0.6666666666666666,
+       "support": 2
+      },
+      {
+       "class": "Hair Colour",
+       "precision": 1.0,
+       "recall": 0.5,
+       "f1": 0.6666666666666666,
+       "support": 2
+      },
+      {
+       "class": "Jumpsuit",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 2
+      },
+      {
+       "class": "Lip Care",
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0,
+       "support": 2
+      },
+      {
+       "class": "Mask and Peel",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 2
+      },
+      {
+       "class": "Rompers",
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0,
+       "support": 2
+      },
+      {
+       "class": "Shoe Accessories",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 2
+      },
+      {
+       "class": "Sunscreen",
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0,
+       "support": 2
+      },
+      {
+       "class": "Swimwear",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 2
+      },
+      {
+       "class": "Travel Accessory",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 2
+      },
+      {
+       "class": "Waist Pouch",
+       "precision": 1.0,
+       "recall": 0.5,
+       "f1": 0.6666666666666666,
+       "support": 2
+      },
+      {
+       "class": "Waistcoat",
+       "precision": 1.0,
+       "recall": 0.5,
+       "f1": 0.6666666666666666,
+       "support": 2
+      },
+      {
+       "class": "Basketballs",
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0,
+       "support": 1
+      },
+      {
+       "class": "Body Lotion",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 1
+      },
+      {
+       "class": "Concealer",
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0,
+       "support": 1
+      },
+      {
+       "class": "Eye Cream",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 1
+      },
+      {
+       "class": "Face Serum and Gel",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 1
+      },
+      {
+       "class": "Headband",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 1
+      },
+      {
+       "class": "Key chain",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 1
+      },
+      {
+       "class": "Mascara",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 1
+      },
+      {
+       "class": "Nail Essentials",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 1
+      },
+      {
+       "class": "Rain Jacket",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 1
+      },
+      {
+       "class": "Rain Trousers",
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0,
+       "support": 1
+      },
+      {
+       "class": "Rucksacks",
+       "precision": 0.3333333333333333,
+       "recall": 1.0,
+       "f1": 0.5,
+       "support": 1
+      },
+      {
+       "class": "Salwar and Dupatta",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 1
+      },
+      {
+       "class": "Shapewear",
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0,
+       "support": 1
+      },
+      {
+       "class": "Shrug",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 1
+      },
+      {
+       "class": "Ties and Cufflinks",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 1
+      },
+      {
+       "class": "Tights",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 1
+      },
+      {
+       "class": "Umbrellas",
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0,
+       "support": 1
+      },
+      {
+       "class": "Water Bottle",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 1
+      },
+      {
+       "class": "Wristbands",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 1
+      },
+      {
+       "class": "Body Wash and Scrub",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 0
+      },
+      {
+       "class": "Makeup Remover",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 0
+      },
+      {
+       "class": "Robe",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 0
+      },
+      {
+       "class": "Shoe Laces",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 0
+      },
+      {
+       "class": "Tablet Sleeve",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 0
+      }
+     ]
+    },
+    "baseColour": {
+     "accuracy": 0.5689302748126277,
+     "macro_f1": 0.27084945714098574,
+     "weighted_precision": 0.5535645037536827,
+     "weighted_recall": 0.5689302748126277,
+     "weighted_f1": 0.5479319220514456,
+     "mean_auc": 0.7335372159209225,
+     "mean_average_precision": 0.2824383804518084,
+     "per_class": [
+      {
+       "class": "Black",
+       "precision": 0.5847515316541865,
+       "recall": 0.8615847542627884,
+       "f1": 0.6966747769667477,
+       "support": 997
+      },
+      {
+       "class": "White",
+       "precision": 0.594632768361582,
+       "recall": 0.7682481751824818,
+       "f1": 0.6703821656050956,
+       "support": 548
+      },
+      {
+       "class": "Blue",
+       "precision": 0.6623711340206185,
+       "recall": 0.5387840670859538,
+       "f1": 0.5942196531791908,
+       "support": 477
+      },
+      {
+       "class": "Brown",
+       "precision": 0.5740181268882175,
+       "recall": 0.5413105413105413,
+       "f1": 0.5571847507331378,
+       "support": 351
+      },
+      {
+       "class": "Grey",
+       "precision": 0.37566137566137564,
+       "recall": 0.26199261992619927,
+       "f1": 0.30869565217391304,
+       "support": 271
+      },
+      {
+       "class": "Red",
+       "precision": 0.6609442060085837,
+       "recall": 0.6062992125984252,
+       "f1": 0.6324435318275154,
+       "support": 254
+      },
+      {
+       "class": "Green",
+       "precision": 0.7379310344827587,
+       "recall": 0.5323383084577115,
+       "f1": 0.6184971098265896,
+       "support": 201
+      },
+      {
+       "class": "Pink",
+       "precision": 0.6,
+       "recall": 0.484375,
+       "f1": 0.5360230547550432,
+       "support": 192
+      },
+      {
+       "class": "Navy Blue",
+       "precision": 0.35526315789473684,
+       "recall": 0.3068181818181818,
+       "f1": 0.32926829268292684,
+       "support": 176
+      },
+      {
+       "class": "Purple",
+       "precision": 0.5688073394495413,
+       "recall": 0.3924050632911392,
+       "f1": 0.46441947565543074,
+       "support": 158
+      },
+      {
+       "class": "Silver",
+       "precision": 0.5,
+       "recall": 0.4519230769230769,
+       "f1": 0.47474747474747475,
+       "support": 104
+      },
+      {
+       "class": "Gold",
+       "precision": 0.5245901639344263,
+       "recall": 0.42105263157894735,
+       "f1": 0.46715328467153283,
+       "support": 76
+      },
+      {
+       "class": "Beige",
+       "precision": 0.3488372093023256,
+       "recall": 0.20833333333333334,
+       "f1": 0.2608695652173913,
+       "support": 72
+      },
+      {
+       "class": "Yellow",
+       "precision": 0.7213114754098361,
+       "recall": 0.6285714285714286,
+       "f1": 0.6717557251908397,
+       "support": 70
+      },
+      {
+       "class": "Maroon",
+       "precision": 0.42857142857142855,
+       "recall": 0.24193548387096775,
+       "f1": 0.30927835051546393,
+       "support": 62
+      },
+      {
+       "class": "Orange",
+       "precision": 0.696969696969697,
+       "recall": 0.38333333333333336,
+       "f1": 0.4946236559139785,
+       "support": 60
+      },
+      {
+       "class": "Cream",
+       "precision": 0.07692307692307693,
+       "recall": 0.025,
+       "f1": 0.03773584905660377,
+       "support": 40
+      },
+      {
+       "class": "Multi",
+       "precision": 0.3611111111111111,
+       "recall": 0.35135135135135137,
+       "f1": 0.3561643835616438,
+       "support": 37
+      },
+      {
+       "class": "Steel",
+       "precision": 0.4,
+       "recall": 0.24242424242424243,
+       "f1": 0.3018867924528302,
+       "support": 33
+      },
+      {
+       "class": "Olive",
+       "precision": 0.3333333333333333,
+       "recall": 0.12903225806451613,
+       "f1": 0.18604651162790697,
+       "support": 31
+      },
+      {
+       "class": "Off White",
+       "precision": 0.4444444444444444,
+       "recall": 0.38095238095238093,
+       "f1": 0.41025641025641024,
+       "support": 21
+      },
+      {
+       "class": "Skin",
+       "precision": 0.875,
+       "recall": 0.8235294117647058,
+       "f1": 0.8484848484848485,
+       "support": 17
+      },
+      {
+       "class": "Lavender",
+       "precision": 0.2,
+       "recall": 0.125,
+       "f1": 0.15384615384615385,
+       "support": 16
+      },
+      {
+       "class": "Charcoal",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 15
+      },
+      {
+       "class": "Peach",
+       "precision": 0.21428571428571427,
+       "recall": 0.2,
+       "f1": 0.20689655172413793,
+       "support": 15
+      },
+      {
+       "class": "Khaki",
+       "precision": 0.16666666666666666,
+       "recall": 0.14285714285714285,
+       "f1": 0.15384615384615385,
+       "support": 14
+      },
+      {
+       "class": "Grey Melange",
+       "precision": 0.14285714285714285,
+       "recall": 0.07692307692307693,
+       "f1": 0.1,
+       "support": 13
+      },
+      {
+       "class": "Teal",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 13
+      },
+      {
+       "class": "Magenta",
+       "precision": 0.1,
+       "recall": 0.125,
+       "f1": 0.1111111111111111,
+       "support": 8
+      },
+      {
+       "class": "Metallic",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 8
+      },
+      {
+       "class": "Mustard",
+       "precision": 0.5,
+       "recall": 0.125,
+       "f1": 0.2,
+       "support": 8
+      },
+      {
+       "class": "Bronze",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 6
+      },
+      {
+       "class": "Copper",
+       "precision": 1.0,
+       "recall": 0.16666666666666666,
+       "f1": 0.2857142857142857,
+       "support": 6
+      },
+      {
+       "class": "Tan",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 6
+      },
+      {
+       "class": "Rust",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 5
+      },
+      {
+       "class": "Turquoise Blue",
+       "precision": 0.25,
+       "recall": 0.25,
+       "f1": 0.25,
+       "support": 4
+      },
+      {
+       "class": "Coffee Brown",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 3
+      },
+      {
+       "class": "Mauve",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 3
+      },
+      {
+       "class": "Mushroom Brown",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 3
+      },
+      {
+       "class": "Nude",
+       "precision": 1.0,
+       "recall": 0.3333333333333333,
+       "f1": 0.5,
+       "support": 3
+      },
+      {
+       "class": "Rose",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 3
+      },
+      {
+       "class": "Burgundy",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 1
+      },
+      {
+       "class": "Lime Green",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 1
+      },
+      {
+       "class": "Sea Green",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 1
+      },
+      {
+       "class": "Taupe",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 0
+      }
+     ]
+    }
+   },
+   "plots": {
+    "subCategory": {
+     "confusion_matrix": "assets/models/knn_augmented/confusion_matrix_subCategory.png",
+     "roc": "assets/models/knn_augmented/roc_subCategory.png",
+     "pr": "assets/models/knn_augmented/pr_subCategory.png"
+    },
+    "articleType": {
+     "confusion_matrix": "assets/models/knn_augmented/confusion_matrix_articleType.png",
+     "roc": "assets/models/knn_augmented/roc_articleType.png",
+     "pr": "assets/models/knn_augmented/pr_articleType.png"
+    },
+    "baseColour": {
+     "confusion_matrix": "assets/models/knn_augmented/confusion_matrix_baseColour.png",
+     "roc": "assets/models/knn_augmented/roc_baseColour.png",
+     "pr": "assets/models/knn_augmented/pr_baseColour.png"
+    }
+   },
+   "status": "ready"
   },
   {
    "name": "kmeans_augmented",
    "kind": "features",
    "description": "KMeans also trained on augmented copies of train.",
-   "issues": [
-    "Not trained yet: models\\kmeans_augmented.pkl does not exist."
-   ],
-   "status": "pending"
+   "issues": [],
+   "validation_macro_f1": {
+    "subCategory": 0.3172987309191182,
+    "articleType": 0.21078883978723617,
+    "baseColour": 0.05212284365518033
+   },
+   "best_parameters": {},
+   "searches": {
+    "subCategory": null,
+    "articleType": null,
+    "baseColour": null
+   },
+   "test": {
+    "subCategory": {
+     "accuracy": 0.8401528776978417,
+     "macro_f1": 0.32260387900036613,
+     "weighted_precision": 0.7945101385241137,
+     "weighted_recall": 0.8401528776978417,
+     "weighted_f1": 0.8131341145185067,
+     "mean_auc": null,
+     "mean_average_precision": null,
+     "per_class": [
+      {
+       "class": "Topwear",
+       "precision": 0.9071300179748353,
+       "recall": 0.9831168831168832,
+       "f1": 0.9435961358678716,
+       "support": 1540
+      },
+      {
+       "class": "Shoes",
+       "precision": 0.873015873015873,
+       "recall": 0.8979591836734694,
+       "f1": 0.8853118712273642,
+       "support": 735
+      },
+      {
+       "class": "Bags",
+       "precision": 0.7943037974683544,
+       "recall": 0.8311258278145696,
+       "f1": 0.8122977346278317,
+       "support": 302
+      },
+      {
+       "class": "Bottomwear",
+       "precision": 0.9,
+       "recall": 0.8634686346863468,
+       "f1": 0.8813559322033898,
+       "support": 271
+      },
+      {
+       "class": "Watches",
+       "precision": 0.935361216730038,
+       "recall": 0.9647058823529412,
+       "f1": 0.9498069498069498,
+       "support": 255
+      },
+      {
+       "class": "Innerwear",
+       "precision": 0.9861111111111112,
+       "recall": 0.7759562841530054,
+       "f1": 0.8685015290519877,
+       "support": 183
+      },
+      {
+       "class": "Jewellery",
+       "precision": 0.5524861878453039,
+       "recall": 0.9259259259259259,
+       "f1": 0.6920415224913494,
+       "support": 108
+      },
+      {
+       "class": "Eyewear",
+       "precision": 0.9727272727272728,
+       "recall": 1.0,
+       "f1": 0.9861751152073732,
+       "support": 107
+      },
+      {
+       "class": "Fragrance",
+       "precision": 0.6209677419354839,
+       "recall": 0.77,
+       "f1": 0.6875,
+       "support": 100
+      },
+      {
+       "class": "Sandal",
+       "precision": 0.48717948717948717,
+       "recall": 0.3917525773195876,
+       "f1": 0.4342857142857143,
+       "support": 97
+      },
+      {
+       "class": "Wallets",
+       "precision": 0.6821705426356589,
+       "recall": 0.9361702127659575,
+       "f1": 0.7892376681614349,
+       "support": 94
+      },
+      {
+       "class": "Flip Flops",
+       "precision": 0.5176470588235295,
+       "recall": 0.4782608695652174,
+       "f1": 0.4971751412429379,
+       "support": 92
+      },
+      {
+       "class": "Belts",
+       "precision": 0.9466666666666667,
+       "recall": 0.8875,
+       "f1": 0.9161290322580645,
+       "support": 80
+      },
+      {
+       "class": "Socks",
+       "precision": 0.9393939393939394,
+       "recall": 0.8732394366197183,
+       "f1": 0.9051094890510949,
+       "support": 71
+      },
+      {
+       "class": "Lips",
+       "precision": 0.5555555555555556,
+       "recall": 0.6730769230769231,
+       "f1": 0.6086956521739131,
+       "support": 52
+      },
+      {
+       "class": "Dress",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 48
+      },
+      {
+       "class": "Loungewear and Nightwear",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 46
+      },
+      {
+       "class": "Saree",
+       "precision": 0.5384615384615384,
+       "recall": 0.9767441860465116,
+       "f1": 0.6942148760330579,
+       "support": 43
+      },
+      {
+       "class": "Makeup",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 34
+      },
+      {
+       "class": "Nails",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 33
+      },
+      {
+       "class": "Headwear",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 29
+      },
+      {
+       "class": "Ties",
+       "precision": 0.5098039215686274,
+       "recall": 1.0,
+       "f1": 0.6753246753246753,
+       "support": 26
+      },
+      {
+       "class": "Accessories",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 15
+      },
+      {
+       "class": "Cufflinks",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 12
+      },
+      {
+       "class": "Free Gifts",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 12
+      },
+      {
+       "class": "Scarves",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 12
+      },
+      {
+       "class": "Apparel Set",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 9
+      },
+      {
+       "class": "Stoles",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 9
+      },
+      {
+       "class": "Skin",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 8
+      },
+      {
+       "class": "Skin Care",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 6
+      },
+      {
+       "class": "Mufflers",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 3
+      },
+      {
+       "class": "Bath and Body",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 2
+      },
+      {
+       "class": "Eyes",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 2
+      },
+      {
+       "class": "Gloves",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 2
+      },
+      {
+       "class": "Hair",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 2
+      },
+      {
+       "class": "Perfumes",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 2
+      },
+      {
+       "class": "Shoe Accessories",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 2
+      },
+      {
+       "class": "Sports Equipment",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 1
+      },
+      {
+       "class": "Umbrellas",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 1
+      },
+      {
+       "class": "Water Bottle",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 1
+      },
+      {
+       "class": "Wristbands",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 1
+      }
+     ]
+    },
+    "articleType": {
+     "accuracy": 0.6726618705035972,
+     "macro_f1": 0.22716956134772767,
+     "weighted_precision": 0.6111255377878968,
+     "weighted_recall": 0.6726618705035972,
+     "weighted_f1": 0.633788300473228,
+     "mean_auc": null,
+     "mean_average_precision": null,
+     "per_class": [
+      {
+       "class": "Tshirts",
+       "precision": 0.7603626943005182,
+       "recall": 0.8302687411598303,
+       "f1": 0.7937795807978364,
+       "support": 707
+      },
+      {
+       "class": "Shirts",
+       "precision": 0.6979472140762464,
+       "recall": 0.7391304347826086,
+       "f1": 0.717948717948718,
+       "support": 322
+      },
+      {
+       "class": "Casual Shoes",
+       "precision": 0.6145833333333334,
+       "recall": 0.6210526315789474,
+       "f1": 0.6178010471204188,
+       "support": 285
+      },
+      {
+       "class": "Watches",
+       "precision": 0.9368029739776952,
+       "recall": 0.9882352941176471,
+       "f1": 0.9618320610687023,
+       "support": 255
+      },
+      {
+       "class": "Sports Shoes",
+       "precision": 0.6307692307692307,
+       "recall": 0.803921568627451,
+       "f1": 0.7068965517241379,
+       "support": 204
+      },
+      {
+       "class": "Kurtas",
+       "precision": 0.5098814229249012,
+       "recall": 0.7010869565217391,
+       "f1": 0.5903890160183066,
+       "support": 184
+      },
+      {
+       "class": "Tops",
+       "precision": 0.34265734265734266,
+       "recall": 0.5536723163841808,
+       "f1": 0.42332613390928725,
+       "support": 177
+      },
+      {
+       "class": "Handbags",
+       "precision": 0.850828729281768,
+       "recall": 0.875,
+       "f1": 0.8627450980392157,
+       "support": 176
+      },
+      {
+       "class": "Heels",
+       "precision": 0.5793103448275863,
+       "recall": 0.6363636363636364,
+       "f1": 0.6064981949458483,
+       "support": 132
+      },
+      {
+       "class": "Sunglasses",
+       "precision": 0.9727272727272728,
+       "recall": 1.0,
+       "f1": 0.9861751152073732,
+       "support": 107
+      },
+      {
+       "class": "Wallets",
+       "precision": 0.7459016393442623,
+       "recall": 0.9680851063829787,
+       "f1": 0.8425925925925926,
+       "support": 94
+      },
+      {
+       "class": "Flip Flops",
+       "precision": 0.5982142857142857,
+       "recall": 0.7282608695652174,
+       "f1": 0.6568627450980392,
+       "support": 92
+      },
+      {
+       "class": "Sandals",
+       "precision": 0.532258064516129,
+       "recall": 0.36666666666666664,
+       "f1": 0.4342105263157895,
+       "support": 90
+      },
+      {
+       "class": "Briefs",
+       "precision": 0.9871794871794872,
+       "recall": 0.9058823529411765,
+       "f1": 0.9447852760736196,
+       "support": 85
+      },
+      {
+       "class": "Belts",
+       "precision": 0.958904109589041,
+       "recall": 0.8641975308641975,
+       "f1": 0.9090909090909091,
+       "support": 81
+      },
+      {
+       "class": "Backpacks",
+       "precision": 0.8552631578947368,
+       "recall": 0.9027777777777778,
+       "f1": 0.8783783783783784,
+       "support": 72
+      },
+      {
+       "class": "Socks",
+       "precision": 0.9846153846153847,
+       "recall": 0.927536231884058,
+       "f1": 0.9552238805970149,
+       "support": 69
+      },
+      {
+       "class": "Formal Shoes",
+       "precision": 0.6290322580645161,
+       "recall": 0.609375,
+       "f1": 0.6190476190476191,
+       "support": 64
+      },
+      {
+       "class": "Perfume and Body Mist",
+       "precision": 0.4461538461538462,
+       "recall": 0.47540983606557374,
+       "f1": 0.4603174603174603,
+       "support": 61
+      },
+      {
+       "class": "Jeans",
+       "precision": 0.7924528301886793,
+       "recall": 0.7,
+       "f1": 0.7433628318584071,
+       "support": 60
+      },
+      {
+       "class": "Shorts",
+       "precision": 0.5208333333333334,
+       "recall": 0.9090909090909091,
+       "f1": 0.6622516556291391,
+       "support": 55
+      },
+      {
+       "class": "Trousers",
+       "precision": 0.4838709677419355,
+       "recall": 0.8490566037735849,
+       "f1": 0.6164383561643836,
+       "support": 53
+      },
+      {
+       "class": "Flats",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 50
+      },
+      {
+       "class": "Bra",
+       "precision": 0.9591836734693877,
+       "recall": 0.9791666666666666,
+       "f1": 0.9690721649484536,
+       "support": 48
+      },
+      {
+       "class": "Dresses",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 46
+      },
+      {
+       "class": "Sarees",
+       "precision": 0.875,
+       "recall": 0.9767441860465116,
+       "f1": 0.9230769230769231,
+       "support": 43
+      },
+      {
+       "class": "Earrings",
+       "precision": 0.5,
+       "recall": 0.8333333333333334,
+       "f1": 0.625,
+       "support": 42
+      },
+      {
+       "class": "Deodorant",
+       "precision": 0.47692307692307695,
+       "recall": 0.8857142857142857,
+       "f1": 0.62,
+       "support": 35
+      },
+      {
+       "class": "Nail Polish",
+       "precision": 0.8461538461538461,
+       "recall": 0.3333333333333333,
+       "f1": 0.4782608695652174,
+       "support": 33
+      },
+      {
+       "class": "Lipstick",
+       "precision": 1.0,
+       "recall": 0.71875,
+       "f1": 0.8363636363636363,
+       "support": 32
+      },
+      {
+       "class": "Track Pants",
+       "precision": 0.19047619047619047,
+       "recall": 0.13333333333333333,
+       "f1": 0.1568627450980392,
+       "support": 30
+      },
+      {
+       "class": "Clutches",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 29
+      },
+      {
+       "class": "Caps",
+       "precision": 0.7419354838709677,
+       "recall": 0.8214285714285714,
+       "f1": 0.7796610169491526,
+       "support": 28
+      },
+      {
+       "class": "Sweaters",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 28
+      },
+      {
+       "class": "Sweatshirts",
+       "precision": 0.3333333333333333,
+       "recall": 0.10714285714285714,
+       "f1": 0.16216216216216217,
+       "support": 28
+      },
+      {
+       "class": "Ties",
+       "precision": 0.9285714285714286,
+       "recall": 1.0,
+       "f1": 0.9629629629629629,
+       "support": 26
+      },
+      {
+       "class": "Innerwear Vests",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 25
+      },
+      {
+       "class": "Jackets",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 25
+      },
+      {
+       "class": "Kurtis",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 23
+      },
+      {
+       "class": "Tunics",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 23
+      },
+      {
+       "class": "Nightdress",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 19
+      },
+      {
+       "class": "Capris",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 18
+      },
+      {
+       "class": "Leggings",
+       "precision": 0.3333333333333333,
+       "recall": 0.4444444444444444,
+       "f1": 0.38095238095238093,
+       "support": 18
+      },
+      {
+       "class": "Pendant",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 18
+      },
+      {
+       "class": "Necklace and Chains",
+       "precision": 0.4666666666666667,
+       "recall": 0.875,
+       "f1": 0.6086956521739131,
+       "support": 16
+      },
+      {
+       "class": "Lip Gloss",
+       "precision": 0.3333333333333333,
+       "recall": 0.6428571428571429,
+       "f1": 0.43902439024390244,
+       "support": 14
+      },
+      {
+       "class": "Night suits",
+       "precision": 0.22580645161290322,
+       "recall": 0.5,
+       "f1": 0.3111111111111111,
+       "support": 14
+      },
+      {
+       "class": "Trunk",
+       "precision": 0.5,
+       "recall": 0.5714285714285714,
+       "f1": 0.5333333333333333,
+       "support": 14
+      },
+      {
+       "class": "Dupatta",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 12
+      },
+      {
+       "class": "Scarves",
+       "precision": 0.7142857142857143,
+       "recall": 0.8333333333333334,
+       "f1": 0.7692307692307693,
+       "support": 12
+      },
+      {
+       "class": "Skirts",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 12
+      },
+      {
+       "class": "Accessory Gift Set",
+       "precision": 0.9166666666666666,
+       "recall": 1.0,
+       "f1": 0.9565217391304348,
+       "support": 11
+      },
+      {
+       "class": "Cufflinks",
+       "precision": 0.28125,
+       "recall": 0.8181818181818182,
+       "f1": 0.4186046511627907,
+       "support": 11
+      },
+      {
+       "class": "Kajal and Eyeliner",
+       "precision": 0.2916666666666667,
+       "recall": 0.6363636363636364,
+       "f1": 0.4,
+       "support": 11
+      },
+      {
+       "class": "Ring",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 11
+      },
+      {
+       "class": "Bangle",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 9
+      },
+      {
+       "class": "Free Gifts",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 9
+      },
+      {
+       "class": "Kurta Sets",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 9
+      },
+      {
+       "class": "Laptop Bag",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 9
+      },
+      {
+       "class": "Stoles",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 9
+      },
+      {
+       "class": "Duffel Bag",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 8
+      },
+      {
+       "class": "Foundation and Primer",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 8
+      },
+      {
+       "class": "Bracelet",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 7
+      },
+      {
+       "class": "Sports Sandals",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 7
+      },
+      {
+       "class": "Boxers",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 6
+      },
+      {
+       "class": "Face Moisturisers",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 6
+      },
+      {
+       "class": "Fragrance Gift Set",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 6
+      },
+      {
+       "class": "Lounge Pants",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 6
+      },
+      {
+       "class": "Compact",
+       "precision": 0.10526315789473684,
+       "recall": 0.4,
+       "f1": 0.16666666666666666,
+       "support": 5
+      },
+      {
+       "class": "Eyeshadow",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 5
+      },
+      {
+       "class": "Highlighter and Blush",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 5
+      },
+      {
+       "class": "Jewellery Set",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 5
+      },
+      {
+       "class": "Mobile Pouch",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 5
+      },
+      {
+       "class": "Camisoles",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 4
+      },
+      {
+       "class": "Lip Liner",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 4
+      },
+      {
+       "class": "Messenger Bag",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 4
+      },
+      {
+       "class": "Salwar",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 4
+      },
+      {
+       "class": "Stockings",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 4
+      },
+      {
+       "class": "Suspenders",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 4
+      },
+      {
+       "class": "Churidar",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 3
+      },
+      {
+       "class": "Jeggings",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 3
+      },
+      {
+       "class": "Lounge Shorts",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 3
+      },
+      {
+       "class": "Mufflers",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 3
+      },
+      {
+       "class": "Patiala",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 3
+      },
+      {
+       "class": "Tracksuits",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 3
+      },
+      {
+       "class": "Baby Dolls",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 2
+      },
+      {
+       "class": "Bath Robe",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 2
+      },
+      {
+       "class": "Booties",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 2
+      },
+      {
+       "class": "Face Wash and Cleanser",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 2
+      },
+      {
+       "class": "Gloves",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 2
+      },
+      {
+       "class": "Hair Colour",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 2
+      },
+      {
+       "class": "Jumpsuit",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 2
+      },
+      {
+       "class": "Lip Care",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 2
+      },
+      {
+       "class": "Mask and Peel",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 2
+      },
+      {
+       "class": "Rompers",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 2
+      },
+      {
+       "class": "Shoe Accessories",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 2
+      },
+      {
+       "class": "Sunscreen",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 2
+      },
+      {
+       "class": "Swimwear",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 2
+      },
+      {
+       "class": "Travel Accessory",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 2
+      },
+      {
+       "class": "Waist Pouch",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 2
+      },
+      {
+       "class": "Waistcoat",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 2
+      },
+      {
+       "class": "Basketballs",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 1
+      },
+      {
+       "class": "Body Lotion",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 1
+      },
+      {
+       "class": "Concealer",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 1
+      },
+      {
+       "class": "Eye Cream",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 1
+      },
+      {
+       "class": "Face Serum and Gel",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 1
+      },
+      {
+       "class": "Headband",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 1
+      },
+      {
+       "class": "Key chain",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 1
+      },
+      {
+       "class": "Mascara",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 1
+      },
+      {
+       "class": "Nail Essentials",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 1
+      },
+      {
+       "class": "Rain Jacket",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 1
+      },
+      {
+       "class": "Rain Trousers",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 1
+      },
+      {
+       "class": "Rucksacks",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 1
+      },
+      {
+       "class": "Salwar and Dupatta",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 1
+      },
+      {
+       "class": "Shapewear",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 1
+      },
+      {
+       "class": "Shrug",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 1
+      },
+      {
+       "class": "Ties and Cufflinks",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 1
+      },
+      {
+       "class": "Tights",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 1
+      },
+      {
+       "class": "Umbrellas",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 1
+      },
+      {
+       "class": "Water Bottle",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 1
+      },
+      {
+       "class": "Wristbands",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 1
+      }
+     ]
+    },
+    "baseColour": {
+     "accuracy": 0.31047013399954576,
+     "macro_f1": 0.05461616719888606,
+     "weighted_precision": 0.21023006264183838,
+     "weighted_recall": 0.31047013399954576,
+     "weighted_f1": 0.23644158939201546,
+     "mean_auc": null,
+     "mean_average_precision": null,
+     "per_class": [
+      {
+       "class": "Black",
+       "precision": 0.35517568850902187,
+       "recall": 0.7502507522567703,
+       "f1": 0.4821140831453432,
+       "support": 997
+      },
+      {
+       "class": "White",
+       "precision": 0.33785450061652283,
+       "recall": 0.5,
+       "f1": 0.4032376747608536,
+       "support": 548
+      },
+      {
+       "class": "Blue",
+       "precision": 0.19770408163265307,
+       "recall": 0.3249475890985325,
+       "f1": 0.2458366375892149,
+       "support": 477
+      },
+      {
+       "class": "Brown",
+       "precision": 0.38461538461538464,
+       "recall": 0.21367521367521367,
+       "f1": 0.27472527472527475,
+       "support": 351
+      },
+      {
+       "class": "Grey",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 271
+      },
+      {
+       "class": "Red",
+       "precision": 0.24581005586592178,
+       "recall": 0.1732283464566929,
+       "f1": 0.20323325635103925,
+       "support": 254
+      },
+      {
+       "class": "Green",
+       "precision": 0.11904761904761904,
+       "recall": 0.04975124378109453,
+       "f1": 0.07017543859649122,
+       "support": 201
+      },
+      {
+       "class": "Pink",
+       "precision": 0.14035087719298245,
+       "recall": 0.041666666666666664,
+       "f1": 0.0642570281124498,
+       "support": 192
+      },
+      {
+       "class": "Navy Blue",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 176
+      },
+      {
+       "class": "Purple",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 158
+      },
+      {
+       "class": "Silver",
+       "precision": 0.33043478260869563,
+       "recall": 0.36538461538461536,
+       "f1": 0.3470319634703196,
+       "support": 104
+      },
+      {
+       "class": "Gold",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 76
+      },
+      {
+       "class": "Beige",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 72
+      },
+      {
+       "class": "Yellow",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 70
+      },
+      {
+       "class": "Maroon",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 62
+      },
+      {
+       "class": "Orange",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 60
+      },
+      {
+       "class": "Cream",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 40
+      },
+      {
+       "class": "Multi",
+       "precision": 0.2542372881355932,
+       "recall": 0.40540540540540543,
+       "f1": 0.3125,
+       "support": 37
+      },
+      {
+       "class": "Steel",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 33
+      },
+      {
+       "class": "Olive",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 31
+      },
+      {
+       "class": "Off White",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 21
+      },
+      {
+       "class": "Skin",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 17
+      },
+      {
+       "class": "Lavender",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 16
+      },
+      {
+       "class": "Charcoal",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 15
+      },
+      {
+       "class": "Peach",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 15
+      },
+      {
+       "class": "Khaki",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 14
+      },
+      {
+       "class": "Grey Melange",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 13
+      },
+      {
+       "class": "Teal",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 13
+      },
+      {
+       "class": "Magenta",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 8
+      },
+      {
+       "class": "Metallic",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 8
+      },
+      {
+       "class": "Mustard",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 8
+      },
+      {
+       "class": "Bronze",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 6
+      },
+      {
+       "class": "Copper",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 6
+      },
+      {
+       "class": "Tan",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 6
+      },
+      {
+       "class": "Rust",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 5
+      },
+      {
+       "class": "Turquoise Blue",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 4
+      },
+      {
+       "class": "Coffee Brown",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 3
+      },
+      {
+       "class": "Mauve",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 3
+      },
+      {
+       "class": "Mushroom Brown",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 3
+      },
+      {
+       "class": "Nude",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 3
+      },
+      {
+       "class": "Rose",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 3
+      },
+      {
+       "class": "Burgundy",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 1
+      },
+      {
+       "class": "Lime Green",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 1
+      },
+      {
+       "class": "Sea Green",
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 1
+      }
+     ]
+    }
+   },
+   "plots": {
+    "subCategory": {
+     "confusion_matrix": "assets/models/kmeans_augmented/confusion_matrix_subCategory.png",
+     "roc": "assets/models/kmeans_augmented/roc_subCategory.png",
+     "pr": "assets/models/kmeans_augmented/pr_subCategory.png"
+    },
+    "articleType": {
+     "confusion_matrix": "assets/models/kmeans_augmented/confusion_matrix_articleType.png",
+     "roc": "assets/models/kmeans_augmented/roc_articleType.png",
+     "pr": "assets/models/kmeans_augmented/pr_articleType.png"
+    },
+    "baseColour": {
+     "confusion_matrix": "assets/models/kmeans_augmented/confusion_matrix_baseColour.png",
+     "roc": "assets/models/kmeans_augmented/roc_baseColour.png",
+     "pr": "assets/models/kmeans_augmented/pr_baseColour.png"
+    }
+   },
+   "status": "ready"
   },
   {
    "name": "mlp",
@@ -8299,6 +14708,7 @@ window.DASHBOARD_DATA = {
    "status": "ready"
   }
  ],
+ "final_model": "svm",
  "experiments": {
   "colour_features": [
    {
@@ -8454,12 +14864,196 @@ window.DASHBOARD_DATA = {
    ]
   },
   "augmentation": {
-   "mlp": null,
-   "cnn": null
+   "mlp": {
+    "seeds": 3,
+    "rows": [
+     {
+      "augmentation": "none",
+      "train_mean_mean": 0.7876712182032337,
+      "train_mean_std": 0.052081476024965455,
+      "held_out_mean_mean": 0.4668289399022476,
+      "held_out_mean_std": 0.00872467228671579,
+      "held_out_subCategory_mean": 0.6571683012286207,
+      "held_out_subCategory_std": 0.009552921140026333,
+      "held_out_articleType_mean": 0.47742372346697265,
+      "held_out_articleType_std": 0.002400813855533566,
+      "held_out_baseColour_mean": 0.2658947950111495,
+      "held_out_baseColour_std": 0.017849063028396842
+     },
+     {
+      "augmentation": "geometric",
+      "train_mean_mean": 0.741430753493455,
+      "train_mean_std": 0.035659800628544874,
+      "held_out_mean_mean": 0.44657645255790546,
+      "held_out_mean_std": 0.01590805399232933,
+      "held_out_subCategory_mean": 0.6215495168968722,
+      "held_out_subCategory_std": 0.020439617920184373,
+      "held_out_articleType_mean": 0.4516352176449308,
+      "held_out_articleType_std": 0.020679765302088347,
+      "held_out_baseColour_mean": 0.2665446231319133,
+      "held_out_baseColour_std": 0.013731671802637083
+     },
+     {
+      "augmentation": "geometric_and_grayscale",
+      "train_mean_mean": 0.6413117013687387,
+      "train_mean_std": 0.022226263618089395,
+      "held_out_mean_mean": 0.4341415021869563,
+      "held_out_mean_std": 0.009233326446126322,
+      "held_out_subCategory_mean": 0.6067711925939242,
+      "held_out_subCategory_std": 0.012558479001778526,
+      "held_out_articleType_mean": 0.4462712522267971,
+      "held_out_articleType_std": 0.013622570339405046,
+      "held_out_baseColour_mean": 0.24938206174014757,
+      "held_out_baseColour_std": 0.006958776413721014
+     }
+    ]
+   },
+   "cnn": {
+    "seeds": 1,
+    "rows": [
+     {
+      "augmentation": "none",
+      "train_mean_mean": 0.9849478822058052,
+      "train_mean_std": null,
+      "held_out_mean_mean": 0.568408084778772,
+      "held_out_mean_std": null,
+      "held_out_subCategory_mean": 0.7367832165550324,
+      "held_out_subCategory_std": null,
+      "held_out_articleType_mean": 0.6022629243823336,
+      "held_out_articleType_std": null,
+      "held_out_baseColour_mean": 0.3661781133989502,
+      "held_out_baseColour_std": null
+     },
+     {
+      "augmentation": "geometric",
+      "train_mean_mean": 0.9862492896520457,
+      "train_mean_std": null,
+      "held_out_mean_mean": 0.5678035263362285,
+      "held_out_mean_std": null,
+      "held_out_subCategory_mean": 0.7630752144602866,
+      "held_out_subCategory_std": null,
+      "held_out_articleType_mean": 0.5980090354309332,
+      "held_out_articleType_std": null,
+      "held_out_baseColour_mean": 0.3423263291174658,
+      "held_out_baseColour_std": null
+     },
+     {
+      "augmentation": "geometric_and_grayscale",
+      "train_mean_mean": 0.9219761620576902,
+      "train_mean_std": null,
+      "held_out_mean_mean": 0.5613602948584612,
+      "held_out_mean_std": null,
+      "held_out_subCategory_mean": 0.7422784452454106,
+      "held_out_subCategory_std": null,
+      "held_out_articleType_mean": 0.5942970342920654,
+      "held_out_articleType_std": null,
+      "held_out_baseColour_mean": 0.3475054050379075,
+      "held_out_baseColour_std": null
+     }
+    ]
+   }
   },
   "target_sets": {
-   "mlp": null,
-   "cnn": null
+   "mlp": {
+    "seeds": 3,
+    "rows": [
+     {
+      "target_set": "all three",
+      "subCategory_mean": 0.6571683012286207,
+      "subCategory_std": 0.009552921140026333,
+      "articleType_mean": 0.4774237234669727,
+      "articleType_std": 0.002400813855533566,
+      "baseColour_mean": 0.26589479501114943,
+      "baseColour_std": 0.017849063028396842
+     },
+     {
+      "target_set": "shape",
+      "subCategory_mean": 0.6489474314803626,
+      "subCategory_std": 0.015867422372639325,
+      "articleType_mean": 0.4770469444658462,
+      "articleType_std": 0.023976921230664906,
+      "baseColour_mean": null,
+      "baseColour_std": null
+     },
+     {
+      "target_set": "subCategory only",
+      "subCategory_mean": 0.6123414082640011,
+      "subCategory_std": 0.016971678987534284,
+      "articleType_mean": null,
+      "articleType_std": null,
+      "baseColour_mean": null,
+      "baseColour_std": null
+     },
+     {
+      "target_set": "articleType only",
+      "subCategory_mean": null,
+      "subCategory_std": null,
+      "articleType_mean": 0.45927005286264455,
+      "articleType_std": 0.016152076249399436,
+      "baseColour_mean": null,
+      "baseColour_std": null
+     },
+     {
+      "target_set": "baseColour only",
+      "subCategory_mean": null,
+      "subCategory_std": null,
+      "articleType_mean": null,
+      "articleType_std": null,
+      "baseColour_mean": 0.233172734177615,
+      "baseColour_std": 0.027389967874838578
+     }
+    ]
+   },
+   "cnn": {
+    "seeds": 1,
+    "rows": [
+     {
+      "target_set": "all three",
+      "subCategory_mean": 0.7341649837680874,
+      "subCategory_std": null,
+      "articleType_mean": 0.5724786015110641,
+      "articleType_std": null,
+      "baseColour_mean": 0.36366101515553706,
+      "baseColour_std": null
+     },
+     {
+      "target_set": "shape",
+      "subCategory_mean": 0.7623451598161809,
+      "subCategory_std": null,
+      "articleType_mean": 0.6162824681589568,
+      "articleType_std": null,
+      "baseColour_mean": null,
+      "baseColour_std": null
+     },
+     {
+      "target_set": "subCategory only",
+      "subCategory_mean": 0.7856558436231883,
+      "subCategory_std": null,
+      "articleType_mean": null,
+      "articleType_std": null,
+      "baseColour_mean": null,
+      "baseColour_std": null
+     },
+     {
+      "target_set": "articleType only",
+      "subCategory_mean": null,
+      "subCategory_std": null,
+      "articleType_mean": 0.6130808603480735,
+      "articleType_std": null,
+      "baseColour_mean": null,
+      "baseColour_std": null
+     },
+     {
+      "target_set": "baseColour only",
+      "subCategory_mean": null,
+      "subCategory_std": null,
+      "articleType_mean": null,
+      "articleType_std": null,
+      "baseColour_mean": 0.3396086409479964,
+      "baseColour_std": null
+     }
+    ]
+   }
   },
   "class_size": {
    "thresholds": [
@@ -8966,6 +15560,174 @@ window.DASHBOARD_DATA = {
      "macro_f1": 0.6847292124063912,
      "model": "cnn",
      "target": "baseColour"
+    },
+    {
+     "minimum_train_images": 0,
+     "classes": 42,
+     "macro_f1": 0.753628708638817,
+     "model": "svm",
+     "target": "subCategory"
+    },
+    {
+     "minimum_train_images": 10,
+     "classes": 36,
+     "macro_f1": 0.832937197115657,
+     "model": "svm",
+     "target": "subCategory"
+    },
+    {
+     "minimum_train_images": 25,
+     "classes": 32,
+     "macro_f1": 0.83933609278686,
+     "model": "svm",
+     "target": "subCategory"
+    },
+    {
+     "minimum_train_images": 50,
+     "classes": 29,
+     "macro_f1": 0.8774824228723161,
+     "model": "svm",
+     "target": "subCategory"
+    },
+    {
+     "minimum_train_images": 100,
+     "classes": 22,
+     "macro_f1": 0.9321548258789626,
+     "model": "svm",
+     "target": "subCategory"
+    },
+    {
+     "minimum_train_images": 200,
+     "classes": 21,
+     "macro_f1": 0.9293776180409994,
+     "model": "svm",
+     "target": "subCategory"
+    },
+    {
+     "minimum_train_images": 500,
+     "classes": 13,
+     "macro_f1": 0.9524603064905511,
+     "model": "svm",
+     "target": "subCategory"
+    },
+    {
+     "minimum_train_images": 1000,
+     "classes": 6,
+     "macro_f1": 0.9741745862408195,
+     "model": "svm",
+     "target": "subCategory"
+    },
+    {
+     "minimum_train_images": 0,
+     "classes": 132,
+     "macro_f1": 0.6834224085598969,
+     "model": "svm",
+     "target": "articleType"
+    },
+    {
+     "minimum_train_images": 10,
+     "classes": 99,
+     "macro_f1": 0.7712587381087225,
+     "model": "svm",
+     "target": "articleType"
+    },
+    {
+     "minimum_train_images": 25,
+     "classes": 79,
+     "macro_f1": 0.8120738293921644,
+     "model": "svm",
+     "target": "articleType"
+    },
+    {
+     "minimum_train_images": 50,
+     "classes": 62,
+     "macro_f1": 0.8301828314115274,
+     "model": "svm",
+     "target": "articleType"
+    },
+    {
+     "minimum_train_images": 100,
+     "classes": 46,
+     "macro_f1": 0.8321259740031843,
+     "model": "svm",
+     "target": "articleType"
+    },
+    {
+     "minimum_train_images": 200,
+     "classes": 33,
+     "macro_f1": 0.8704008450954809,
+     "model": "svm",
+     "target": "articleType"
+    },
+    {
+     "minimum_train_images": 500,
+     "classes": 16,
+     "macro_f1": 0.8949291432805597,
+     "model": "svm",
+     "target": "articleType"
+    },
+    {
+     "minimum_train_images": 1000,
+     "classes": 8,
+     "macro_f1": 0.8766154396715129,
+     "model": "svm",
+     "target": "articleType"
+    },
+    {
+     "minimum_train_images": 0,
+     "classes": 45,
+     "macro_f1": 0.33885760084425554,
+     "model": "svm",
+     "target": "baseColour"
+    },
+    {
+     "minimum_train_images": 10,
+     "classes": 43,
+     "macro_f1": 0.3546184194881744,
+     "model": "svm",
+     "target": "baseColour"
+    },
+    {
+     "minimum_train_images": 25,
+     "classes": 36,
+     "macro_f1": 0.4180164454997639,
+     "model": "svm",
+     "target": "baseColour"
+    },
+    {
+     "minimum_train_images": 50,
+     "classes": 34,
+     "macro_f1": 0.43140116638350345,
+     "model": "svm",
+     "target": "baseColour"
+    },
+    {
+     "minimum_train_images": 100,
+     "classes": 27,
+     "macro_f1": 0.4997159903389094,
+     "model": "svm",
+     "target": "baseColour"
+    },
+    {
+     "minimum_train_images": 200,
+     "classes": 19,
+     "macro_f1": 0.5615167812572838,
+     "model": "svm",
+     "target": "baseColour"
+    },
+    {
+     "minimum_train_images": 500,
+     "classes": 13,
+     "macro_f1": 0.6354249314182461,
+     "model": "svm",
+     "target": "baseColour"
+    },
+    {
+     "minimum_train_images": 1000,
+     "classes": 10,
+     "macro_f1": 0.6572485652564644,
+     "model": "svm",
+     "target": "baseColour"
     }
    ],
    "plot": "assets/experiments/class_size.png"
@@ -9101,7 +15863,136 @@ window.DASHBOARD_DATA = {
      }
     ]
    },
-   "mlp": null
+   "mlp": {
+    "seeds": 1,
+    "groups": [
+     "all classes",
+     "rare (< 50 train images)",
+     "common (>= 50)"
+    ],
+    "rows": [
+     {
+      "target": "articleType",
+      "train_images": 2487,
+      "all classes_mean": 0.2545863914101213,
+      "all classes_std": null,
+      "rare (< 50 train images)_mean": 0.06338321452983108,
+      "rare (< 50 train images)_std": null,
+      "common (>= 50)_mean": 0.4704609459523844,
+      "common (>= 50)_std": null
+     },
+     {
+      "target": "articleType",
+      "train_images": 6219,
+      "all classes_mean": 0.3322378004591119,
+      "all classes_std": null,
+      "rare (< 50 train images)_mean": 0.12982283756931642,
+      "rare (< 50 train images)_std": null,
+      "common (>= 50)_mean": 0.5640355805425873,
+      "common (>= 50)_std": null
+     },
+     {
+      "target": "articleType",
+      "train_images": 12438,
+      "all classes_mean": 0.3899610934321882,
+      "all classes_std": null,
+      "rare (< 50 train images)_mean": 0.18341725438812606,
+      "rare (< 50 train images)_std": null,
+      "common (>= 50)_mean": 0.6264871026600658,
+      "common (>= 50)_std": null
+     },
+     {
+      "target": "articleType",
+      "train_images": 24876,
+      "all classes_mean": 0.48493591860705465,
+      "all classes_std": null,
+      "rare (< 50 train images)_mean": 0.30229077249334535,
+      "rare (< 50 train images)_std": null,
+      "common (>= 50)_mean": 0.6970399592552331,
+      "common (>= 50)_std": null
+     },
+     {
+      "target": "baseColour",
+      "train_images": 2487,
+      "all classes_mean": 0.17689032206967936,
+      "all classes_std": null,
+      "rare (< 50 train images)_mean": 0.029545454545454545,
+      "rare (< 50 train images)_std": null,
+      "common (>= 50)_mean": 0.22456072038634037,
+      "common (>= 50)_std": null
+     },
+     {
+      "target": "baseColour",
+      "train_images": 6219,
+      "all classes_mean": 0.2184845300051713,
+      "all classes_std": null,
+      "rare (< 50 train images)_mean": 0.0,
+      "rare (< 50 train images)_std": null,
+      "common (>= 50)_mean": 0.28917070147743257,
+      "common (>= 50)_std": null
+     },
+     {
+      "target": "baseColour",
+      "train_images": 12438,
+      "all classes_mean": 0.23837155894564707,
+      "all classes_std": null,
+      "rare (< 50 train images)_mean": 0.023237179487179488,
+      "rare (< 50 train images)_std": null,
+      "common (>= 50)_mean": 0.3143013399309886,
+      "common (>= 50)_std": null
+     },
+     {
+      "target": "baseColour",
+      "train_images": 24876,
+      "all classes_mean": 0.24678614955829997,
+      "all classes_std": null,
+      "rare (< 50 train images)_mean": 0.023923444976076555,
+      "rare (< 50 train images)_std": null,
+      "common (>= 50)_mean": 0.32544357470496704,
+      "common (>= 50)_std": null
+     },
+     {
+      "target": "subCategory",
+      "train_images": 2487,
+      "all classes_mean": 0.4228774985471808,
+      "all classes_std": null,
+      "rare (< 50 train images)_mean": 0.009615384615384616,
+      "rare (< 50 train images)_std": null,
+      "common (>= 50)_mean": 0.6081329289303998,
+      "common (>= 50)_std": null
+     },
+     {
+      "target": "subCategory",
+      "train_images": 6219,
+      "all classes_mean": 0.4955464620716795,
+      "all classes_std": null,
+      "rare (< 50 train images)_mean": 0.08638583638583638,
+      "rare (< 50 train images)_std": null,
+      "common (>= 50)_mean": 0.6789632942756781,
+      "common (>= 50)_std": null
+     },
+     {
+      "target": "subCategory",
+      "train_images": 12438,
+      "all classes_mean": 0.5470260839937361,
+      "all classes_std": null,
+      "rare (< 50 train images)_mean": 0.12217194570135748,
+      "rare (< 50 train images)_std": null,
+      "common (>= 50)_mean": 0.7374779390903194,
+      "common (>= 50)_std": null
+     },
+     {
+      "target": "subCategory",
+      "train_images": 24876,
+      "all classes_mean": 0.6409121571029629,
+      "all classes_std": null,
+      "rare (< 50 train images)_mean": 0.2968364968364968,
+      "rare (< 50 train images)_std": null,
+      "common (>= 50)_mean": 0.7951529703258614,
+      "common (>= 50)_std": null
+     }
+    ]
+   }
   }
  }
 };

@@ -352,6 +352,11 @@ function bestValidationModel(target) {
   return candidates.reduce((best, model) => model.validation_macro_f1[target] > best.validation_macro_f1[target] ? model : best);
 }
 
+function meanValidationScore(model) {
+  const scores = DATA.targets.map(target => model.validation_macro_f1[target]);
+  return scores.reduce((sum, score) => sum + score, 0) / scores.length;
+}
+
 function renderOverview() {
   const container = document.getElementById("overview-tiles");
   const readyCount = DATA.models.filter(isReady).length;
@@ -361,6 +366,10 @@ function renderOverview() {
       ? tile(`Best on validation · ${target}`, formatScore(best.validation_macro_f1[target]), `macro F1 · ${best.name}`)
       : tile(`Best on validation · ${target}`, "Pending", "no model scored yet", true);
   });
+  if (DATA.final_model) {
+    const finalModel = DATA.models.find(model => model.name === DATA.final_model);
+    tiles.push(tile("Final model", DATA.final_model, `chosen on validation · mean macro F1 ${formatScore(meanValidationScore(finalModel))}`));
+  }
   const splits = DATA.dataset.images_per_split;
   tiles.push(tile("Images", formatCount(Object.values(splits).reduce((sum, count) => sum + count, 0)),
     Object.entries(splits).map(([split, count]) => `${split} ${formatCount(count)}`).join(" · ")));
@@ -726,7 +735,7 @@ function renderTodo() {
   for (const [modelName, curve] of Object.entries(experiments.learning_curve)) {
     if (!curve) items.push([`learning curve · ${modelName}`, `python -m experiments.data_amount.learning_curve ${modelName}`]);
   }
-  items.push(["final choice", "Choose the final model on validation macro F1 and report its test scores once."]);
+  if (!DATA.final_model) items.push(["final choice", "Choose the final model on validation macro F1 and report its test scores once."]);
   const list = document.getElementById("todo-list");
   list.replaceChildren(...items.map(([subject, text]) => element("li", {}, [element("strong", { text: `${subject}: ` }), text])));
 }

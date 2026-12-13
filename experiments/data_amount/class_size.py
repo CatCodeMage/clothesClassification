@@ -24,12 +24,12 @@ from sklearn.metrics import f1_score
 
 from common import AUGMENTED_MODEL_NAMES, MODEL_NAMES, TARGET_COLUMNS, features_for, features_path, labels_for, load_archive, load_model, predict_target
 from image_data import load_image_split
-from networks import NETWORK_BUILDERS, available_device, load_network, predict_classes
+from networks import NETWORK_MODEL_NAMES, PER_TARGET_NETWORK, available_device, combine_per_target, load_network, predict_classes
 
 RESULTS_DIR = Path("experiments/data_amount")
 DEFAULT_MODELS = ("knn", "mlp")
 MINIMUM_TRAIN_IMAGES = (0, 10, 25, 50, 100, 200, 500, 1000)
-MODEL_COLORS = ("#2a6f97", "#e07a1f", "#4d9a5b", "#8a5cb8", "#c2484d")
+MODEL_COLORS = ("#2a6f97", "#e07a1f", "#4d9a5b", "#8a5cb8", "#c2484d", "#8c6d31", "#5f9ea0")
 
 def train_class_counts(target: str) -> Counter:
     """Train images per class, counted on the archive the target is trained on (baseColour's leaves out
@@ -51,7 +51,7 @@ def per_class_scores(true_labels: np.ndarray, predicted_labels: np.ndarray, trai
 
 def validation_predictions(model_name: str) -> dict[str, tuple[np.ndarray, np.ndarray]]:
     """The true and the predicted class names of every validation image, per target."""
-    if model_name in NETWORK_BUILDERS:
+    if model_name in NETWORK_MODEL_NAMES:
         return network_validation_predictions(model_name)
     return feature_model_validation_predictions(model_name)
 
@@ -64,13 +64,18 @@ def feature_model_validation_predictions(model_name: str) -> dict[str, tuple[np.
     return predictions
 
 def network_validation_predictions(model_name: str) -> dict[str, tuple[np.ndarray, np.ndarray]]:
+    if model_name == PER_TARGET_NETWORK:
+        return combine_per_target(model_name, single_network_validation_predictions)
+    return single_network_validation_predictions(model_name)
+
+def single_network_validation_predictions(model_name: str) -> dict[str, tuple[np.ndarray, np.ndarray]]:
     """The grayscale images are left out of baseColour, as when the networks are scored."""
     device = available_device()
     network, class_names = load_network(model_name, device)
     validation = load_image_split("validation")
     predicted_positions = predict_classes(network, torch.from_numpy(validation.pixels).to(device))
     predictions = {}
-    for target in TARGET_COLUMNS:
+    for target in network.targets:
         has_label = ~validation.is_grayscale if target == "baseColour" else np.ones(len(validation.ids), dtype=bool)
         true_labels = validation.labels[target].to_numpy().astype(str)[has_label]
         predicted_labels = np.array(class_names[target])[predicted_positions[target]][has_label]
@@ -128,6 +133,6 @@ def compare_class_sizes(model_names: tuple[str, ...]) -> None:
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Set the validation F1 of every class against its number of train images.")
-    parser.add_argument("models", nargs="*", default=DEFAULT_MODELS, choices=MODEL_NAMES + AUGMENTED_MODEL_NAMES + tuple(NETWORK_BUILDERS))
+    parser.add_argument("models", nargs="*", default=DEFAULT_MODELS, choices=MODEL_NAMES + AUGMENTED_MODEL_NAMES + NETWORK_MODEL_NAMES)
     arguments = parser.parse_args()
     compare_class_sizes(tuple(arguments.models))

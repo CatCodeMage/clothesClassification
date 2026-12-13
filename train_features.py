@@ -16,6 +16,7 @@ from sklearn.dummy import DummyClassifier
 from sklearn.metrics import f1_score
 from sklearn.model_selection import GridSearchCV, StratifiedGroupKFold
 from sklearn.neighbors import KNeighborsClassifier
+from sklearn.neural_network import MLPClassifier
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.svm import SVC
@@ -34,7 +35,14 @@ PARAMETER_GRIDS = {
         "kneighborsclassifier__weights": ["uniform", "distance"],
     },
     "svm": {"svc__C": [1, 10], "svc__gamma": ["scale", 0.001]},
+    "mlp_features": {"mlpclassifier__alpha": [1e-4, 1e-2], "mlpclassifier__max_iter": [20, 50]},
 }
+# The MLP on the features has the size and learning rate of the MLP on the pixels (networks.py), so the
+# two differ only in what they read. Its epoch count is searched instead of stopped early: sklearn's early
+# stopping holds out a stratified part, which fails on the classes with a single image.
+FEATURE_MLP_HIDDEN_UNITS = (1024, 512)
+FEATURE_MLP_LEARNING_RATE = 3e-4
+FEATURE_MLP_BATCH_SIZE = 256
 
 def search_hyperparameters(model_name: str, saved_name: str, estimator, training: TrainingRows, target: str) -> dict:
     """Cross-validate every combination of PARAMETER_GRIDS[model_name] on a random sample of train's products
@@ -111,6 +119,9 @@ def build_estimator(model_name: str, class_count: int):
         return make_pipeline(StandardScaler(), KNeighborsClassifier(n_neighbors=KNN_NEIGHBORS))
     if model_name == "svm":
         return make_pipeline(StandardScaler(), SVC(kernel="rbf", probability=True, random_state=RANDOM_STATE))
+    if model_name == "mlp_features":
+        return make_pipeline(StandardScaler(), MLPClassifier(hidden_layer_sizes=FEATURE_MLP_HIDDEN_UNITS, learning_rate_init=FEATURE_MLP_LEARNING_RATE,
+                                                             batch_size=FEATURE_MLP_BATCH_SIZE, random_state=RANDOM_STATE))
     return KMeans(n_clusters=class_count, n_init=10, random_state=RANDOM_STATE)
 
 def majority_label_per_cluster(cluster_ids: np.ndarray, labels: np.ndarray) -> dict[int, str]:

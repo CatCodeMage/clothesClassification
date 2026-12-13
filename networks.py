@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import copy
+import json
+from typing import Callable
 
 import numpy as np
 import torch
@@ -58,6 +60,36 @@ def build_cnn(class_counts: dict[str, int], upscale: int) -> MultiHeadNetwork:
     return MultiHeadNetwork(body, body_output_size, class_counts)
 
 NETWORK_BUILDERS = {"mlp": build_mlp, "cnn": build_cnn}
+# The heads a network can be trained with. The target-set experiment compares them, and the CNN keeps,
+# for each target, the set that scored best (train_cnn_per_target.py).
+ALL_TARGETS_SET = "all three"
+TARGET_SETS = {
+    ALL_TARGETS_SET: ("subCategory", "articleType", "baseColour"),
+    "shape": ("subCategory", "articleType"),
+    "subCategory only": ("subCategory",),
+    "articleType only": ("articleType",),
+    "baseColour only": ("baseColour",),
+}
+# A network saved with a target set of its own: name -> (builder, targets). The one with every target is
+# saved under the builder's own name (models/cnn.pt).
+PER_TARGET_NETWORK = "cnn_per_target"
+
+def network_name_for(builder_name: str, set_name: str) -> str:
+    """cnn for every target, cnn_shape for the two shape targets, cnn_baseColour for colour alone."""
+    return builder_name if set_name == ALL_TARGETS_SET else f"{builder_name}_{set_name.removesuffix(' only')}"
+
+NETWORK_VARIANTS = {network_name_for("cnn", set_name): ("cnn", targets) for set_name, targets in TARGET_SETS.items() if set_name != ALL_TARGETS_SET}
+NETWORK_MODEL_NAMES = tuple(NETWORK_BUILDERS) + tuple(NETWORK_VARIANTS) + (PER_TARGET_NETWORK,)
+
+def per_target_choice(model_name: str) -> dict[str, str]:
+    """The network each target is predicted by, as train_cnn_per_target.py saved it."""
+    return json.loads((MODELS_DIR / f"{model_name}.json").read_text(encoding="utf-8"))
+
+def combine_per_target(model_name: str, predictions_of: Callable[[str], dict]) -> dict:
+    """Each target's predictions from the network chosen for it; a network used for several targets predicts once."""
+    choice = per_target_choice(model_name)
+    predictions_by_network = {network_name: predictions_of(network_name) for network_name in set(choice.values())}
+    return {target: predictions_by_network[network_name][target] for target, network_name in choice.items()}
 
 def available_device() -> torch.device:
     return torch.device("cuda" if torch.cuda.is_available() else "cpu")
@@ -66,7 +98,7 @@ def load_network(model_name: str, device: torch.device) -> tuple[MultiHeadNetwor
     """Rebuild models/<model_name>.pt with its saved parameters and weights; also return the class names of each head."""
     saved = torch.load(MODELS_DIR / f"{model_name}.pt", map_location=device, weights_only=True)
     class_counts = {target: len(names) for target, names in saved["class_names"].items()}
-    network = build_network(model_name, class_counts, saved["parameters"]).to(device)
+    network = build_network(saved["model_type"], class_counts, saved["parameters"]).to(device)
     network.load_state_dict(saved["weights"])
     return network, saved["class_names"]
 

@@ -21,16 +21,9 @@ import torch
 
 from common import TARGET_COLUMNS
 from image_data import TrainingData, class_names_per_target, load_image_split, to_training_data
-from networks import NETWORK_BUILDERS, available_device, build_network, macro_f1_per_target, train_with_early_stopping
+from networks import NETWORK_BUILDERS, TARGET_SETS, available_device, build_network, macro_f1_per_target, train_with_early_stopping
 from train_images import augmentation_of, best_search_parameters, split_off_held_out
 
-TARGET_SETS = {
-    "all three": ("subCategory", "articleType", "baseColour"),
-    "shape": ("subCategory", "articleType"),
-    "subCategory only": ("subCategory",),
-    "articleType only": ("articleType",),
-    "baseColour only": ("baseColour",),
-}
 DEFAULT_SEEDS = (42, 43, 44)
 RESULTS_DIR = Path("experiments/neural_networks")
 # One fixed colour per target set, in the order of TARGET_SETS, so a set keeps its colour in every group.

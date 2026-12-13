@@ -31,7 +31,7 @@ from sklearn.metrics import (
 )
 from common import AUGMENTED_MODEL_NAMES, MODEL_NAMES, TARGET_COLUMNS, features_for, features_path, jsonable, labels_for, load_archive, load_model, predict_target
 from image_data import NO_LABEL, encode_labels, load_image_split
-from networks import NETWORK_BUILDERS, available_device, load_network, predict_probabilities
+from networks import NETWORK_MODEL_NAMES, PER_TARGET_NETWORK, available_device, combine_per_target, load_network, predict_probabilities
 
 CURVE_CLASSES_DRAWN = 10
 CURVE_FIGURE_SIZE = (11, 6)
@@ -70,7 +70,7 @@ def evaluate_model(model_name: str) -> dict:
     return metrics
 
 def test_predictions(model_name: str) -> dict[str, TargetPredictions]:
-    if model_name in NETWORK_BUILDERS:
+    if model_name in NETWORK_MODEL_NAMES:
         return network_test_predictions(model_name)
     return feature_model_test_predictions(model_name)
 
@@ -87,15 +87,20 @@ def feature_model_test_predictions(model_name: str) -> dict[str, TargetPredictio
     return predictions
 
 def network_test_predictions(model_name: str) -> dict[str, TargetPredictions]:
-    """One pass of the network over the test images gives the three targets. Images without a label
-    for a target (grayscale ones for baseColour) are left out of that target, as in training."""
+    if model_name == PER_TARGET_NETWORK:
+        return combine_per_target(model_name, single_network_test_predictions)
+    return single_network_test_predictions(model_name)
+
+def single_network_test_predictions(model_name: str) -> dict[str, TargetPredictions]:
+    """One pass of the network over the test images gives every target it has a head for. Images without
+    a label for a target (grayscale ones for baseColour) are left out of that target, as in training."""
     device = available_device()
     network, class_names = load_network(model_name, device)
     test = load_image_split("test")
     probabilities = predict_probabilities(network, torch.from_numpy(test.pixels).to(device))
     encoded_labels = encode_labels(test, class_names)
     predictions = {}
-    for target in TARGET_COLUMNS:
+    for target in network.targets:
         has_label = encoded_labels[target] != NO_LABEL
         classes = class_names[target]
         target_probabilities = probabilities[target][has_label]
@@ -202,5 +207,5 @@ def save_figure(figure, path: Path) -> None:
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Evaluate a trained model on test.")
-    parser.add_argument("model", choices=MODEL_NAMES + AUGMENTED_MODEL_NAMES + tuple(NETWORK_BUILDERS))
+    parser.add_argument("model", choices=MODEL_NAMES + AUGMENTED_MODEL_NAMES + NETWORK_MODEL_NAMES)
     evaluate_model(parser.parse_args().model)

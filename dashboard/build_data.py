@@ -46,6 +46,8 @@ MODEL_DESCRIPTIONS = {
 }
 PLOT_KINDS = ("confusion_matrix", "roc", "pr")
 SEARCH_ROWS_SHOWN = 12
+# Chosen on validation by the mean macro F1 of the three targets (see design_decisions.md).
+FINAL_MODEL = "svm"
 
 def build_dashboard_data() -> None:
     if ASSETS_DIR.exists():
@@ -57,6 +59,7 @@ def build_dashboard_data() -> None:
         "dataset": dataset_summary(),
         "eda_plots": copy_plots(sorted(EDA_PLOTS_DIR.glob("*.png")), "eda"),
         "models": [model_summary(model_name) for model_name in MODEL_ORDER],
+        "final_model": FINAL_MODEL,
         "experiments": experiments_summary(),
     }
     DATA_FILE.write_text("window.DASHBOARD_DATA = " + json.dumps(jsonable(data), indent=1, allow_nan=False) + ";\n", encoding="utf-8")
