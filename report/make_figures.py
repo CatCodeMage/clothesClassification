@@ -32,9 +32,10 @@ from common import DATASET_DIR, MODELS_DIR, TARGET_COLUMNS, features_for, featur
 FIGURES_DIR = Path("report/figures")
 TRAIN_STYLES = DATASET_DIR / "train" / "styles.csv"
 CATEGORICAL_COLUMNS = ("gender", "masterCategory", "subCategory", "articleType", "baseColour", "season", "usage")
-MODEL_COLORS = {"dummy": "#9e9e9e", "knn": "#2a6f97", "kmeans": "#4d9a5b", "svm": "#8a5cb8", "mlp": "#e07a1f", "cnn": "#c2484d"}
-FEATURE_MODELS = ("dummy", "knn", "kmeans", "svm")
-NETWORK_MODELS = ("mlp", "cnn")
+MODEL_COLORS = {"dummy": "#9e9e9e", "knn": "#2a6f97", "kmeans": "#4d9a5b", "svm": "#8a5cb8", "mlp_features": "#5c6f82",
+                "mlp": "#e07a1f", "cnn": "#c2484d", "cnn_per_target": "#8f5a2a"}
+FEATURE_MODELS = ("dummy", "knn", "kmeans", "svm", "mlp_features")
+NETWORK_MODELS = ("mlp", "cnn", "cnn_per_target")
 CHOSEN_COLOUR_FEATURES = "ResNet18 + RGB 8x8x8, with background"
 ERROR_EXAMPLES_PER_TARGET = 6
 FINAL_MODEL = "svm"
@@ -111,7 +112,7 @@ def test_macro_f1(model_name: str) -> dict[str, float] | None:
 
 def save_model_comparison() -> None:
     """Grouped bars per target, one bar per model with that score. Models without it are left out and named in the title."""
-    figure, axes = plt.subplots(1, 2, figsize=(14, 5), sharey=True)
+    figure, axes = plt.subplots(1, 2, figsize=(18, 5.5), sharey=True)
     for split_axes, (split_name, scores_of) in zip(axes, (("Validation (chooses the model)", validation_macro_f1), ("Test (reported once)", test_macro_f1))):
         scores = {model_name: scores_of(model_name) for model_name in (*FEATURE_MODELS, *NETWORK_MODELS)}
         present = {model_name: values for model_name, values in scores.items() if values}
@@ -121,7 +122,7 @@ def save_model_comparison() -> None:
             heights = [values[target] for target in TARGET_COLUMNS]
             split_axes.bar(x, heights, width=bar_width * 0.92, color=MODEL_COLORS[model_name], label=model_name)
             for bar_x, height in zip(x, heights):
-                split_axes.text(bar_x, height + 0.01, f"{height:.2f}", ha="center", fontsize=7)
+                split_axes.text(bar_x, height + 0.01, f"{height:.2f}", ha="center", fontsize=6.5)
         missing = [model_name for model_name in scores if model_name not in present]
         split_axes.set_title(split_name + (f"\nnot available yet: {', '.join(missing)}" if missing else ""), fontsize=10)
         split_axes.set_xticks(range(len(TARGET_COLUMNS)), TARGET_COLUMNS)

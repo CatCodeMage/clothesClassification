@@ -1,0 +1,38 @@
+[08:20] prep: train_features knn
+[08:23] prep done
+[08:23] target_sets_cnn: experiments.neural_networks.target_sets cnn --seeds 42 43 44
+[10:50] target_sets_cnn done
+[10:50] train_cnn_per_target: train_cnn_per_target
+[11:37] train_cnn_per_target done
+[11:37] evaluate_cnn_per_target: evaluation cnn_per_target
+[11:37] evaluate_cnn_per_target done
+[11:37] train_mlp_features: train_features mlp_features
+[11:49] train_mlp_features done
+[11:49] evaluate_mlp_features: evaluation mlp_features
+[11:49] evaluate_mlp_features done
+[11:49] class_size: experiments.data_amount.class_size knn mlp cnn svm cnn_per_target mlp_features
+[11:53] class_size done
+/home/andreu/anaconda3/lib/python3.13/zipfile/__init__.py:1642: UserWarning: Duplicate name: 'cnn_per_target/results/choice.csv'
+  return self._open_to_write(zinfo, force_zip64=force_zip64)
+/home/andreu/anaconda3/lib/python3.13/zipfile/__init__.py:1642: UserWarning: Duplicate name: 'cnn_per_target/results/confusion_matrix_articleType.png'
+  return self._open_to_write(zinfo, force_zip64=force_zip64)
+/home/andreu/anaconda3/lib/python3.13/zipfile/__init__.py:1642: UserWarning: Duplicate name: 'cnn_per_target/results/confusion_matrix_baseColour.png'
+  return self._open_to_write(zinfo, force_zip64=force_zip64)
+/home/andreu/anaconda3/lib/python3.13/zipfile/__init__.py:1642: UserWarning: Duplicate name: 'cnn_per_target/results/confusion_matrix_subCategory.png'
+  return self._open_to_write(zinfo, force_zip64=force_zip64)
+/home/andreu/anaconda3/lib/python3.13/zipfile/__init__.py:1642: UserWarning: Duplicate name: 'cnn_per_target/results/metrics.json'
+  return self._open_to_write(zinfo, force_zip64=force_zip64)
+/home/andreu/anaconda3/lib/python3.13/zipfile/__init__.py:1642: UserWarning: Duplicate name: 'cnn_per_target/results/pr_articleType.png'
+  return self._open_to_write(zinfo, force_zip64=force_zip64)
+/home/andreu/anaconda3/lib/python3.13/zipfile/__init__.py:1642: UserWarning: Duplicate name: 'cnn_per_target/results/pr_baseColour.png'
+  return self._open_to_write(zinfo, force_zip64=force_zip64)
+/home/andreu/anaconda3/lib/python3.13/zipfile/__init__.py:1642: UserWarning: Duplicate name: 'cnn_per_target/results/pr_subCategory.png'
+  return self._open_to_write(zinfo, force_zip64=force_zip64)
+/home/andreu/anaconda3/lib/python3.13/zipfile/__init__.py:1642: UserWarning: Duplicate name: 'cnn_per_target/results/roc_articleType.png'
+  return self._open_to_write(zinfo, force_zip64=force_zip64)
+/home/andreu/anaconda3/lib/python3.13/zipfile/__init__.py:1642: UserWarning: Duplicate name: 'cnn_per_target/results/roc_baseColour.png'
+  return self._open_to_write(zinfo, force_zip64=force_zip64)
+/home/andreu/anaconda3/lib/python3.13/zipfile/__init__.py:1642: UserWarning: Duplicate name: 'cnn_per_target/results/roc_subCategory.png'
+  return self._open_to_write(zinfo, force_zip64=force_zip64)
+Zipped 16 paths into resultados.zip
+Every step finished.

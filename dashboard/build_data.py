@@ -22,7 +22,7 @@ import torch
 
 from common import DATASET_DIR, IMAGE_FOLDER_OF_SPLIT, MODELS_DIR, TARGET_COLUMNS, jsonable
 from image_data import load_image_split, to_training_data
-from networks import NETWORK_BUILDERS, available_device, load_network, macro_f1_per_target
+from networks import NETWORK_BUILDERS, NETWORK_MODEL_NAMES, PER_TARGET_NETWORK, available_device, combine_per_target, load_network, macro_f1_per_target, per_target_choice
 
 DASHBOARD_DIR = Path("dashboard")
 ASSETS_DIR = DASHBOARD_DIR / "assets"
@@ -33,7 +33,7 @@ DATA_AMOUNT_DIR = EXPERIMENTS_DIR / "data_amount"
 LEARNING_CURVE_MODELS = ("knn", "mlp")
 EDA_PLOTS_DIR = Path("eda_plots")
 # Every model the project plans, in a fixed order: each keeps its place and its colour in every chart.
-MODEL_ORDER = ("dummy", "knn", "kmeans", "svm", "knn_augmented", "kmeans_augmented", "mlp", "cnn")
+MODEL_ORDER = ("dummy", "knn", "kmeans", "svm", "knn_augmented", "kmeans_augmented", "mlp", "cnn", "mlp_features", "cnn_per_target")
 MODEL_DESCRIPTIONS = {
     "dummy": "Always predicts the most frequent class: the baseline.",
     "knn": "k nearest neighbours on the ResNet18 features.",
@@ -43,6 +43,8 @@ MODEL_DESCRIPTIONS = {
     "kmeans_augmented": "KMeans also trained on augmented copies of train.",
     "mlp": "Fully connected network on the raw pixels, one head per target.",
     "cnn": "ResNet18 fine-tuned on the images, one head per target.",
+    "mlp_features": "The MLP's size on the SVM's input: the ResNet18 features instead of the pixels.",
+    "cnn_per_target": "The CNN with, for each target, the heads it scored best with: subCategory and articleType alone, colour with all three.",
 }
 PLOT_KINDS = ("confusion_matrix", "roc", "pr")
 SEARCH_ROWS_SHOWN = 12
@@ -84,14 +86,14 @@ def dataset_summary() -> dict:
 def model_summary(model_name: str) -> dict:
     """What there is of one model: its validation and test scores, best parameters, plots and searches.
     status is ready, pending (not trained or not evaluated yet) or outdated (made by older code)."""
-    is_network = model_name in NETWORK_BUILDERS
+    is_network = model_name in NETWORK_MODEL_NAMES
     summary = {
         "name": model_name,
         "kind": "network" if is_network else "features",
         "description": MODEL_DESCRIPTIONS[model_name],
         "issues": [],
     }
-    model_file = MODELS_DIR / f"{model_name}{'.pt' if is_network else '.pkl'}"
+    model_file = MODELS_DIR / f"{model_name}{saved_model_extension(model_name)}"
     if not model_file.is_file():
         summary.update(status="pending", issues=[f"Not trained yet: {model_file} does not exist."])
         return summary
@@ -103,6 +105,12 @@ def model_summary(model_name: str) -> dict:
     summary["plots"] = model_plots(model_name)
     summary["status"] = "ready" if not summary["issues"] else "outdated"
     return summary
+
+def saved_model_extension(model_name: str) -> str:
+    """Feature models are pickles, networks .pt files, and the CNN per target a .json naming a network per target."""
+    if model_name == PER_TARGET_NETWORK:
+        return ".json"
+    return ".pt" if model_name in NETWORK_MODEL_NAMES else ".pkl"
 
 def feature_model_training_summary(model_file: Path) -> dict:
     with model_file.open("rb") as handle:
@@ -134,6 +142,8 @@ def feature_search_rows(model_name: str, target: str) -> list[dict] | None:
     ]
 
 def network_training_summary(model_name: str, model_file: Path) -> dict:
+    if model_name == PER_TARGET_NETWORK:
+        return per_target_training_summary(model_name)
     saved = torch.load(model_file, map_location="cpu", weights_only=True)
     results_dir = Path(model_name) / "results"
     search_file, history_file = results_dir / "search.csv", results_dir / "training_history.csv"
@@ -145,8 +155,23 @@ def network_training_summary(model_name: str, model_file: Path) -> dict:
         "issues": [],
     }
 
+def per_target_training_summary(model_name: str) -> dict:
+    """The network of each target stands for its parameters; there is no search or history of its own."""
+    return {
+        "validation_macro_f1": network_validation_macro_f1(model_name),
+        "best_parameters": {target: {"network": network_name} for target, network_name in per_target_choice(model_name).items()},
+        "network_search": None,
+        "training_history": None,
+        "issues": [],
+    }
+
 def network_validation_macro_f1(model_name: str) -> dict[str, float]:
     """train_images prints the validation score but does not save it, so it is measured again here."""
+    if model_name == PER_TARGET_NETWORK:
+        return combine_per_target(model_name, single_network_validation_macro_f1)
+    return single_network_validation_macro_f1(model_name)
+
+def single_network_validation_macro_f1(model_name: str) -> dict[str, float]:
     device = available_device()
     network, class_names = load_network(model_name, device)
     validation = to_training_data(load_image_split("validation"), class_names, device)
