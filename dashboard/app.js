@@ -15,6 +15,8 @@ const TEST_METRICS = {
 };
 const PLOT_NAMES = { confusion_matrix: "Confusion matrix", roc: "ROC curves", pr: "Precision-recall curves" };
 const CHOSEN_COLOUR_FEATURES = "ResNet18 + RGB 8x8x8, with background";
+// Test metrics that need class probabilities, which KMeans does not give: it only assigns a cluster.
+const PROBABILITY_METRICS = new Set(["mean_auc", "mean_average_precision"]);
 
 // ---------- small helpers ----------
 
@@ -359,7 +361,6 @@ function meanValidationScore(model) {
 
 function renderOverview() {
   const container = document.getElementById("overview-tiles");
-  const readyCount = DATA.models.filter(isReady).length;
   const tiles = DATA.targets.map(target => {
     const best = bestValidationModel(target);
     return best
@@ -373,8 +374,6 @@ function renderOverview() {
   const splits = DATA.dataset.images_per_split;
   tiles.push(tile("Images", formatCount(Object.values(splits).reduce((sum, count) => sum + count, 0)),
     Object.entries(splits).map(([split, count]) => `${split} ${formatCount(count)}`).join(" · ")));
-  tiles.push(tile("Models with every result", `${readyCount} of ${DATA.models.length}`,
-    readyCount < DATA.models.length ? "the rest are listed in To do" : "all done", readyCount < DATA.models.length));
   container.replaceChildren(...tiles);
 }
 
@@ -395,7 +394,9 @@ function renderComparison() {
       return model.test ? model.test[target][metric] : null;
     };
     const withScores = DATA.models.filter(model => DATA.targets.some(target => scoreOf(model, target) !== null));
-    const missing = DATA.models.filter(model => !withScores.includes(model));
+    const isNotApplicable = model => split === "test" && model.test && PROBABILITY_METRICS.has(metric);
+    const notApplicable = DATA.models.filter(model => !withScores.includes(model) && isNotApplicable(model));
+    const missing = DATA.models.filter(model => !withScores.includes(model) && !notApplicable.includes(model));
     const chartContainer = document.getElementById("compare-chart");
     chartContainer.replaceChildren();
     const chartArea = element("div");
@@ -403,6 +404,9 @@ function renderComparison() {
       ...withScores.map(model => ({ label: model.name, colour: modelColour(model.name) })),
       ...missing.map(model => ({ label: model.name, isPending: true })),
     ]), chartArea);
+    if (notApplicable.length) {
+      chartContainer.append(element("p", { className: "muted", text: `Not shown: ${notApplicable.map(model => model.name).join(", ")}. KMeans assigns each image a cluster, not a probability per class, so it has no ROC curve or average precision.` }));
+    }
     groupedBarChart(chartArea, {
       categories: DATA.targets,
       series: withScores.map(model => ({ label: model.name, colour: modelColour(model.name), values: DATA.targets.map(target => scoreOf(model, target)) })),
@@ -416,7 +420,7 @@ function renderComparison() {
     const bestByTarget = Object.fromEntries(DATA.targets.map(target => [target, Math.max(...rows.map(row => row[target] ?? -1))]));
     const columns = [
       { key: "model", label: "Model", format: (value, row) => element("span", {}, [element("span", { className: "swatch", style: `background:${modelColour(value)}` }), value, row.status !== "ready" ? element("span", { className: "pending-tag", text: row.status }) : null]) },
-      ...DATA.targets.map(target => ({ key: target, label: target, numeric: true, format: value => value === bestByTarget[target] && value !== null ? element("strong", { text: formatScore(value) }) : formatScore(value) })),
+      ...DATA.targets.map(target => ({ key: target, label: `${target} (${TEST_METRICS[metric]})`, numeric: true, format: value => value === bestByTarget[target] && value !== null ? element("strong", { text: formatScore(value) }) : formatScore(value) })),
     ];
     document.getElementById("compare-table").replaceChildren(sortableTable(rows, columns, { rowClass: row => row.status === "pending" ? "is-pending" : null }));
   }
@@ -451,20 +455,34 @@ function renderModelDetail(model, target) {
   if (model.status === "pending") return;
 
   const test = model.test ? model.test[target] : null;
-  const cards = element("div", { className: "metric-cards" }, [
-    tile("Validation macro F1", formatScore(model.validation_macro_f1 ? model.validation_macro_f1[target] : null), "chooses the model", !model.validation_macro_f1),
-    ...Object.entries(TEST_METRICS).map(([key, label]) => tile(`Test ${label}`, test ? formatScore(test[key]) : "Pending", null, !test)),
-  ]);
-  header.append(cards);
+  const scoreTiles = [];
+  if (model.validation_macro_f1) scoreTiles.push(tile("Validation macro F1", formatScore(model.validation_macro_f1[target]), "chooses the model"));
+  for (const [key, label] of Object.entries(TEST_METRICS)) {
+    if (test && hasValue(test[key])) scoreTiles.push(tile(`Test ${label}`, formatScore(test[key])));
+  }
+  header.append(element("div", { className: "metric-cards" }, scoreTiles));
   const parameters = model.best_parameters ? (model.best_parameters[target] || model.best_parameters["all targets"]) : null;
-  header.append(element("p", {}, [element("strong", { text: "Best parameters: " }), parametersText(parameters)]));
+  if (parameters && Object.keys(parameters).length) header.append(element("p", {}, [element("strong", { text: "Best parameters: " }), parametersText(parameters)]));
 
-  const plots = (model.plots || {})[target] || {};
-  container.append(element("div", { className: "plots" }, Object.entries(PLOT_NAMES).map(([kind, name]) => plotFigure(plots[kind], `${name} · ${target}`))));
+  container.append(element("div", { className: "plots" }, availablePlots(model, target).map(([source, name]) => plotFigure(source, `${name} · ${target}`))));
 
   if (test) container.append(perClassCard(test.per_class, target));
   if (model.kind === "network") container.append(...networkTrainingCards(model));
-  else container.append(featureSearchCard(model, target));
+  else if (model.searches && model.searches[target]) container.append(featureSearchCard(model, target));
+}
+
+function hasValue(value) {
+  return value !== null && value !== undefined;
+}
+
+// ROC and precision-recall need class probabilities: without them (KMeans) the files only hold a notice.
+function availablePlots(model, target) {
+  const plots = (model.plots || {})[target] || {};
+  const test = model.test ? model.test[target] : null;
+  const hasProbabilities = Boolean(test) && hasValue(test.mean_auc);
+  return Object.entries(PLOT_NAMES)
+    .filter(([kind]) => plots[kind] && (kind === "confusion_matrix" || hasProbabilities))
+    .map(([kind, name]) => [plots[kind], name]);
 }
 
 function perClassCard(perClass, target) {
@@ -490,15 +508,7 @@ function perClassCard(perClass, target) {
 
 function featureSearchCard(model, target) {
   const card = element("div", { className: "card" }, element("h3", { text: `Cross-validated hyperparameter search · ${target}` }));
-  const rows = model.searches ? model.searches[target] : null;
-  if (model.name === "kmeans" || model.name === "dummy" || model.name === "kmeans_augmented") {
-    card.append(element("p", { className: "muted", text: "This model has no hyperparameters to search." }));
-    return card;
-  }
-  if (!rows) {
-    card.append(pendingBox("search table", [`${model.name}/results/cv_search_${target}.csv was not found.`]));
-    return card;
-  }
+  const rows = model.searches[target];
   const tableRows = rows.map((row, index) => ({ rank: index + 1, parameters: parametersText(row.parameters), cv: row.cross_validated_macro_f1, train: row.train_macro_f1, spread: row.spread }));
   card.append(element("p", { className: "muted", text: "Best combinations by cross-validated macro F1 on a sample of train." }),
     element("div", { className: "table-wrap scroll-table" }, sortableTable(tableRows, [
@@ -513,8 +523,8 @@ function featureSearchCard(model, target) {
 
 function networkTrainingCards(model) {
   const cards = [];
-  const historyCard = element("div", { className: "card" }, element("h3", { text: "Training of the best search run" }));
   if (model.training_history) {
+    const historyCard = element("div", { className: "card" }, element("h3", { text: "Training of the best search run" }));
     historyCard.append(element("p", { className: "muted", text: "Held-out macro F1 of each target after every epoch; early stopping kept the best epoch." }));
     const chartArea = element("div", { className: "chart" });
     historyCard.append(chartArea);
@@ -522,13 +532,10 @@ function networkTrainingCards(model) {
       series: [...DATA.targets, "mean"].map((target, index) => ({ label: target, colour: seriesColour(index), points: model.training_history.map(row => ({ x: row.epoch, y: row[target] })) })),
       xLabel: "Epoch", yLabel: "Held-out macro F1", xFormat: value => String(value),
     });
-  } else {
-    historyCard.append(pendingBox("training history", [`${model.name}/results/training_history.csv was not found.`]));
+    cards.push(historyCard);
   }
-  cards.push(historyCard);
-
-  const searchCard = element("div", { className: "card" }, element("h3", { text: "Hyperparameter search (80% of train, scored on the other 20%)" }));
   if (model.network_search) {
+    const searchCard = element("div", { className: "card" }, element("h3", { text: "Hyperparameter search (80% of train, scored on the other 20%)" }));
     const searchColumns = Object.keys(model.network_search[0]).filter(key => key !== "train_loss");
     const rows = model.network_search.map(row => ({ ...row, hidden_units: row.hidden_units ?? undefined }));
     searchCard.append(element("div", { className: "table-wrap" }, sortableTable(rows, searchColumns.map(key => ({
@@ -536,10 +543,8 @@ function networkTrainingCards(model) {
       numeric: typeof model.network_search[0][key] === "number",
       format: value => typeof value === "number" && !Number.isInteger(value) ? (value < 0.01 ? value.toExponential(0) : formatScore(value)) : value,
     })), { initialSort: { key: "mean", descending: true } })));
-  } else {
-    searchCard.append(pendingBox("search table", [`${model.name}/results/search.csv was not found.`]));
+    cards.push(searchCard);
   }
-  cards.push(searchCard);
   return cards;
 }
 
@@ -718,7 +723,28 @@ function renderData() {
   document.getElementById("eda-gallery").replaceChildren(...DATA.eda_plots.map(path => plotFigure(path, path.split("/").pop().replace(".png", "").replaceAll("_", " "))));
 }
 
-function renderTodo() {
+// The whole project from scratch, in the order run_project.ipynb follows. [what it does, commands, where it runs]
+const REGENERATE_STEPS = [
+  ["Split the data and explore it", ["python -m splitData", "python -m eda"], "minutes"],
+  ["Extract the ResNet18 features, the colour features and the augmented copies", ["python -m batch_extractor", "python -m colour_features", "python -m augmented_features"], "GPU recommended"],
+  ["Train the feature models", ["python -m train_features dummy", "python -m train_features knn", "python -m train_features kmeans", "python -m train_features svm", "python -m train_features mlp_features", "python -m train_features knn --augmented", "python -m train_features kmeans --augmented"], "the SVM takes about an hour"],
+  ["Train the networks", ["python -m train_images mlp", "python -m train_images cnn"], "GPU, hours"],
+  ["Run the experiments and build the CNN per target", ["python -m experiments.compare_colour_features", "python -m experiments.neural_networks.mlp_capacity", "python -m experiments.neural_networks.augmentation_variants mlp", "python -m experiments.neural_networks.target_sets cnn --seeds 42 43 44", "python -m train_cnn_per_target", "python -m experiments.data_amount.class_size knn mlp cnn svm cnn_per_target mlp_features", "python -m experiments.data_amount.learning_curve knn --seeds 42 43 44"], "GPU, hours"],
+  ["Evaluate every model on test", ["python -m evaluation <model>"], "minutes per model"],
+  ["Rebuild the report figures and this dashboard", ["python -m report.make_figures", "python -m dashboard.build_data"], "minutes"],
+];
+
+function renderRegenerate() {
+  const list = document.getElementById("regenerate-steps");
+  list.replaceChildren(...REGENERATE_STEPS.map(([description, commands, cost]) => element("li", {}, [
+    element("strong", { text: description }), element("span", { className: "muted", text: ` · ${cost}` }),
+    element("pre", {}, element("code", { text: commands.join("\n") })),
+  ])));
+  const missing = missingResults();
+  document.getElementById("regenerate-missing").replaceChildren(...(missing.length ? [pendingBox(`${missing.length} result${missing.length > 1 ? "s" : ""} missing`, missing.map(([subject, text]) => `${subject}: ${text}`))] : []));
+}
+
+function missingResults() {
   const items = [];
   for (const model of DATA.models) {
     for (const issue of model.issues) items.push([model.name, issue]);
@@ -736,8 +762,7 @@ function renderTodo() {
     if (!curve) items.push([`learning curve · ${modelName}`, `python -m experiments.data_amount.learning_curve ${modelName}`]);
   }
   if (!DATA.final_model) items.push(["final choice", "Choose the final model on validation macro F1 and report its test scores once."]);
-  const list = document.getElementById("todo-list");
-  list.replaceChildren(...items.map(([subject, text]) => element("li", {}, [element("strong", { text: `${subject}: ` }), text])));
+  return items;
 }
 
 function renderMissingData() {
@@ -751,7 +776,7 @@ if (DATA) {
   renderModelSection();
   renderExperiments();
   renderData();
-  renderTodo();
+  renderRegenerate();
 } else {
   renderMissingData();
 }

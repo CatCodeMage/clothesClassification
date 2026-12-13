@@ -10,7 +10,7 @@ Models are chosen on validation by macro F1, the mean of every class's F1, becau
 
 | Model (test) | subCategory macro F1 | articleType macro F1 | baseColour macro F1 | Accuracy (sub / art / colour) |
 |---|---|---|---|---|
-| **SVM (final)** | **0.774** | **0.638** | **0.352** | 0.958 / 0.864 / 0.667 |
+| **SVM (final)** | **0.774** | **0.637** | **0.352** | 0.958 / 0.864 / 0.667 |
 | CNN per target | 0.767 | 0.661 | 0.370 | 0.968 / 0.884 / 0.701 |
 | CNN | 0.767 | 0.643 | 0.370 | 0.967 / 0.887 / 0.701 |
 | MLP on the features | 0.759 | 0.620 | 0.335 | 0.948 / 0.849 / 0.637 |

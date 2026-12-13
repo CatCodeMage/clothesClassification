@@ -12,7 +12,7 @@
     <div>
       <p class="eyebrow">CRI · Fashion Product Images (Small)</p>
       <h1>Clothes classification results</h1>
-      <p class="lede">Six kinds of model predict three attributes of each product photo: <strong>subCategory</strong>, <strong>articleType</strong> and <strong>baseColour</strong>. Models are compared by macro F1 on validation; test is reported once at the end.</p>
+      <p class="lede">Ten models predict three attributes of each product photo: <strong>subCategory</strong>, <strong>articleType</strong> and <strong>baseColour</strong>. Models are compared by macro F1 on validation; test is reported once at the end.</p>
     </div>
     <div class="header-side"><p class="ai-notice">Dashboard made entirely by AI (Claude). Our work is the models; see the footer.</p><p class="generated" id="generated"></p></div>
   </div>
@@ -23,7 +23,7 @@
   <a href="#model">One model</a>
   <a href="#experiments">Experiments</a>
   <a href="#data">Data</a>
-  <a href="#todo">To do</a>
+  <a href="#regenerate">To regenerate</a>
 </nav>
 
 <main>
@@ -68,10 +68,11 @@
     <div class="gallery" id="eda-gallery"></div>
   </section>
 
-  <section id="todo">
-    <h2>To do</h2>
-    <p class="section-note">Built from the results found when the data was generated: run <code>python -m dashboard.build_data</code> again after new results.</p>
-    <ul id="todo-list" class="todo-list"></ul>
+  <section id="regenerate">
+    <h2>To regenerate</h2>
+    <p class="section-note">To rebuild every result from scratch, run these steps from the project root, in order (<code>run_project.ipynb</code> runs the same ones). Each step needs the files the ones before it write. After new results, the last step refreshes this page.</p>
+    <div id="regenerate-missing"></div>
+    <ol id="regenerate-steps" class="regenerate-steps"></ol>
   </section>
 </main>
 

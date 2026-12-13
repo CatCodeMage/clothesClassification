@@ -86,7 +86,7 @@ Each decision says what was chosen and why, so it does not have to be discussed 
 - **KMeans has no class probabilities, so it gets no ROC curve.**
 - **The final model is the SVM, chosen on validation by the mean macro F1 of the three targets** (0.592, against the CNN per target's 0.587, the CNN's 0.576, the MLP on features' 0.566 and KNN with augmented features' 0.536). It ties the CNN on subCategory and baseColour and is ahead on articleType (0.683 against 0.617, and 0.661 for the CNN per target). The CNN per target comes within 0.005, inside the 0.02 the scores move: the two are tied, and the rule picks the higher mean, which is also the model that needs no GPU. Picking a different model per target (the CNN for subCategory and baseColour) was set aside: those gaps are inside the 0.02 the scores move, so it would add a second model for no measurable gain.
 - **Test results** (`<model>/results/metrics.json`), macro F1 subCategory / articleType / baseColour:
-  - **SVM (final): 0.774 / 0.638 / 0.352**, accuracy 0.958 / 0.864 / 0.667, mean ROC AUC 0.994 / 0.988 / 0.961, mean average precision 0.844 / 0.750 / 0.383.
+  - **SVM (final): 0.774 / 0.637 / 0.352**, accuracy 0.958 / 0.864 / 0.667, mean ROC AUC 0.994 / 0.988 / 0.961, mean average precision 0.844 / 0.750 / 0.383.
   - CNN: 0.767 / 0.643 / 0.370, accuracy 0.967 / 0.887 / 0.701, mean average precision 0.895 / 0.785 / 0.401.
   - CNN per target: 0.767 / 0.661 / 0.370, accuracy 0.968 / 0.884 / 0.701 (baseColour is the same network as the CNN's).
   - MLP on the features: 0.759 / 0.620 / 0.335, accuracy 0.948 / 0.849 / 0.637.
@@ -95,7 +95,7 @@ Each decision says what was chosen and why, so it does not have to be discussed 
   - KMeans: 0.336 / 0.238 / 0.048 (0.323 / 0.227 / 0.055 with augmented features).
   - Dummy: 0.013 / 0.002 / 0.008, accuracy 0.346 / 0.159 / 0.226.
 
-  Every model was scored on test by the same evaluation script, but only validation was used to choose. On test the SVM and the CNN are within 0.02 of each other on every target, the same tie validation shows on subCategory and baseColour; the SVM's lead on articleType does not carry over (0.638 against 0.643). The two are, in practice, equally good, and the SVM is far cheaper: no GPU, and one hour of training on a CPU. KNN's ROC AUC (0.873 / 0.820 / 0.622) is lower than its F1 suggests because with one neighbour its probabilities are all 0 or 1, so its curves have a single point.
+  Every model was scored on test by the same evaluation script, but only validation was used to choose. On test the SVM and the CNN are within 0.02 of each other on every target, the same tie validation shows on subCategory and baseColour; the SVM's lead on articleType does not carry over (0.637 against 0.643). The two are, in practice, equally good, and the SVM is far cheaper: no GPU, and one hour of training on a CPU. KNN's ROC AUC (0.873 / 0.820 / 0.622) is lower than its F1 suggests because with one neighbour its probabilities are all 0 or 1, so its curves have a single point.
 
 ## Is the problem a lack of data?
 

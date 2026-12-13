@@ -1,5 +1,5 @@
 window.DASHBOARD_DATA = {
- "generated": "2026-12-13 12:33",
+ "generated": "2026-12-13 13:29",
  "targets": [
   "subCategory",
   "articleType",
@@ -6063,8 +6063,8 @@ window.DASHBOARD_DATA = {
      "weighted_precision": 0.9554431753693162,
      "weighted_recall": 0.9575089928057554,
      "weighted_f1": 0.9550977159781935,
-     "mean_auc": 0.9937004005392532,
-     "mean_average_precision": 0.8439296868291039,
+     "mean_auc": 0.9936983187898915,
+     "mean_average_precision": 0.8439181908537026,
      "per_class": [
       {
        "class": "Topwear",
@@ -6356,13 +6356,13 @@ window.DASHBOARD_DATA = {
      ]
     },
     "articleType": {
-     "accuracy": 0.8637589928057554,
-     "macro_f1": 0.6375693474651443,
-     "weighted_precision": 0.8561214803221233,
-     "weighted_recall": 0.8637589928057554,
-     "weighted_f1": 0.8572337854470822,
-     "mean_auc": 0.9881605957574291,
-     "mean_average_precision": 0.750382732354925,
+     "accuracy": 0.8635341726618705,
+     "macro_f1": 0.6372359367773847,
+     "weighted_precision": 0.8559621956944894,
+     "weighted_recall": 0.8635341726618705,
+     "weighted_f1": 0.8570056152981506,
+     "mean_auc": 0.9881598276873743,
+     "mean_average_precision": 0.750374863637084,
      "per_class": [
       {
        "class": "Tshirts",
@@ -6576,9 +6576,9 @@ window.DASHBOARD_DATA = {
       },
       {
        "class": "Track Pants",
-       "precision": 0.875,
-       "recall": 0.7,
-       "f1": 0.7777777777777778,
+       "precision": 0.8695652173913043,
+       "recall": 0.6666666666666666,
+       "f1": 0.7547169811320755,
        "support": 30
       },
       {
@@ -6653,9 +6653,9 @@ window.DASHBOARD_DATA = {
       },
       {
        "class": "Capris",
-       "precision": 0.6666666666666666,
+       "precision": 0.6363636363636364,
        "recall": 0.7777777777777778,
-       "f1": 0.717948717948718,
+       "f1": 0.7,
        "support": 18
       },
       {
@@ -7233,8 +7233,8 @@ window.DASHBOARD_DATA = {
      "weighted_precision": 0.6533037133389131,
      "weighted_recall": 0.6674994322053146,
      "weighted_f1": 0.6556876533224322,
-     "mean_auc": 0.9606187838662266,
-     "mean_average_precision": 0.382832686222763,
+     "mean_auc": 0.960610714378197,
+     "mean_average_precision": 0.38286017345851975,
      "per_class": [
       {
        "class": "Black",
@@ -8227,8 +8227,8 @@ window.DASHBOARD_DATA = {
      "weighted_precision": 0.8233850694665911,
      "weighted_recall": 0.8318345323741008,
      "weighted_f1": 0.8239298482694246,
-     "mean_auc": 0.8812853886635118,
-     "mean_average_precision": 0.6798619147347261,
+     "mean_auc": 0.881284811886817,
+     "mean_average_precision": 0.6798576149438283,
      "per_class": [
       {
        "class": "Tshirts",
@@ -9115,13 +9115,13 @@ window.DASHBOARD_DATA = {
      ]
     },
     "baseColour": {
-     "accuracy": 0.5689302748126277,
-     "macro_f1": 0.27084945714098574,
-     "weighted_precision": 0.5535645037536827,
-     "weighted_recall": 0.5689302748126277,
-     "weighted_f1": 0.5479319220514456,
-     "mean_auc": 0.7335372159209225,
-     "mean_average_precision": 0.2824383804518084,
+     "accuracy": 0.5691573926868044,
+     "macro_f1": 0.2710266599740736,
+     "weighted_precision": 0.5538500888541369,
+     "weighted_recall": 0.5691573926868044,
+     "weighted_f1": 0.5481662032116988,
+     "mean_auc": 0.7335812229129502,
+     "mean_average_precision": 0.28238233963968223,
      "per_class": [
       {
        "class": "Black",
@@ -9132,9 +9132,9 @@ window.DASHBOARD_DATA = {
       },
       {
        "class": "White",
-       "precision": 0.594632768361582,
+       "precision": 0.5937940761636107,
        "recall": 0.7682481751824818,
-       "f1": 0.6703821656050956,
+       "f1": 0.669848846459825,
        "support": 548
       },
       {
@@ -9181,9 +9181,9 @@ window.DASHBOARD_DATA = {
       },
       {
        "class": "Navy Blue",
-       "precision": 0.35526315789473684,
-       "recall": 0.3068181818181818,
-       "f1": 0.32926829268292684,
+       "precision": 0.3618421052631579,
+       "recall": 0.3125,
+       "f1": 0.3353658536585366,
        "support": 176
       },
       {
@@ -9195,9 +9195,9 @@ window.DASHBOARD_DATA = {
       },
       {
        "class": "Silver",
-       "precision": 0.5,
+       "precision": 0.5053763440860215,
        "recall": 0.4519230769230769,
-       "f1": 0.47474747474747475,
+       "f1": 0.47715736040609136,
        "support": 104
       },
       {
@@ -10634,26 +10634,26 @@ window.DASHBOARD_DATA = {
      ]
     },
     "baseColour": {
-     "accuracy": 0.31047013399954576,
-     "macro_f1": 0.05461616719888606,
-     "weighted_precision": 0.21023006264183838,
-     "weighted_recall": 0.31047013399954576,
-     "weighted_f1": 0.23644158939201546,
+     "accuracy": 0.3102430161253691,
+     "macro_f1": 0.054598307580360925,
+     "weighted_precision": 0.21010891319148867,
+     "weighted_recall": 0.3102430161253691,
+     "weighted_f1": 0.2362938860049768,
      "mean_auc": null,
      "mean_average_precision": null,
      "per_class": [
       {
        "class": "Black",
-       "precision": 0.35517568850902187,
-       "recall": 0.7502507522567703,
-       "f1": 0.4821140831453432,
+       "precision": 0.3548693586698337,
+       "recall": 0.7492477432296891,
+       "f1": 0.4816247582205029,
        "support": 997
       },
       {
        "class": "White",
-       "precision": 0.33785450061652283,
+       "precision": 0.3374384236453202,
        "recall": 0.5,
-       "f1": 0.4032376747608536,
+       "f1": 0.40294117647058825,
        "support": 548
       },
       {
@@ -14854,8 +14854,8 @@ window.DASHBOARD_DATA = {
      "weighted_precision": 0.9497606806808995,
      "weighted_recall": 0.9482913669064749,
      "weighted_f1": 0.9470754136335005,
-     "mean_auc": 0.9891765807885168,
-     "mean_average_precision": 0.8322161455659622,
+     "mean_auc": 0.989175963193277,
+     "mean_average_precision": 0.8322028278362372,
      "per_class": [
       {
        "class": "Topwear",
@@ -15152,8 +15152,8 @@ window.DASHBOARD_DATA = {
      "weighted_precision": 0.8466305946513509,
      "weighted_recall": 0.8486960431654677,
      "weighted_f1": 0.8458468199838588,
-     "mean_auc": 0.9901367429315185,
-     "mean_average_precision": 0.7254413530632982,
+     "mean_auc": 0.9901416748126163,
+     "mean_average_precision": 0.7254275166933448,
      "per_class": [
       {
        "class": "Tshirts",
@@ -16024,8 +16024,8 @@ window.DASHBOARD_DATA = {
      "weighted_precision": 0.6286046395878498,
      "weighted_recall": 0.6372927549398137,
      "weighted_f1": 0.6304570375867623,
-     "mean_auc": 0.9314940346805348,
-     "mean_average_precision": 0.3512534951073354,
+     "mean_auc": 0.9314878597943322,
+     "mean_average_precision": 0.35126505693754906,
      "per_class": [
       {
        "class": "Black",
@@ -16387,8 +16387,8 @@ window.DASHBOARD_DATA = {
      "weighted_precision": 0.9671838318934406,
      "weighted_recall": 0.9680755395683454,
      "weighted_f1": 0.9660510126815165,
-     "mean_auc": 0.9814319985124533,
-     "mean_average_precision": 0.8761748533690799,
+     "mean_auc": 0.981434496414625,
+     "mean_average_precision": 0.8762006575989842,
      "per_class": [
       {
        "class": "Topwear",
@@ -16681,12 +16681,12 @@ window.DASHBOARD_DATA = {
     },
     "articleType": {
      "accuracy": 0.8842176258992805,
-     "macro_f1": 0.6608356917066632,
-     "weighted_precision": 0.878935701181816,
+     "macro_f1": 0.6608183150716611,
+     "weighted_precision": 0.8789734042963105,
      "weighted_recall": 0.8842176258992805,
-     "weighted_f1": 0.878305538411446,
-     "mean_auc": 0.9911917233436895,
-     "mean_average_precision": 0.8031705023287802,
+     "weighted_f1": 0.8783103474517899,
+     "mean_auc": 0.9911907285377399,
+     "mean_average_precision": 0.8031856178959582,
      "per_class": [
       {
        "class": "Tshirts",
@@ -16739,9 +16739,9 @@ window.DASHBOARD_DATA = {
       },
       {
        "class": "Handbags",
-       "precision": 0.9454545454545454,
+       "precision": 0.9512195121951219,
        "recall": 0.8863636363636364,
-       "f1": 0.9149560117302052,
+       "f1": 0.9176470588235294,
        "support": 176
       },
       {
@@ -16760,9 +16760,9 @@ window.DASHBOARD_DATA = {
       },
       {
        "class": "Wallets",
-       "precision": 0.91,
+       "precision": 0.900990099009901,
        "recall": 0.9680851063829787,
-       "f1": 0.9381443298969072,
+       "f1": 0.9333333333333333,
        "support": 94
       },
       {
@@ -17550,8 +17550,8 @@ window.DASHBOARD_DATA = {
      "weighted_precision": 0.688733918753597,
      "weighted_recall": 0.7013399954576425,
      "weighted_f1": 0.6913390104049917,
-     "mean_auc": 0.9470099339542714,
-     "mean_average_precision": 0.4006794688271217,
+     "mean_auc": 0.9470081052545095,
+     "mean_average_precision": 0.4006543248268239,
      "per_class": [
       {
        "class": "Black",

@@ -136,14 +136,16 @@ def evaluate_target(y_true, y_pred, classes: list[str], probabilities, target: s
     }
 
 def save_confusion_matrix(y_true, y_pred, classes: list[str], target: str, output_dir: Path) -> None:
-    matrix = confusion_matrix(y_true, y_pred, labels=classes)
+    """Each row is divided by its class's test images, so the diagonal is every class's recall and a
+    small class weighs as much as a big one, as in macro F1. Raw counts would only show the big classes."""
+    matrix = confusion_matrix(y_true, y_pred, labels=classes, normalize="true")
     class_count = len(classes)
     figure_side = max(4.5, min(14, 3.5 + class_count * 0.075))
     label_size = max(4, min(9, 180 / max(class_count, 1)))
     figure, axis = plt.subplots(figsize=(figure_side, figure_side))
-    image = axis.imshow(matrix, interpolation="nearest", cmap="Blues")
-    figure.colorbar(image, ax=axis)
-    axis.set(title=f"Confusion matrix: {target}", xlabel="Predicted label", ylabel="True label")
+    image = axis.imshow(matrix, interpolation="nearest", cmap="Blues", vmin=0, vmax=1)
+    figure.colorbar(image, ax=axis, label="Share of the true class")
+    axis.set(title=f"Confusion matrix: {target}\nshare of each true class (diagonal = recall)", xlabel="Predicted label", ylabel="True label")
     positions = np.arange(class_count)
     axis.set_xticks(positions, classes, rotation=90, fontsize=label_size)
     axis.set_yticks(positions, classes, fontsize=label_size)

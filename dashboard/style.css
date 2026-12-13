@@ -180,13 +180,12 @@ tr.is-pending td { color: var(--pending); }
 .lightbox img { max-width: 96vw; max-height: 86vh; background: #fff; border-radius: 6px; }
 .lightbox p { color: #eee; margin-top: 10px; }
 
-.todo-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
-.todo-list li {
-  border: 1px solid var(--pending); background: var(--pending-wash); color: var(--pending);
-  border-radius: 10px; padding: 10px 14px;
+.regenerate-steps { padding-left: 22px; margin: 0; display: grid; gap: 12px; max-width: 900px; }
+.regenerate-steps pre {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+  padding: 8px 12px; margin: 6px 0 0; overflow-x: auto; font-size: 0.85rem;
 }
-.todo-list li strong { color: var(--pending); }
-.todo-list li.is-done { border-color: var(--border); background: var(--surface); color: var(--good); }
+.regenerate-steps pre code { background: none; border: 0; padding: 0; font-size: inherit; }
 
 .page-footer { border-top: 1px solid var(--border); color: var(--text-secondary); font-size: 0.85rem; }
 .page-footer p { max-width: 1180px; margin: 0 auto; padding: 18px 24px 28px; }
