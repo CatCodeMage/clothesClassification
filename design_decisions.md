@@ -127,4 +127,4 @@ Each decision says what was chosen and why, so it does not have to be discussed 
 
 ## Results dashboard
 
-- **The dashboard in `dashboard/` was made entirely by AI (Claude) and none of its choices are the student's.** It only presents the results that the decisions above produced; the student looked over it briefly and decided nothing in it. It is plain HTML, CSS and JavaScript so that it opens with a double click, with no server or install.
+- **We had the dashboard in `dashboard/` made entirely by AI (Claude), and none of its choices are ours.** It only presents the results that the decisions above produced; we looked over it briefly and decided nothing in it. It is plain HTML, CSS and JavaScript so that it opens with a double click, with no server or install.
